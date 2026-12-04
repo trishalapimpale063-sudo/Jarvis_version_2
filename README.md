@@ -6,6 +6,8 @@
 ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?logo=windows&logoColor=white)
 ![Agents](https://img.shields.io/badge/specialist%20agents-10-8A2BE2)
 ![Protocol](https://img.shields.io/badge/JARVIS%20protocol-1.0-informational)
+[![Agents: MIT](https://img.shields.io/badge/agents-MIT-yellow.svg)](Agents/NEXUS/LICENSE)
+[![JARVIS: CC BY-NC 4.0](https://img.shields.io/badge/JARVIS-CC%20BY--NC%204.0-lightgrey.svg)](Jarvis_Upgraded/LICENSE)
 
 > Version 1 (JARVIS on its own) is at [Jarvis_version_01](https://github.com/trishalapimpale063-sudo/Jarvis_version_01).
 > Version 2 brings the assistant and all ten specialists together in one repository.
@@ -118,4 +120,4 @@ Nothing personal is in this repository. API keys, the DPAPI vault, memory, chat 
 ## Licence
 
 - **`Jarvis_Upgraded/`** is a modified version of [MARK LIII](https://github.com/FatihMakes/Mark-LIII) by FatihMakes. It's licensed under [CC BY-NC 4.0](Jarvis_Upgraded/LICENSE): non-commercial use only, with credit.
-- **`Agents/`**: the ten specialist agents are original work by the repository owner. No open-source licence has been chosen for them yet, so all rights are reserved by default.
+- **`Agents/`**: the ten specialist agents are original work by the repository owner, released under the **[MIT License](Agents/NEXUS/LICENSE)**. Each agent folder has its own `LICENSE` file.
