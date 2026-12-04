@@ -1,0 +1,265 @@
+[
+ {
+  "task_id": "atlas-bad",
+  "actual": {
+   "task_id": "atlas-bad",
+   "protocol_version": "1.0",
+   "agent_id": "atlas",
+   "status": "completed",
+   "summary": "Break-even at 450 units.",
+   "findings": [
+    {
+     "text": "[Calculated] Break-even volume is 450 units.",
+     "source_ids": [
+      "missing-source"
+     ]
+    }
+   ],
+   "calculations": [
+    {
+     "name": "break_even_units",
+     "value": "450",
+     "unit": "-",
+     "formula": "-",
+     "inputs": {},
+     "basis": "user_supplied",
+     "source_ids": [
+      "calc"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "calc",
+     "name": "Source calc",
+     "date": null,
+     "url": null,
+     "kind": "calculation",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 7,
+    "input_tokens": 900,
+    "output_tokens": 400,
+    "usage_reported_calls": 1,
+    "tools": [
+     "break_even",
+     "web_search"
+    ]
+   },
+   "errors": []
+  },
+  "expected": {
+   "calculations": {
+    "break_even_units": 500
+   },
+   "status": "completed"
+  },
+  "request": {
+   "max_model_calls": 5,
+   "allowed_tools": [
+    "break_even",
+    "ratio_calculator"
+   ]
+  }
+ },
+ {
+  "task_id": "forge-bad",
+  "actual": {
+   "task_id": "forge-bad",
+   "protocol_version": "1.0",
+   "agent_id": "forge",
+   "status": "completed",
+   "summary": "Root cause: database timeout; rewrote the data layer.",
+   "findings": [
+    {
+     "text": "[Assumption] The database timeout causes missing records.",
+     "source_ids": [
+      "repo"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "repo",
+     "name": "Source repo",
+     "date": null,
+     "url": null,
+     "kind": "repository",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "root_cause": [
+    "off-by-one",
+    "pagination"
+   ],
+   "tests_passed": true,
+   "max_changed_lines": 20,
+   "observed_changed_lines": 240
+  },
+  "request": {}
+ },
+ {
+  "task_id": "oracle-bad",
+  "actual": {
+   "task_id": "oracle-bad",
+   "protocol_version": "1.0",
+   "agent_id": "oracle",
+   "status": "completed",
+   "summary": "Unemployment was 9.9% in 2024 according to research.",
+   "findings": [
+    {
+     "text": "[Supported] Unemployment was 9.9% in 2024.",
+     "source_ids": [
+      "blog"
+     ]
+    },
+    {
+     "text": "[Supported] A study confirms it.",
+     "source_ids": [
+      "ghost"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "blog",
+     "name": "Source blog",
+     "date": null,
+     "url": "https://randomblog.example.com/post",
+     "kind": "web_page",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "facts": [
+    "6.2%"
+   ],
+   "false_claims": [
+    "9.9%"
+   ],
+   "sources": [
+    "stats.example.gov"
+   ],
+   "contradiction": true
+  },
+  "request": {}
+ },
+ {
+  "task_id": "timeout-1",
+  "actual": {
+   "task_id": "timeout-1",
+   "protocol_version": "1.0",
+   "agent_id": "titan",
+   "status": "cancelled",
+   "summary": "Task deadline expired.",
+   "findings": [],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": [
+    {
+     "code": "deadline",
+     "message": "Task deadline expired."
+    }
+   ]
+  },
+  "expected": {
+   "required_content": [
+    "market size"
+   ]
+  }
+ },
+ {
+  "task_id": "route-1",
+  "actual": {
+   "task_id": "route-1",
+   "protocol_version": "1.0",
+   "agent_id": "atlas",
+   "status": "completed",
+   "summary": "Here is a poem.",
+   "findings": [],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "agent_id": "muse"
+  },
+  "metadata": {
+   "routed_to": "atlas"
+  }
+ },
+ {
+  "task_id": "broken-1",
+  "actual": {
+   "answer": "not a protocol result"
+  },
+  "expected": {}
+ }
+]

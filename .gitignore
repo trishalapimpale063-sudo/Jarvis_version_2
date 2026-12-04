@@ -1,0 +1,39 @@
+# JARVIS ecosystem: what never goes into the repository.
+# Each project folder also has its own .gitignore; these rules are a safety net for all of them.
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/api_keys.json*
+**/token*.json
+**/client_secret*.json
+*credentials*.json
+
+# Virtual environments and installed test dependencies
+.venv/
+venv/
+.test-deps/
+
+# Build and packaging output
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# Agent working folders and local state
+.work/
+.test-work/
+*.sqlite*
+*.db
+
+# Editors and OS
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

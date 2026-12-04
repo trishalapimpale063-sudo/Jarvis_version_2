@@ -1,0 +1,18 @@
+# Remaining limitations
+
+| Area | Current boundary | What would establish broader coverage |
+| --- | --- | --- |
+| Canonical contract | The ATLAS and TITAN copies passed differential tests. A separate published SHARED_CONTRACT package was unavailable | Run the same corpus against that artifact if the orchestrator adopts one |
+| JARVIS integration | A trusted foreign host context and the ATLAS fixture gateway worked. Desktop, Android, registry discovery and live OmniRoute were outside the verified environment | Run one authorized read-only dispatch through the command center and capture the returned envelope |
+| Standalone provider | Request payloads, tool replies, usage and retry paths were tested with doubles | Test a specifically authorized endpoint and model combination |
+| Full repository execution | Default verifier supports numeric assertions over reviewed pure functions. Docker was unavailable here. The adapter stages Python files only, with no project package installation or external services | Provision a reviewed local image and test a representative Python unittest project |
+| General debugging | Deterministic fix generation covers a small arithmetic search space and unambiguous missing-import suggestions. Log classifications for JS/API/database/network failures are hypotheses | Add reproductions and independent tests for each new fault family |
+| Generated features | One existing file and one unique anchor per mutation. TypeScript model-proposed edit flow used a fixture | Validate representative changes with language-specific compilers, browser tests or Android instrumentation |
+| Architecture and dependencies | Python import and light text analysis cannot establish every dynamic dependency. Static absence of references gives conservative results. Version handling covers exact pin conflicts and simple minimum-Python checks | Supply framework registries, build configuration and approved runtime traces |
+| Storage | Audit excludes protected files and hidden directories except recognized caches. Hashing is bounded. Totals describe eligible contents | Measure a representative authorized large repository. The user's JARVIS directory was not audited for this build |
+| Git support | Loose SHA-1 objects in ordinary working trees support a HEAD comparison. Packed history, linked worktrees, index staging and other layouts are reported as unavailable | Add an independently reviewed Git adapter and fixtures |
+| Test and performance metrics | The checked corpus is small. The suite measures example coverage and controlled index latency. General patch accuracy, production latency, line/branch coverage change and model superiority are unmeasured | Run a broader labeled corpus and matched live-model baseline |
+| Platform | Tests ran on Windows and CPython 3.12.14. Python 3.13 was installed but its executable was inaccessible in this session. Unix-specific execution was not exercised | Repeat on the actual JARVIS interpreter and supported deployment platforms |
+| Isolation and secrets | Unknown credential formats, malicious same-user processes racing ancestor paths, and filesystem or machine failure exceed the tested boundary. A worker-thread HTTP call can finish after the agent returns a cancellation | Use host OS isolation, private state, trusted filesystem snapshots and a cancellable central transport |
+
+A failed or skipped check stays visible. A partial result can still contain a useful diff, a completed read-only audit or a checkpoint for an applied change. The host should display the status, findings, verification, errors and limitations together.

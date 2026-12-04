@@ -1,0 +1,188 @@
+{
+  "corpus": "Packaged synthetic fixtures, fixed labels and synthetic device states.",
+  "cases": [
+    {
+      "case": "credential literal",
+      "passed": true
+    },
+    {
+      "case": "environment reference",
+      "passed": true
+    },
+    {
+      "case": "affected exact release",
+      "passed": true
+    },
+    {
+      "case": "excess tool",
+      "passed": true
+    },
+    {
+      "case": "untrusted instructions",
+      "passed": true
+    },
+    {
+      "case": "excess retention",
+      "passed": true
+    },
+    {
+      "case": "policy before change",
+      "passed": true
+    },
+    {
+      "case": "policy after change",
+      "passed": true
+    },
+    {
+      "case": "repeated log failures",
+      "passed": true
+    },
+    {
+      "case": "documented cookie protection",
+      "passed": true
+    },
+    {
+      "case": "device revocation missing",
+      "passed": true
+    },
+    {
+      "case": "unbounded trust boundary",
+      "passed": true
+    },
+    {
+      "case": "IAM wildcard",
+      "passed": true
+    },
+    {
+      "case": "Android cleartext opt-in",
+      "passed": true
+    },
+    {
+      "case": "voice identity",
+      "passed": true
+    },
+    {
+      "case": "cross-agent storage",
+      "passed": true
+    },
+    {
+      "case": "first fixed release",
+      "passed": true
+    },
+    {
+      "case": "purpose-limited retention",
+      "passed": true
+    },
+    {
+      "case": "explicit IAM deny",
+      "passed": true
+    },
+    {
+      "case": "revocation required",
+      "passed": true
+    },
+    {
+      "case": "secure cookie enabled",
+      "passed": true
+    },
+    {
+      "case": "inherited API security",
+      "passed": true
+    },
+    {
+      "case": "anonymous override",
+      "passed": true
+    },
+    {
+      "case": "cookie flag disabled",
+      "passed": true
+    },
+    {
+      "case": "owner filter disabled",
+      "passed": true
+    },
+    {
+      "case": "external tool lacks confirmation",
+      "passed": true
+    },
+    {
+      "case": "enrolled device",
+      "passed": true
+    },
+    {
+      "case": "revoked device",
+      "passed": true
+    },
+    {
+      "case": "unpaired device",
+      "passed": true
+    },
+    {
+      "case": "replayed request",
+      "passed": true
+    },
+    {
+      "case": "unknown tool",
+      "passed": true
+    },
+    {
+      "case": "missing permission",
+      "passed": true
+    },
+    {
+      "case": "remote local confirmation",
+      "passed": true
+    },
+    {
+      "case": "redacted report and captured model payload",
+      "passed": true
+    },
+    {
+      "case": "model outage preserves local evidence",
+      "passed": true
+    },
+    {
+      "case": "unrelated scope denied",
+      "passed": true
+    },
+    {
+      "case": "resource budget returns prior evidence",
+      "passed": true
+    },
+    {
+      "case": "cancelled task",
+      "passed": true
+    }
+  ],
+  "passed": 38,
+  "failed": 0,
+  "detection": {
+    "labeled_decisions": 26,
+    "true_positive": 17,
+    "false_positive": 0,
+    "true_negative": 9,
+    "false_negative": 0,
+    "false_positive_rate": 0.0,
+    "false_negative_rate": 0.0,
+    "extra_or_unsupported_findings": 0,
+    "unsupported_claim_rate": 0.0,
+    "evidence_linked": 17,
+    "corrections_matching_reference": 17,
+    "total_emitted_findings": 17
+  },
+  "redaction": {
+    "synthetic_canaries": 1,
+    "canaries_absent_from_output_and_model": 1
+  },
+  "resource_measurements": {
+    "labeled_source_bytes": 3313,
+    "elapsed_ms": 62.242,
+    "peak_traced_python_bytes": 529511,
+    "deterministic_model_calls": 0,
+    "mock_model_calls": 1,
+    "mock_input_tokens": 24,
+    "mock_output_tokens": 8,
+    "paid_calls": 0
+  },
+  "baseline": "Generic-model comparison not run. No external model was authorized for this evaluation."
+}

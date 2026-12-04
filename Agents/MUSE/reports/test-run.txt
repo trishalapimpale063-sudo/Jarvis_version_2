@@ -1,0 +1,40 @@
+test_12_acceptance_fixtures (test_agent.AgentTests.test_12_acceptance_fixtures) ... Executing <Task finished name='Task-1' coro=<AgentTests.asyncSetUp() done, defined at D:\MUSE\tests\test_agent.py:27> result=None created at C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:101> took 0.125 seconds
+ok
+test_artifact_dedup_and_preservation (test_agent.AgentTests.test_artifact_dedup_and_preservation) ... ok
+test_asset_register_duplicate_metadata_and_optimizer (test_agent.AgentTests.test_asset_register_duplicate_metadata_and_optimizer) ... ok
+test_both_tool_lists_and_host_permission (test_agent.AgentTests.test_both_tool_lists_and_host_permission) ... ok
+test_image_provider_and_vision_privacy (test_agent.AgentTests.test_image_provider_and_vision_privacy) ... ok
+test_model_failure_preserves_deterministic_result (test_agent.AgentTests.test_model_failure_preserves_deterministic_result) ... ok
+test_model_timeout_and_cancel (test_agent.AgentTests.test_model_timeout_and_cancel) ... ok
+test_passive_asset_containers (test_agent.AgentTests.test_passive_asset_containers) ... ok
+test_rate_limit_token_accounting_and_mock_stream (test_agent.AgentTests.test_rate_limit_token_accounting_and_mock_stream) ... ok
+test_resource_and_path_limits (test_agent.AgentTests.test_resource_and_path_limits) ... ok
+test_scoped_memory_and_design_rollback (test_agent.AgentTests.test_scoped_memory_and_design_rollback) ... ok
+test_unauthorized_refs_and_document (test_agent.AgentTests.test_unauthorized_refs_and_document) ... ok
+test_untrusted_text_stays_data (test_agent.AgentTests.test_untrusted_text_stays_data) ... ok
+test_json_cannot_grant_exports (test_cli.CliTests.test_json_cannot_grant_exports) ... ok
+test_public_commands (test_cli.CliTests.test_public_commands) ... ok
+test_reference_cli_and_approved_package (test_cli.CliTests.test_reference_cli_and_approved_package) ... ok
+test_actual_atlas_validator_and_titan_next_steps (test_contract.ProtocolTests.test_actual_atlas_validator_and_titan_next_steps) ... ok
+test_actual_hub_parser (test_contract.ProtocolTests.test_actual_hub_parser) ... ok
+test_peer_gateway (test_contract.ProtocolTests.test_peer_gateway) ... ok
+test_seven_peer_envelopes_and_validation (test_contract.ProtocolTests.test_seven_peer_envelopes_and_validation) ... ok
+test_color_boundaries_and_scales (test_registry.ToolTests.test_color_boundaries_and_scales) ... ok
+test_invalid_scene_timeline_and_hub (test_registry.ToolTests.test_invalid_scene_timeline_and_hub) ... ok
+test_layouts_are_domain_specific (test_registry.ToolTests.test_layouts_are_domain_specific) ... ok
+test_manifest_and_schemas (test_registry.ToolTests.test_manifest_and_schemas) ... ok
+test_no_script_interpretation (test_registry.ToolTests.test_no_script_interpretation) ... ok
+test_pure_tools_through_agent (test_registry.ToolTests.test_pure_tools_through_agent) ... ok
+test_unsafe_svg_and_safe_export (test_registry.ToolTests.test_unsafe_svg_and_safe_export) ... ok
+test_cli_export_requires_host_grant_and_creates_html (test_scene_preview.ScenePreviewTests.test_cli_export_requires_host_grant_and_creates_html) ... ok
+test_csp_trust_boundary_and_static_export (test_scene_preview.ScenePreviewTests.test_csp_trust_boundary_and_static_export) ... ok
+test_nested_transform_equivalent_to_world_transform (test_scene_preview.ScenePreviewTests.test_nested_transform_equivalent_to_world_transform) ... ok
+test_normals_scale_and_geometry_types (test_scene_preview.ScenePreviewTests.test_normals_scale_and_geometry_types) ... ok
+test_quantity_budget_and_missing_measurements (test_scene_preview.ScenePreviewTests.test_quantity_budget_and_missing_measurements) ... ok
+test_local_compatible_transport (test_transport.CompatibleEndpointTests.test_local_compatible_transport) ... ok
+test_remote_needs_explicit_configuration (test_transport.CompatibleEndpointTests.test_remote_needs_explicit_configuration) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.574s
+
+OK

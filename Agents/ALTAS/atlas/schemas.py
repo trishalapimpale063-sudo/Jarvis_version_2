@@ -1,0 +1,152 @@
+"""Wire protocol and trusted host capabilities. Keep host authority off the wire."""
+
+import asyncio
+import json
+import re
+from collections.abc import Awaitable, Callable, Mapping
+from dataclasses import asdict, dataclass, field
+from datetime import date
+from enum import StrEnum
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from .memory import ScopedMemory
+
+
+class Status(StrEnum):
+    COMPLETED = "completed"
+    PARTIAL = "partial"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+    BLOCKED = "blocked"
+    NEEDS_CLARIFICATION = "needs_clarification"
+
+
+class TaskError(Exception):
+    def __init__(self, code, message, status=Status.NEEDS_CLARIFICATION):
+        super().__init__(message)
+        self.code, self.status = code, status
+
+
+def strict_json(raw):
+    def pairs(items):
+        result = dict(items)
+        if len(result) != len(items):
+            raise ValueError("Duplicate JSON field.")
+        return result
+
+    def invalid(value):
+        raise ValueError("Non-finite JSON number.")
+
+    return json.loads(raw, object_pairs_hook=pairs, parse_constant=invalid)
+
+
+def valid_id(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z0-9][\w.:-]{0,95}", value, re.ASCII))
+
+
+@dataclass
+class TaskRequest:
+    protocol_version: str
+    task_id: str
+    agent_id: str
+    query: str
+    objective: str
+    context: dict = field(default_factory=dict)
+    constraints: list[str] = field(default_factory=list)
+    allowed_tools: list[str] = field(default_factory=list)
+    deadline_seconds: float = 60
+    max_model_calls: int = 5
+    max_output_tokens: int = 4000
+
+    @classmethod
+    def parse(cls, raw):
+        try:
+            if isinstance(raw, cls):
+                raw = asdict(raw)
+            if not isinstance(raw, dict) or len(json.dumps(raw, allow_nan=False)) > 100_000:
+                raise ValueError
+            # Copy into JSON primitives, isolating mutable input from a running task.
+            req = cls(**strict_json(json.dumps(raw, allow_nan=False)))
+            if req.protocol_version != "1.0":
+                raise TaskError("protocol_version", "Expected protocol version 1.0.", Status.FAILED)
+            if req.agent_id != "atlas" or not valid_id(req.task_id):
+                raise ValueError
+            for s in (req.query, req.objective):
+                if not isinstance(s, str) or not s.strip() or len(s) > 8000:
+                    raise ValueError
+            if type(req.context) is not dict:
+                raise ValueError
+            for seq in (req.constraints, req.allowed_tools):
+                if (
+                    type(seq) is not list
+                    or len(seq) > 64
+                    or not all(isinstance(s, str) and 0 < len(s) <= 256 for s in seq)
+                ):
+                    raise ValueError
+            if not all(valid_id(t) for t in req.allowed_tools):
+                raise ValueError
+            if type(req.deadline_seconds) not in (int, float) or not 0 < req.deadline_seconds <= 3600:
+                raise ValueError
+            if type(req.max_model_calls) is not int or not 0 <= req.max_model_calls <= 100:
+                raise ValueError
+            if type(req.max_output_tokens) is not int or not 0 <= req.max_output_tokens <= 65536:
+                raise ValueError
+            return req
+        except (TypeError, ValueError, RecursionError, OverflowError) as exc:
+            raise TaskError(
+                "invalid_request",
+                "Malformed ATLAS v1 request. Check required fields, types and limits.",
+                Status.FAILED,
+            ) from exc
+
+
+@dataclass(frozen=True)
+class ExecutionContext:
+    """Created by the trusted caller. Approved files are task-local byte snapshots."""
+
+    allowed_tools: frozenset[str] = frozenset()
+    permissions: frozenset[str] = frozenset()
+    files: Mapping[str, bytes] = field(default_factory=dict)
+    lookup: Callable[[str], Awaitable[list[dict]]] | None = None
+    approved_publishers: Mapping[str, str] = field(default_factory=dict)  # publisher -> exact DNS host
+    today: date = field(default_factory=date.today)
+    max_age_days: int = 120
+    cancel: asyncio.Event | None = None
+    model: str | None = None
+    model_timeout: float = 15
+    retry_limit: int = 1
+    memory: "ScopedMemory | None" = None
+    approved_memory_ids: frozenset[str] = frozenset()
+    admit_tool: object | None = None  # Optional trusted host budget callback.
+
+
+@dataclass
+class AgentResult:
+    task_id: str
+    protocol_version: str = "1.0"
+    agent_id: str = "atlas"
+    status: Status = Status.FAILED
+    summary: str = ""
+    findings: list[dict] = field(default_factory=list)
+    calculations: list[dict] = field(default_factory=list)
+    assumptions: list[str] = field(default_factory=list)
+    sources: list[dict] = field(default_factory=list)
+    risks: list[str] = field(default_factory=list)
+    limitations: list[str] = field(default_factory=list)
+    verification: list[dict] = field(default_factory=list)
+    suggested_next_steps: list[dict] = field(default_factory=list)
+    requires_confirmation: bool = False
+    usage: dict = field(
+        default_factory=lambda: {
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "tools": [],
+        }
+    )
+    errors: list[dict] = field(default_factory=list)
+
+    def to_dict(self):
+        return asdict(self)

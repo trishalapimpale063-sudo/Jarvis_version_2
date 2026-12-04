@@ -1,0 +1,82 @@
+{
+  "agent_id": "oracle",
+  "display_name": "ORACLE",
+  "profession": "Research scientist and fact-verification specialist",
+  "agent_version": "1.0.0",
+  "protocol_version": "1.0",
+  "capabilities": [
+    "Research planning and bounded search",
+    "Document and scholarly evidence retrieval",
+    "Claim-level fact verification",
+    "Source credibility and contradiction analysis",
+    "Structured evidence packages and reports",
+    "Scoped research memory"
+  ],
+  "supported_task_categories": [
+    "quick",
+    "standard",
+    "deep",
+    "verify",
+    "academic",
+    "documents",
+    "technology",
+    "comparison",
+    "current developments"
+  ],
+  "routing_keywords": [
+    "research",
+    "investigate",
+    "verify",
+    "fact-check",
+    "compare",
+    "scientific papers",
+    "documentation",
+    "market research",
+    "evidence analysis",
+    "literature review"
+  ],
+  "required_dependencies": [
+    "Python >=3.11"
+  ],
+  "optional_dependencies": {
+    "pdf": "pypdf >=6,<8",
+    "scholarly": "Crossref public REST API",
+    "discovery": "Wikimedia Action API or trusted search adapter"
+  },
+  "available_tools": [
+    "research_planner",
+    "document_parser",
+    "pdf_text_extractor",
+    "search_provider",
+    "academic_lookup",
+    "webpage_retriever",
+    "source_deduplicator",
+    "local_knowledge_retrieval",
+    "source_metadata",
+    "claim_extractor",
+    "evidence_classifier",
+    "citation_validator",
+    "contradiction_analyzer",
+    "document_comparison",
+    "report_generator",
+    "memory_lookup"
+  ],
+  "required_permissions": [],
+  "conditional_permissions": {
+    "research_read": "Search the selected public provider",
+    "model_use": "Use a bounded host gateway",
+    "memory_read": "Read selected retained summaries",
+    "web_read": "Read approved public URLs or discovered results",
+    "file_read": "Parse approved byte snapshots"
+  },
+  "model_requirements": {
+    "standalone": "Explicit OpenAI-compatible endpoint",
+    "test": "Deterministic mock gateway",
+    "required": false,
+    "integrated": "Injected specialist gateway or host OmniRoute adapter",
+    "structured_output": "Bounded JSON query proposals"
+  },
+  "entry_point": "oracle:execute_task",
+  "health_check": "python -m oracle --health",
+  "tools_interface": "python -m oracle --list-tools"
+}

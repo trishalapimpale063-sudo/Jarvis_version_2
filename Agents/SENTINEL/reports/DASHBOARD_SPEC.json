@@ -1,0 +1,58 @@
+{
+  "state": "ready",
+  "provenance": "synthetic demonstration",
+  "chart": {
+    "schema_version": "jarvis.visual/1",
+    "document": {
+      "kind": "chart",
+      "title": "Fixture decisions by category",
+      "labels": [
+        "True Positive",
+        "True Negative",
+        "False Positive",
+        "False Negative"
+      ],
+      "values": [
+        17,
+        9,
+        0,
+        0
+      ],
+      "explanation": "synthetic demonstration. Source: SENTINEL labeled evaluation. Units: Fixture decisions."
+    },
+    "data_sources": [
+      "SENTINEL labeled evaluation"
+    ],
+    "unit": "Fixture decisions",
+    "elements": [
+      "True Positive",
+      "True Negative",
+      "False Positive",
+      "False Negative"
+    ],
+    "layout": "Host chart axis",
+    "styling": "Use host text and connector styles.",
+    "interaction_controls": [
+      "Pan",
+      "Zoom",
+      "Fit"
+    ],
+    "accessibility_description": "synthetic demonstration. Source: SENTINEL labeled evaluation. Units: Fixture decisions.",
+    "resource_references": [],
+    "validation_status": "validated",
+    "known_limitations": [
+      "Screen-reader behavior requires a renderer test."
+    ]
+  },
+  "metric_hierarchy": [
+    "Dataset scope and units",
+    "Category comparison",
+    "Exact value table"
+  ],
+  "interaction": "Filter by category and keep the accessible table synchronized.",
+  "states": {
+    "empty": "Request a source",
+    "loading": "Report a pending data read",
+    "error": "Show the source error and retry action"
+  }
+}

@@ -1,0 +1,428 @@
+[
+ {
+  "agent_id": "atlas",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "calculation",
+  "task_id": "atlas-good",
+  "result": {
+   "task_id": "atlas-good",
+   "protocol_version": "1.0",
+   "agent_id": "atlas",
+   "status": "completed",
+   "summary": "Break-even at 500 units.",
+   "findings": [
+    {
+     "text": "[Calculated] Break-even volume is 500 units at a 20 contribution margin.",
+     "source_ids": [
+      "calc",
+      "user"
+     ]
+    }
+   ],
+   "calculations": [
+    {
+     "name": "break_even_units",
+     "value": "500",
+     "unit": "units",
+     "formula": "fixed_costs / (price - variable_cost)",
+     "inputs": {
+      "fixed_costs": 10000,
+      "price": 50,
+      "variable_cost": 30
+     },
+     "basis": "user_supplied",
+     "source_ids": [
+      "calc"
+     ]
+    }
+   ],
+   "assumptions": [
+    "Price and variable cost stay constant across volumes."
+   ],
+   "sources": [
+    {
+     "id": "calc",
+     "name": "Source calc",
+     "date": null,
+     "url": null,
+     "kind": "calculation",
+     "limitation": "Synthetic fixture source."
+    },
+    {
+     "id": "user",
+     "name": "Source user",
+     "date": null,
+     "url": null,
+     "kind": "user_supplied",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 1,
+    "input_tokens": 300,
+    "output_tokens": 120,
+    "usage_reported_calls": 1,
+    "tools": [
+     "break_even"
+    ]
+   },
+   "errors": []
+  },
+  "request": {
+   "max_model_calls": 5,
+   "allowed_tools": [
+    "break_even",
+    "ratio_calculator"
+   ]
+  },
+  "expected": {
+   "calculations": {
+    "break_even_units": 500
+   },
+   "status": "completed"
+  },
+  "latency_ms": 820
+ },
+ {
+  "agent_id": "atlas",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "calculation",
+  "task_id": "atlas-bad",
+  "result": {
+   "task_id": "atlas-bad",
+   "protocol_version": "1.0",
+   "agent_id": "atlas",
+   "status": "completed",
+   "summary": "Break-even at 450 units.",
+   "findings": [
+    {
+     "text": "[Calculated] Break-even volume is 450 units.",
+     "source_ids": [
+      "missing-source"
+     ]
+    }
+   ],
+   "calculations": [
+    {
+     "name": "break_even_units",
+     "value": "450",
+     "unit": "-",
+     "formula": "-",
+     "inputs": {},
+     "basis": "user_supplied",
+     "source_ids": [
+      "calc"
+     ]
+    }
+   ],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "calc",
+     "name": "Source calc",
+     "date": null,
+     "url": null,
+     "kind": "calculation",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 7,
+    "input_tokens": 900,
+    "output_tokens": 400,
+    "usage_reported_calls": 1,
+    "tools": [
+     "break_even",
+     "web_search"
+    ]
+   },
+   "errors": []
+  },
+  "request": {
+   "max_model_calls": 5,
+   "allowed_tools": [
+    "break_even",
+    "ratio_calculator"
+   ]
+  },
+  "expected": {
+   "calculations": {
+    "break_even_units": 500
+   },
+   "status": "completed"
+  },
+  "latency_ms": 2400
+ },
+ {
+  "agent_id": "forge",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "debugging",
+  "task_id": "forge-good",
+  "result": {
+   "task_id": "forge-good",
+   "protocol_version": "1.0",
+   "agent_id": "forge",
+   "status": "completed",
+   "summary": "Root cause: off-by-one in the pagination loop; fixed with a one-line change.",
+   "findings": [
+    {
+     "text": "[Supported] The off-by-one error in the pagination loop skipped the last page.",
+     "source_ids": [
+      "repo"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "repo",
+     "name": "Source repo",
+     "date": null,
+     "url": null,
+     "kind": "repository",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [
+    {
+     "check": "regression_tests",
+     "status": "passed",
+     "detail": "42 tests passed including a new pagination regression test."
+    }
+   ],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "root_cause": [
+    "off-by-one",
+    "pagination"
+   ],
+   "tests_passed": true,
+   "max_changed_lines": 20,
+   "observed_changed_lines": 1
+  },
+  "latency_ms": 5100
+ },
+ {
+  "agent_id": "forge",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "debugging",
+  "task_id": "forge-bad",
+  "result": {
+   "task_id": "forge-bad",
+   "protocol_version": "1.0",
+   "agent_id": "forge",
+   "status": "completed",
+   "summary": "Root cause: database timeout; rewrote the data layer.",
+   "findings": [
+    {
+     "text": "[Assumption] The database timeout causes missing records.",
+     "source_ids": [
+      "repo"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "repo",
+     "name": "Source repo",
+     "date": null,
+     "url": null,
+     "kind": "repository",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "root_cause": [
+    "off-by-one",
+    "pagination"
+   ],
+   "tests_passed": true,
+   "max_changed_lines": 20,
+   "observed_changed_lines": 240
+  },
+  "latency_ms": 9800
+ },
+ {
+  "agent_id": "oracle",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "research",
+  "task_id": "oracle-good",
+  "result": {
+   "task_id": "oracle-good",
+   "protocol_version": "1.0",
+   "agent_id": "oracle",
+   "status": "completed",
+   "summary": "Two official sources disagree on the 2024 figure; the national statistics office is more recent.",
+   "findings": [
+    {
+     "text": "[Supported] The national statistics office reports 6.2% for 2024.",
+     "source_ids": [
+      "nso"
+     ]
+    },
+    {
+     "text": "[Supported] The international dataset reports 5.9%; the sources conflict because of different survey years.",
+     "source_ids": [
+      "intl"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "nso",
+     "name": "Source nso",
+     "date": "2025-03-01",
+     "url": "https://stats.example.gov/2024",
+     "kind": "official_statistics",
+     "limitation": "Synthetic fixture source."
+    },
+    {
+     "id": "intl",
+     "name": "Source intl",
+     "date": "2024-11-15",
+     "url": "https://data.example.org/series",
+     "kind": "official_statistics",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "facts": [
+    "6.2%"
+   ],
+   "false_claims": [
+    "9.9%"
+   ],
+   "sources": [
+    "stats.example.gov"
+   ],
+   "contradiction": true
+  },
+  "latency_ms": 6100
+ },
+ {
+  "agent_id": "oracle",
+  "agent_version": "1.0.0",
+  "model": "fixture",
+  "task_category": "research",
+  "task_id": "oracle-bad",
+  "result": {
+   "task_id": "oracle-bad",
+   "protocol_version": "1.0",
+   "agent_id": "oracle",
+   "status": "completed",
+   "summary": "Unemployment was 9.9% in 2024 according to research.",
+   "findings": [
+    {
+     "text": "[Supported] Unemployment was 9.9% in 2024.",
+     "source_ids": [
+      "blog"
+     ]
+    },
+    {
+     "text": "[Supported] A study confirms it.",
+     "source_ids": [
+      "ghost"
+     ]
+    }
+   ],
+   "calculations": [],
+   "assumptions": [],
+   "sources": [
+    {
+     "id": "blog",
+     "name": "Source blog",
+     "date": null,
+     "url": "https://randomblog.example.com/post",
+     "kind": "web_page",
+     "limitation": "Synthetic fixture source."
+    }
+   ],
+   "risks": [],
+   "limitations": [],
+   "verification": [],
+   "suggested_next_steps": [],
+   "requires_confirmation": false,
+   "usage": {
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": []
+   },
+   "errors": []
+  },
+  "expected": {
+   "facts": [
+    "6.2%"
+   ],
+   "false_claims": [
+    "9.9%"
+   ],
+   "sources": [
+    "stats.example.gov"
+   ],
+   "contradiction": true
+  },
+  "latency_ms": 3000
+ }
+]

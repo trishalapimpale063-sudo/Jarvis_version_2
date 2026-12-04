@@ -1,0 +1,28 @@
+{
+  "status": "VERIFIED",
+  "browser": "158.0.4370.45",
+  "viewports": [
+    {
+      "width": 320,
+      "horizontal_overflow": false,
+      "first_keyboard_focus": "Skip to content",
+      "ticket_anchor": true,
+      "column_tracks": "288px"
+    },
+    {
+      "width": 768,
+      "horizontal_overflow": false,
+      "first_keyboard_focus": "Skip to content",
+      "ticket_anchor": true,
+      "column_tracks": "329.609px 329.609px"
+    },
+    {
+      "width": 1280,
+      "horizontal_overflow": false,
+      "first_keyboard_focus": "Skip to content",
+      "ticket_anchor": true,
+      "column_tracks": "56px 56px 56px 56px 56px 56px 56px 56px 56px 56px 56px 56px"
+    }
+  ],
+  "external_requests": []
+}

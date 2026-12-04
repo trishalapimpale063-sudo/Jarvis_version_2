@@ -1,0 +1,22 @@
+{
+  "scenarios": {
+    "alternatives": [
+      {"id": "build", "name": "Build in-house"},
+      {"id": "buy", "name": "Buy a licence"},
+      {"id": "wait", "name": "Wait six months"}
+    ],
+    "scenarios": [
+      {"id": "base", "name": "Baseline demand", "kind": "baseline", "assumptions": ["Demand matches the pilot"]},
+      {"id": "high", "name": "High demand", "kind": "optimistic", "assumptions": ["Two partner schools join"]},
+      {"id": "low", "name": "Demand collapses", "kind": "adverse", "assumptions": ["Pilot users churn"]}
+    ],
+    "outcomes": {
+      "build": {"base": 40, "high": 120, "low": -60},
+      "buy": {"base": 30, "high": 70, "low": -10},
+      "wait": {"base": 0, "high": 20, "low": 0}
+    },
+    "objective": "maximize",
+    "unit": "thousand INR net over 12 months",
+    "outcome_basis": "estimated"
+  }
+}

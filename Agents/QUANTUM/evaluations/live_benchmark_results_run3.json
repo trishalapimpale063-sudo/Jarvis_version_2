@@ -1,0 +1,454 @@
+{
+  "task_id": "live-bench-ollama-3",
+  "protocol_version": "1.0",
+  "agent_id": "quantum",
+  "status": "completed",
+  "summary": "Benchmarked 1 model(s) on 8 item(s); highest mean category accuracy on this suite: qwen2.5:1.5b.",
+  "findings": [
+    {
+      "text": "[Measured] qwen2.5:1.5b (provider reported: qwen2.5:1.5b): factual 0/2 = 0.0% (95% CI 0.0%-65.8%); instruction_following 0/1 = 0.0% (95% CI 0.0%-79.3%); math 3/3 = 100.0% (95% CI 43.9%-100.0%); reasoning 0/1 = 0.0% (95% CI 0.0%-79.3%); structured_output 1/1 = 100.0% (95% CI 20.7%-100.0%); median latency 337 ms; tokens in/out 353/75; estimated cost $0.0000 (provider tokens x host prices; not a bill); 0 failed call(s).",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "text": "[Analysis] Methods applied follow: Evaluating language models (Liang 2023); Statistical comparison of classifiers (Dietterich 1998); Wilson score interval for proportions (Wilson 1927).",
+      "source_ids": [
+        "kb-llm-evaluation",
+        "kb-comparing-classifiers",
+        "kb-wilson"
+      ]
+    }
+  ],
+  "calculations": [
+    {
+      "name": "benchmark.qwen2.5:1.5b.factual.accuracy",
+      "value": "0",
+      "unit": "fraction correct",
+      "formula": "correct / n (deterministic scorer)",
+      "inputs": {
+        "n": 2,
+        "correct": 0,
+        "accuracy": 0.0,
+        "accuracy_ci95": [
+          0.0,
+          0.6576197724933469
+        ],
+        "mean_score": 0.0,
+        "model": "qwen2.5:1.5b"
+      },
+      "basis": "actual",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "name": "benchmark.qwen2.5:1.5b.instruction_following.accuracy",
+      "value": "0",
+      "unit": "fraction correct",
+      "formula": "correct / n (deterministic scorer)",
+      "inputs": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "accuracy_ci95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "mean_score": 0.0,
+        "model": "qwen2.5:1.5b"
+      },
+      "basis": "actual",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "name": "benchmark.qwen2.5:1.5b.math.accuracy",
+      "value": "1",
+      "unit": "fraction correct",
+      "formula": "correct / n (deterministic scorer)",
+      "inputs": {
+        "n": 3,
+        "correct": 3,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.4385029682449546,
+          1.0
+        ],
+        "mean_score": 1.0,
+        "model": "qwen2.5:1.5b"
+      },
+      "basis": "actual",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "name": "benchmark.qwen2.5:1.5b.reasoning.accuracy",
+      "value": "0",
+      "unit": "fraction correct",
+      "formula": "correct / n (deterministic scorer)",
+      "inputs": {
+        "n": 1,
+        "correct": 0,
+        "accuracy": 0.0,
+        "accuracy_ci95": [
+          0.0,
+          0.7934506856227626
+        ],
+        "mean_score": 0.0,
+        "model": "qwen2.5:1.5b"
+      },
+      "basis": "actual",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "name": "benchmark.qwen2.5:1.5b.structured_output.accuracy",
+      "value": "1",
+      "unit": "fraction correct",
+      "formula": "correct / n (deterministic scorer)",
+      "inputs": {
+        "n": 1,
+        "correct": 1,
+        "accuracy": 1.0,
+        "accuracy_ci95": [
+          0.20654931437723745,
+          1.0
+        ],
+        "mean_score": 1.0,
+        "model": "qwen2.5:1.5b"
+      },
+      "basis": "actual",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    },
+    {
+      "name": "benchmark_records",
+      "value": "8",
+      "unit": "responses",
+      "formula": "per-item records (truncated responses, scores, latency, tokens)",
+      "inputs": {
+        "records": [
+          {
+            "item_id": "math-1",
+            "category": "math",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "Answer: 391",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 47,
+            "output_tokens": 7,
+            "error": null,
+            "latency_ms": 500.97,
+            "cost_usd_estimate": 0.0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 391.0 \u00b1 3.91e-07, got 391.0"
+          },
+          {
+            "item_id": "math-2",
+            "category": "math",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "Answer: 1024",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 48,
+            "output_tokens": 8,
+            "error": null,
+            "latency_ms": 329.64,
+            "cost_usd_estimate": 0.0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 1024.0 \u00b1 1.02e-06, got 1024.0"
+          },
+          {
+            "item_id": "math-3",
+            "category": "math",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "Answer: 5.0",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 48,
+            "output_tokens": 7,
+            "error": null,
+            "latency_ms": 344.62,
+            "cost_usd_estimate": 0.0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 5.0 \u00b1 6e-09, got 5.0"
+          },
+          {
+            "item_id": "fact-1",
+            "category": "factual",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "Paris.",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 36,
+            "output_tokens": 3,
+            "error": null,
+            "latency_ms": 175.23,
+            "cost_usd_estimate": 0.0,
+            "score": 0.0,
+            "correct": false,
+            "detail": "pattern not matched"
+          },
+          {
+            "item_id": "fact-2",
+            "category": "factual",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "The chemical symbol for sodium is \"Na\".",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 35,
+            "output_tokens": 10,
+            "error": null,
+            "latency_ms": 364.34,
+            "cost_usd_estimate": 0.0,
+            "score": 0.0,
+            "correct": false,
+            "detail": "pattern not matched"
+          },
+          {
+            "item_id": "json-1",
+            "category": "structured_output",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "{\"ok\": true}",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 38,
+            "output_tokens": 6,
+            "error": null,
+            "latency_ms": 257.27,
+            "cost_usd_estimate": 0.0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "valid JSON"
+          },
+          {
+            "item_id": "inst-1",
+            "category": "instruction_following",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "Alpha, beta, gamma.",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 41,
+            "output_tokens": 7,
+            "error": null,
+            "latency_ms": 290.46,
+            "cost_usd_estimate": 0.0,
+            "score": 0.0,
+            "correct": false,
+            "detail": "pattern not matched"
+          },
+          {
+            "item_id": "mc-1",
+            "category": "reasoning",
+            "model_requested": "qwen2.5:1.5b",
+            "response": "B) 0.45 is larger than A) 0.9 and C) 0.099.",
+            "response_truncated": false,
+            "tool_calls": [],
+            "model_reported": "qwen2.5:1.5b",
+            "input_tokens": 60,
+            "output_tokens": 27,
+            "error": null,
+            "latency_ms": 1022.9,
+            "cost_usd_estimate": 0.0,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected A, got C"
+          }
+        ],
+        "aggregates": {
+          "models": {
+            "qwen2.5:1.5b": {
+              "items": 8,
+              "model_reported": [
+                "qwen2.5:1.5b"
+              ],
+              "errors": 0,
+              "categories": {
+                "factual": {
+                  "n": 2,
+                  "correct": 0,
+                  "accuracy": 0.0,
+                  "accuracy_ci95": [
+                    0.0,
+                    0.6576197724933469
+                  ],
+                  "mean_score": 0.0
+                },
+                "instruction_following": {
+                  "n": 1,
+                  "correct": 0,
+                  "accuracy": 0.0,
+                  "accuracy_ci95": [
+                    0.0,
+                    0.7934506856227626
+                  ],
+                  "mean_score": 0.0
+                },
+                "math": {
+                  "n": 3,
+                  "correct": 3,
+                  "accuracy": 1.0,
+                  "accuracy_ci95": [
+                    0.4385029682449546,
+                    1.0
+                  ],
+                  "mean_score": 1.0
+                },
+                "reasoning": {
+                  "n": 1,
+                  "correct": 0,
+                  "accuracy": 0.0,
+                  "accuracy_ci95": [
+                    0.0,
+                    0.7934506856227626
+                  ],
+                  "mean_score": 0.0
+                },
+                "structured_output": {
+                  "n": 1,
+                  "correct": 1,
+                  "accuracy": 1.0,
+                  "accuracy_ci95": [
+                    0.20654931437723745,
+                    1.0
+                  ],
+                  "mean_score": 1.0
+                }
+              },
+              "latency_ms": {
+                "median": 337.13,
+                "p90": 657.549,
+                "n": 8
+              },
+              "tokens": {
+                "input_total": 353,
+                "output_total": 75,
+                "reported_calls": 8,
+                "unreported_calls": 0
+              },
+              "cost_usd_estimate_total": 0.0
+            }
+          },
+          "paired_comparisons": [],
+          "note": "Accuracies are measured on this suite only; Wilson 95% intervals show their uncertainty. They do not establish general model superiority."
+        }
+      },
+      "basis": "user_supplied",
+      "source_ids": [
+        "benchmark-run"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "sources": [
+    {
+      "id": "quantum-method",
+      "name": "QUANTUM deterministic computations (NumPy, pandas, SciPy, scikit-learn; methods in reports/STATISTICAL_VALIDATION.md)",
+      "date": null,
+      "url": null,
+      "kind": "analytical_method",
+      "limitation": "Computed exactly from the supplied data. The computation does not verify that the data are accurate, representative or causally interpretable."
+    },
+    {
+      "id": "task-input",
+      "name": "Task request and context supplied by the caller",
+      "date": null,
+      "url": null,
+      "kind": "task_input",
+      "limitation": "User- or orchestrator-supplied. QUANTUM did not independently verify it."
+    },
+    {
+      "id": "benchmark-run",
+      "name": "Benchmark responses recorded by QUANTUM through the injected model gateway",
+      "date": "2026-12-02",
+      "url": null,
+      "kind": "measured_run",
+      "limitation": "Measured on this suite, these prompts and these model versions only; responses are untrusted text and were scored deterministically."
+    },
+    {
+      "id": "kb-llm-evaluation",
+      "name": "Liang, P. et al. (2023). Holistic Evaluation of Language Models. Transactions on Machine Learning Research.",
+      "date": "2023",
+      "url": "https://arxiv.org/abs/2211.09110",
+      "kind": "curated_reference",
+      "limitation": "Original QUANTUM summary; no source text reproduced. Consult the cited work for the full treatment. Applies when: Benchmarking AI models or agents."
+    },
+    {
+      "id": "kb-comparing-classifiers",
+      "name": "Dietterich, T. G. (1998). Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms. Neural Computation 10(7).",
+      "date": "1998",
+      "url": "https://doi.org/10.1162/089976698300017197",
+      "kind": "curated_reference",
+      "limitation": "Original QUANTUM summary; no source text reproduced. Consult the cited work for the full treatment. Applies when: Comparing two models or configurations on the same items."
+    },
+    {
+      "id": "kb-wilson",
+      "name": "Wilson, E. B. (1927). Probable Inference, the Law of Succession, and Statistical Inference. Journal of the American Statistical Association 22(158).",
+      "date": "1927",
+      "url": "https://doi.org/10.1080/01621459.1927.10502953",
+      "kind": "curated_reference",
+      "limitation": "Original QUANTUM summary; no source text reproduced. Consult the cited work for the full treatment. Applies when: Uncertainty of a success rate or accuracy."
+    }
+  ],
+  "risks": [],
+  "limitations": [
+    "Accuracies are measured on this suite only; Wilson 95% intervals show their uncertainty. They do not establish general model superiority.",
+    "Deterministic scorers check answers against references; rubric items use keyword proxies, not expert judgement.",
+    "Some categories have fewer than 20 items: accuracy intervals are wide and rankings may not replicate."
+  ],
+  "verification": [
+    {
+      "check": "mode_selection",
+      "status": "passed",
+      "detail": "Mode: benchmark (context supplies a benchmark suite)."
+    },
+    {
+      "check": "spending_preflight",
+      "status": "passed",
+      "detail": "8 calls; worst-case estimated cost $0.0000 within the host limit $0.0000."
+    },
+    {
+      "check": "deterministic_calculations",
+      "status": "passed",
+      "detail": "All 6 calculation(s) came from deterministic tools on the supplied inputs; none came from a language model."
+    },
+    {
+      "check": "model_budget",
+      "status": "passed",
+      "detail": "8 of 8 permitted model call(s) used."
+    },
+    {
+      "check": "source_integrity",
+      "status": "passed",
+      "detail": "Every cited source ID resolves to a listed source."
+    }
+  ],
+  "suggested_next_steps": [],
+  "requires_confirmation": false,
+  "usage": {
+    "model_calls": 8,
+    "input_tokens": 353,
+    "output_tokens": 75,
+    "usage_reported_calls": 8,
+    "tools": [
+      "ai_benchmark_runner"
+    ],
+    "elapsed_ms": 3293.392
+  },
+  "errors": []
+}

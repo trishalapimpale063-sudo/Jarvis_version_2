@@ -1,0 +1,63 @@
+{
+  "mode": "3d",
+  "brief": {
+    "brand": "Refillable dispenser",
+    "purpose": "Inspect the proportions of a proposed desktop soap dispenser",
+    "primary": "#416F64",
+    "audience": "Product design team"
+  },
+  "scene": {
+    "geometry": "cylinder",
+    "dimensions_mm": {
+      "width": 76,
+      "height": 112,
+      "depth": 64
+    },
+    "parts": [
+      {
+        "id": "neck",
+        "geometry": "cylinder",
+        "dimensions_mm": {
+          "width": 32,
+          "height": 12,
+          "depth": 32
+        },
+        "position": [
+          0,
+          62,
+          0
+        ]
+      },
+      {
+        "id": "stem",
+        "parent": "neck",
+        "geometry": "cylinder",
+        "dimensions_mm": {
+          "width": 14,
+          "height": 14,
+          "depth": 14
+        },
+        "position": [
+          0,
+          13,
+          0
+        ]
+      },
+      {
+        "id": "pump",
+        "parent": "stem",
+        "geometry": "box",
+        "dimensions_mm": {
+          "width": 28,
+          "height": 9,
+          "depth": 58
+        },
+        "position": [
+          0,
+          11.5,
+          15
+        ]
+      }
+    ]
+  }
+}

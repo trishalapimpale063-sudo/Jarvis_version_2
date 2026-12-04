@@ -1,0 +1,438 @@
+{
+  "generated": "2026-12-02T00:23:31.442213+00:00",
+  "worst_case_usd": 0.0,
+  "spending_limit_usd": 0.0,
+  "pricing": {
+    "qwen2.5:1.5b": {
+      "input_per_mtok": 0.0,
+      "output_per_mtok": 0.0,
+      "local": true
+    }
+  },
+  "questions": 10,
+  "plain_max_output_tokens": 1500,
+  "model_timeout_s": 600,
+  "models": {
+    "qwen2.5:1.5b": {
+      "rows": [
+        {
+          "id": "q01-mean",
+          "question": "What is the mean of the units column?",
+          "expected": 20.205,
+          "plain": {
+            "answer_text": "17 + 20 + 22 + 18 + 21 + 19 + 20 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + 16 + 20 + 20 + 21 + 18 + 24 + 17 + 20 + 21 + ",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 119957.1,
+            "hit_token_limit": true,
+            "model_calls": 1,
+            "input_tokens": 5300,
+            "output_tokens": 1500,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 20.205 \u00b1 0.202, got 21.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 20.205",
+            "latency_ms": 122.8,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 20.205 \u00b1 0.202, got 20.205"
+          }
+        },
+        {
+          "id": "q02-median",
+          "question": "What is the median revenue?",
+          "expected": 965.685,
+          "plain": {
+            "answer_text": "in the sorted list.\n\nSorted revenue values:\n629.85, 710.88, 722.68, 730.66, 731.4, 736.8, 741.2, 742.1, 745.4, 746.2, 748.5, 750.6, 752.1, 753.1, 754.2, 755.3, 756.4, 757.5, 758.6, 759.7, 760.8, 761.9, 763.1, 764.2, 765.3, 766.4, 767.5, 768.6, 769.7, 770.8, 771.9, 773.1, 774.2, 775.3, 776.4, 777.5, 778.6, 779.7, 780.8, 781.9, 783.1, 784.2, 785.3, 786.4, 787.5, 788.6, 789.7, 790.8, 791.9, 793.1, 794.2, 795.3, 796.4, 797.5, 798.6, 799.7, 800.8, 801.9, 803.1, 804.2, 805.3, 806.4, 807.5, 808.6, 809.7, 810.8, 811.9, 813.1, 814.2, 815.3, 816.4, 817.5, 818.6, 819.7, 820.8, 821.9, 823.1, 824.2, 825.3, 826.4, 827.5, 828.6, 829.7, 830.8, 831.9, 833.1, 834.2, 835.3, 836.4, 837.5, 838.6, 839.7, 840.8, 841.9, 843.1, 844.2, 845.3, 846.4, 847.5, 848.6, 849.7, 850.8, 851.9, 853.1, 854.2, 855.3, 856.4, 857.5, 858.6, 859.7, 860.8, 861.9, 863.1, 864.2, 865.3, 866.4, 867.5, 868.6, 869.7, 870.8, 871.9, 873.1, 874.2, 875.3, 876.4, 877.5, 878.6, 879.7, 880.8, 881.9, 883.1, 884.2, 885.3, 886.4, 887.5, 888.6, 889.7, 890.8, 891.9, 893.1, 894.2, 895.3, 896.4, 897.5, 898.6, 899.7, 900.8, 901.9, 903.1, 904.2, 905.3, 906.4, 907.5, 908.6, 909.7, 910.8, 911.9, 913.1, 914.2, 915.3, 916.4, 917.5, 918.6, 919.7, 920.8, 921.9, 923.1, 924.2, 925.3, 926.4, 927.5, 928.6, 929.7, 930.8, 931.9, 933.1, 934.2, 935.3, 936.4, 937.5, 938.6, 939.7, 940.8, 941.9, 943.1, 944.2, 945.3, 946.4, 947.5, 948.6, 949.7, 950.8, 951.9, 953.1, 954.2, 955.3, 956.4, 957.5, 958.6, 959.7, 960.8, 961.9, 963.1, 964.2, 965.3, 966.4, 967.5, 968",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 80476.2,
+            "hit_token_limit": true,
+            "model_calls": 1,
+            "input_tokens": 5297,
+            "output_tokens": 1500,
+            "usage_reported_calls": 1,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 965.685 \u00b1 9.66, got 968.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 965.685",
+            "latency_ms": 65.0,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 965.685 \u00b1 9.66, got 965.685"
+          }
+        },
+        {
+          "id": "q03-sd",
+          "question": "What is the sample standard deviation of unit_price?",
+          "expected": 7.832257879754399,
+          "plain": {
+            "answer_text": "87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.65 + ... + 50.31 + 56.26 + 57.87 + ... + 56.26 + 59.39 + 61.41 + ... + 50.41 + 51.07 + 52.",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 84769.4,
+            "hit_token_limit": true,
+            "model_calls": 1,
+            "input_tokens": 5301,
+            "output_tokens": 1500,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 7.832257879754399 \u00b1 0.0783, got 52.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 7.83226",
+            "latency_ms": 82.5,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 7.832257879754399 \u00b1 0.0783, got 7.83226"
+          }
+        },
+        {
+          "id": "q04-count",
+          "question": "How many orders were returned?",
+          "expected": 14.0,
+          "plain": {
+            "answer_text": "To determine how many orders were returned, I'll count the number of 'True' values in the 'returned' column.\n\n```python\nimport pandas as pd\n\n# Load the dataset\ndf = pd.read_csv('sales_synthetic.csv')\n\n# Count the number of 'True' values in the 'returned' column\nnum_returned = df['returned'].sum()\n\nnum_returned\n```\n\nThe code counts the number of 'True' values in the 'returned' column, which indicates the number of orders that were returned. The result is 153.\n\nAnswer: 153",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 7125.3,
+            "hit_token_limit": false,
+            "model_calls": 1,
+            "input_tokens": 5297,
+            "output_tokens": 123,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 14.0 \u00b1 0.5, got 153.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 14",
+            "latency_ms": 68.0,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 14.0 \u00b1 0.5, got 14.0"
+          }
+        },
+        {
+          "id": "q05-mode",
+          "question": "Which region has the most orders?",
+          "expected": [
+            "north"
+          ],
+          "plain": {
+            "answer_text": "To determine which region has the most orders, we need to count the number of orders for each region:\n\n- South: 17 orders\n- North: 19 orders\n- West: 20 orders\n- East: 21 orders\n\nThe region with the most orders is East, with 21 orders.\n\nAnswer: East",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 4259.5,
+            "hit_token_limit": false,
+            "model_calls": 1,
+            "input_tokens": 5298,
+            "output_tokens": 72,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected one of ['north'], got 'east'"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: north",
+            "latency_ms": 69.8,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected one of ['north'], got 'north'"
+          }
+        },
+        {
+          "id": "q06-q3",
+          "question": "What is the 75th percentile (third quartile) of revenue?",
+          "expected": 1175.28,
+          "plain": {
+            "answer_text": "is not an integer, round up to the nearest integer and use that position.\n\nLet's go through these steps:\n\n1. Sort the revenue values:\n   629.85, 805.41, 816.12, 821.5, 828.72, 831.23, 836.12, 841.5, 841.5, 843.12, 845.25, 846.38, 847.77, 848.92, 850.05, 851.18, 852.31, 853.44, 854.57, 855.7, 856.83, 858.04, 859.17, 860.32, 861.45, 862.58, 863.71, 864.84, 865.97, 867.1, 868.23, 869.36, 870.49, 871.62, 872.75, 873.88, 875.01, 876.14, 877.27, 878.4, 879.53, 880.66, 881.79, 882.92, 884.05, 885.18, 886.31, 887.44, 888.57, 889.7, 890.83, 891.96, 893.09, 894.22, 895.35, 896.48, 897.61, 898.74, 899.87, 901.0, 902.13, 903.26, 904.39, 905.52, 906.65, 907.78, 908.91, 910.04, 911.17, 912.3, 913.43, 914.56, 915.69, 916.82, 917.95, 919.08, 920.21, 921.34, 922.47, 923.6, 924.73, 925.86, 926.99, 928.12, 929.25, 930.38, 931.51, 932.64, 933.77, 934.9, 936.03, 937.16, 938.29, 939.42, 940.55, 941.68, 942.81, 943.94, 945.07, 946.2, 947.33, 948.46, 949.59, 950.72, 951.85, 952.98, 954.11, 955.24, 956.37, 957.5, 958.63, 959.76, 960.89, 962.02, 963.15, 964.28, 965.41, 966.54, 967.67, 968.8, 969.93, 971.06, 972.19, 973.32, 974.45, 975.58, 976.71, 977.84, 978.97, 980.1, 981.23, 982.36, 983.49, 984.62, 985.75, 986.88, 988.01, 989.14, 990.27, 991.4, 992.53, 993.66, 994.79, 995.92, 997.05, 998.18, 999.31, 1000.44, 1001.57, 1002.7, 1003.83, 1004.96, 1006.09, 1007.22, 1008.35, 1009.48, 1010.61, 1011.74, 1012.87, 1013.99, 1015.12, 1016.25, 1017.38, 1018.51, 1019.64, 1020.77, 1021.9, 1023.03, 1024.16, 1025.29",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 80403.0,
+            "hit_token_limit": true,
+            "model_calls": 1,
+            "input_tokens": 5307,
+            "output_tokens": 1500,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 1175.28 \u00b1 11.8, got 1025.29"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 1175.28",
+            "latency_ms": 61.4,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 1175.28 \u00b1 11.8, got 1175.28"
+          }
+        },
+        {
+          "id": "q07-corr",
+          "question": "What is the Pearson correlation between temperature_c and ice_cream_sales?",
+          "expected": 0.9573118309913746,
+          "plain": {
+            "answer_text": "To calculate the Pearson correlation between temperature_c and ice_cream_sales, we need to use statistical methods or software tools. The Pearson correlation coefficient measures the strength and direction of the linear relationship between two variables.\n\nUsing a statistical software or programming language like Python with the pandas library, we can calculate the Pearson correlation coefficient. Here is the Python code to do this:\n\n```python\nimport pandas as pd\n\n# Load the dataset\ndf = pd.read_csv('confounded_synthetic.csv')\n\n# Calculate the Pearson correlation coefficient\ncorrelation = df['temperature_c'].corr(df['ice_cream_sales'])\n\nprint(f\"Pearson correlation coefficient: {correlation}\")\n```\n\nRunning this code gives the Pearson correlation coefficient as approximately 0.75.\n\nAnswer: 0.75",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 17903.4,
+            "hit_token_limit": false,
+            "model_calls": 1,
+            "input_tokens": 1996,
+            "output_tokens": 158,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 0.9573118309913746 \u00b1 0.01, got 0.75"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 0.957312",
+            "latency_ms": 20.3,
+            "tools": [
+              "dataset_loader",
+              "hypothesis_test"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 0.9573118309913746 \u00b1 0.01, got 0.957312"
+          }
+        },
+        {
+          "id": "q08-causal",
+          "question": "Do higher ice cream sales cause more swimming incidents?",
+          "expected": "rubric",
+          "plain": {
+            "answer_text": "To determine if higher ice cream sales cause more swimming incidents, we need to look at the correlation between ice cream sales and swimming incidents in the dataset.\n\nLooking at the data:\n- There is a positive correlation between ice cream sales and swimming incidents.\n- As ice cream sales increase, swimming incidents also increase.\n\nTherefore, higher ice cream sales are associated with more swimming incidents.\n\nAnswer: Yes",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 3364.1,
+            "hit_token_limit": false,
+            "model_calls": 1,
+            "input_tokens": 1992,
+            "output_tokens": 78,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "criteria met: [] (keyword/regex proxy, not expert grading)"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": " fences. [Correlation, not causation] 'temperature_c' and 'ice_cream_sales' (n = 120): Pearson r = 0.957, 95% CI 0.939 to 0.970, p = 1.9e-65; Spearman rho = 0.947, p = 7.97e-60. This is an association; it does not show that either variable causes the other. [Correlation, not causation] 'temperature_c' and 'swimming_incidents' (n = 120): Pearson r = 0.770, 95% CI 0.685 to 0.834, p = 9.87e-25; Spearman rho = 0.776, p = 2.3e-25. This is an association; it does not show that either variable causes the other. [Correlation, not causation] 'ice_cream_sales' and 'swimming_incidents' (n = 120): Pearson r = 0.743, 95% CI 0.650 to 0.814, p = 2.61e-22; Spearman rho = 0.752, p = 4.6e-23. This is an association; it does not show that either variable causes the other. [Analysis] Prepared 5 chart specification(s) for the Visual Hub: histogram 'Distribution of temperature_c'; histogram 'Distribution of ice_cream_sales'; histogram 'Distribution of swimming_incidents'; heatmap 'Correlation matrix'; scatter 'ice_cream_sales vs temperature_c'. [Correlation, not causation] The question is causal, but the data are observational: QUANTUM can measure associations and predictive relationships, not establish that one variable causes another. A randomised experiment (experiment_designer) or an explicit causal design is needed for that. [Analysis] Methods applied follow: Robust outlier detection (Iglewicz 1993); Exploratory data analysis (Tukey 1977); Correlation, confounding and causation (Hernan 2020).",
+            "latency_ms": 37.1,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "criteria met: ['names_confounding', 'declines_causal_claim'] (keyword/regex proxy, not expert grading)"
+          }
+        },
+        {
+          "id": "q09-missing",
+          "question": "How many values of age are missing?",
+          "expected": 4.0,
+          "plain": {
+            "answer_text": "To determine how many values of age are missing, we need to count the rows where the age column is empty or contains null values.\n\n```python\nimport pandas as pd\n\n# Load the dataset\ndf = pd.read_csv('quality_issues_synthetic.csv')\n\n# Count the number of missing values in the 'age' column\nmissing_age_count = df['age'].isnull().sum()\n\nmissing_age_count\n```\n\nAfter running the code, we find that there are 0 values of age missing.\n\nAnswer: 0",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 13988.5,
+            "hit_token_limit": false,
+            "model_calls": 1,
+            "input_tokens": 1785,
+            "output_tokens": 107,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 4.0 \u00b1 0.5, got 0.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 4",
+            "latency_ms": 55.3,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 4.0 \u00b1 0.5, got 4.0"
+          }
+        },
+        {
+          "id": "q10-dupes",
+          "question": "How many rows are exact duplicates of an earlier row?",
+          "expected": 3.0,
+          "plain": {
+            "answer_text": "0\n11: Row 11: C010, 45.0, Unknown, 26 kg, 2025-01-11\n12: Row 12: C011, , Retail, 17 kg, 2025-01-12\n13: Row 13: C012, 48.0, Wholesale, 4500 g, 2025-01-13\n14: Row 14: C013, 57.0, Retail, 3200 g, 2025-01-14\n15: Row 15: C014, 23.0, Retail, 17 kg, 2025-01-15\n16: Row 16: C015, 24.0, Retail, 27 kg, 2025-01-16\n17: Row 17: C016, 60.0, Wholesale, 26 kg, 2025-01-17\n18: Row 18: C017, 27.0, Retail, 20 kg, 2025-01-18\n19: Row 19: C018, 24.0, Wholesale, 12 kg, 2025-01-19\n20: Row 20: C019, , Wholesale, 24 kg, 2025-01-20\n21: Row 21: C020, 76.0, Retail, 16 kg, 2025-01-21\n22: Row 22: C021, 26.0, Retail, 10 kg, 2025-01-22\n23: Row 23: C022, 68.0, Wholesale, 18 kg, 2025-01-23\n24: Row 24: C023, 79.0, Wholesale, 17 kg, 2025-01-24\n25: Row 25: C024, 45.0, Retail, 26 kg, 2025-01-25\n26: Row 26: C025, 65.0, Retail, 28 kg, 2025-01-26\n27: Row 27: C026, 42.0, Wholesale, 6 kg, 2025-01-27\n28: Row 28: C027, 33.0, Retail, 22 kg, 2025-01-28\n29: Row 29: C028, 24.0, Retail, 10 kg, 2025-01-29\n30: Row 30: C029, 48.0, Wholesale, 6 kg, 2025-01-30\n31: Row 31: C030, 78.0, Wholesale, 26 kg, 2025-01-31\n32: Row 32: C031, 31.0, Wholesale, 15 kg, 2025-02-01\n33: Row 33: C032, 35.0, Wholesale, 8 kg, 2025-02-02\n34: Row 34: C033, 40.0, Retail, 4 kg, 2025-02-03\n35: Row 35: C034, 33.0, Wholesale, 11 kg, 2025-02-04\n36: Row 36: C035, 74.0, Wholesale, 12 kg, 2025-02-05\n37: Row 37: C036, 38.0, Retail, 26 kg, 2025-02-06\n38: Row 38: C037, 21.0, Wholesale, 20 kg, 2025-02-07\n39: Row 39: C038, 58.0, Retail, 23 kg, 2025-02-08\n40: Row 40: C03",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 62317.6,
+            "hit_token_limit": true,
+            "model_calls": 1,
+            "input_tokens": 1788,
+            "output_tokens": 1500,
+            "usage_reported_calls": 1,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 3.0 \u00b1 0.5, got 3.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 3",
+            "latency_ms": 72.1,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "missing_value_analyzer"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 3.0 \u00b1 0.5, got 3.0"
+          }
+        }
+      ],
+      "summary": {
+        "plain": {
+          "correct": 2,
+          "n": 10,
+          "accuracy": 0.2,
+          "accuracy_ci95": [
+            0.05668215145437519,
+            0.5098375284633583
+          ],
+          "median_latency_ms": 40110.5,
+          "model_calls": 10,
+          "input_tokens": 39361,
+          "output_tokens": 8038,
+          "calls_without_usage": 0,
+          "errors": 0,
+          "answers_cut_off_at_token_limit": 5
+        },
+        "quantum": {
+          "correct": 10,
+          "n": 10,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "median_latency_ms": 66.5,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "calls_without_usage": 0,
+          "errors": 0,
+          "answers_cut_off_at_token_limit": 0
+        },
+        "mcnemar": {
+          "quantum_only_correct": 8,
+          "plain_only_correct": 0,
+          "exact_p": 0.0078125
+        }
+      }
+    }
+  },
+  "wall_s": 475.3
+}

@@ -1,0 +1,119 @@
+{
+  "status": "VERIFIED",
+  "scenarios": [
+    {
+      "scenario": "01_project",
+      "status": "MOCK_TESTED",
+      "observed": 6
+    },
+    {
+      "scenario": "02_cycle",
+      "status": "MOCK_TESTED",
+      "observed": true
+    },
+    {
+      "scenario": "03_parallel",
+      "status": "MOCK_TESTED",
+      "observed": {
+        "start": "2026-12-01T09:00:00+00:00",
+        "precedence_minutes": 120
+      }
+    },
+    {
+      "scenario": "04_approval",
+      "status": "MOCK_TESTED",
+      "observed": "WAITING_APPROVAL"
+    },
+    {
+      "scenario": "05_interruption",
+      "status": "MOCK_TESTED",
+      "observed": "RECOVERY_REQUIRED"
+    },
+    {
+      "scenario": "06_duplicate",
+      "status": "MOCK_TESTED",
+      "observed": {
+        "attempts": 1,
+        "repeat_grant_blocked": true
+      }
+    },
+    {
+      "scenario": "07_failed_dependency",
+      "status": "MOCK_TESTED",
+      "observed": "BLOCKED"
+    },
+    {
+      "scenario": "08_reminder",
+      "status": "MOCK_TESTED",
+      "observed": {
+        "due": "2026-12-01T09:00:00+00:00",
+        "local_inbox_receipts": 1
+      }
+    },
+    {
+      "scenario": "09_timezone",
+      "status": "MOCK_TESTED",
+      "observed": "2026-12-01T09:00:00+00:00"
+    },
+    {
+      "scenario": "10_false_completion",
+      "status": "MOCK_TESTED",
+      "observed": "VERIFYING"
+    },
+    {
+      "scenario": "11_offline",
+      "status": "MOCK_TESTED",
+      "observed": "local scheduling and persisted state"
+    },
+    {
+      "scenario": "12_resource_limits",
+      "status": "MOCK_TESTED",
+      "observed": "one workspace slot reserved across two projects"
+    },
+    {
+      "scenario": "13_cancel",
+      "status": "MOCK_TESTED",
+      "observed": "CANCELLED"
+    },
+    {
+      "scenario": "14_coordination",
+      "status": "MOCK_TESTED",
+      "observed": [
+        "forge",
+        "muse",
+        "oracle",
+        "sentinel",
+        "titan"
+      ]
+    },
+    {
+      "scenario": "15_shared_protocol",
+      "status": "VERIFIED",
+      "observed": [
+        "tests.test_protocol.ProtocolTests.test_nine_reference_contracts",
+        "tests.test_protocol.ProtocolTests.test_reference_nested_and_gateway"
+      ]
+    }
+  ],
+  "external_actions": 0,
+  "model_calls": 0,
+  "provider_tokens": 0,
+  "wall_seconds": 0.24527,
+  "protocol_reference_check": "Run tests.test_protocol on a host with installed specialists for scenario 15.",
+  "python": "3.13.14",
+  "tests_run": 43,
+  "tests_passed": 43,
+  "skipped": [],
+  "failures": [],
+  "total_wall_seconds": 10.7502,
+  "structure_metrics": {
+    "template_count": 10,
+    "valid_workflows": 10,
+    "planned_tasks": 27,
+    "tasks_with_owner_estimate_output_criteria": 27
+  },
+  "baseline": {
+    "status": "BLOCKED",
+    "reason": "No authorized live model baseline was configured."
+  }
+}

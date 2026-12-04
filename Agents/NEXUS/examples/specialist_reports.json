@@ -1,0 +1,88 @@
+{
+  "reports": [
+    {
+      "agent_id": "atlas",
+      "objective": "Assess whether the available budget supports the planned launch",
+      "result": {
+        "protocol_version": "1.0", "task_id": "jarvis-41-atlas", "agent_id": "atlas", "status": "completed",
+        "summary": "Launch spending of INR 8 lakh exceeds available funds of INR 3 lakh.",
+        "findings": [
+          {"text": "Launch spending of INR 8 lakh exceeds available funds of INR 3 lakh.", "source_ids": ["task-input", "calc-budget"]},
+          {"text": "Cash runway covers 2 months at the current burn rate.", "source_ids": ["calc-budget"]}
+        ],
+        "calculations": [{"name": "funding_gap", "value": "500000", "unit": "INR", "formula": "launch_spend - available_funds", "inputs": {"launch_spend": "800000", "available_funds": "300000"}, "basis": "user_supplied", "source_ids": ["task-input"]}],
+        "assumptions": ["Monthly burn stays at INR 1.5 lakh."],
+        "sources": [
+          {"id": "task-input", "name": "User budget sheet", "date": null, "url": null, "kind": "task_input", "limitation": "User supplied."},
+          {"id": "calc-budget", "name": "ATLAS budget analyzer", "date": null, "url": null, "kind": "analytical_method", "limitation": "Computed from supplied figures."}
+        ],
+        "risks": [], "limitations": ["Figures were supplied by the user."],
+        "verification": [{"check": "budget_reconciliation", "status": "passed", "detail": "Totals reconcile."}],
+        "suggested_next_steps": [], "requires_confirmation": false,
+        "usage": {"model_calls": 0, "input_tokens": 0, "output_tokens": 0, "usage_reported_calls": 0, "tools": ["budget_analyzer"]}, "errors": []
+      }
+    },
+    {
+      "agent_id": "titan",
+      "objective": "Maximise speed to market for the study-planner app",
+      "result": {
+        "protocol_version": "1.0", "task_id": "jarvis-41-titan", "agent_id": "titan", "status": "completed",
+        "summary": "Launch quickly; the market is open.",
+        "findings": [
+          {"text": "[Recommendation] Build and launch the MVP within 4 weeks to capture the open market.", "source_ids": ["task-input"]},
+          {"text": "[Assumption] There are no direct competitors in this niche.", "source_ids": ["task-input"]},
+          {"text": "[Unverified] Students will pay INR 299 per month.", "source_ids": ["model-1"]}
+        ],
+        "calculations": [],
+        "assumptions": ["Customers adopt the product within the first month."],
+        "sources": [
+          {"id": "task-input", "name": "User idea brief", "date": null, "url": null, "kind": "task_input", "limitation": "User supplied."},
+          {"id": "model-1", "name": "Model synthesis", "date": null, "url": null, "kind": "model_hypothesis", "limitation": "Unverified model output."}
+        ],
+        "risks": ["Demand is untested."], "limitations": [],
+        "verification": [{"check": "evidence_status", "status": "qualified", "detail": "Some findings are assumptions."}],
+        "suggested_next_steps": [], "requires_confirmation": false,
+        "usage": {"model_calls": 1, "input_tokens": 400, "output_tokens": 200, "usage_reported_calls": 1, "tools": []}, "errors": []
+      }
+    },
+    {
+      "agent_id": "forge",
+      "objective": "Assess engineering feasibility of the MVP",
+      "result": {
+        "protocol_version": "1.0", "task_id": "jarvis-41-forge", "agent_id": "forge", "status": "completed",
+        "summary": "The MVP needs about 12 weeks; delay the launch.",
+        "findings": [
+          {"text": "Building the MVP requires at least 12 weeks of engineering; the offline sync module alone needs 8 weeks.", "source_ids": ["repo-scan"]},
+          {"text": "Delay the launch until the sync module passes integration tests.", "source_ids": ["repo-scan"]}
+        ],
+        "calculations": [],
+        "assumptions": ["One developer working 30 hours per week."],
+        "sources": [{"id": "repo-scan", "name": "Repository analysis of the prototype", "date": "2026-11-28", "url": null, "kind": "file_snapshot", "limitation": "Prototype code only."}],
+        "risks": ["Sync conflicts may corrupt user data."], "limitations": ["Estimate assumes the current team size."],
+        "verification": [{"check": "estimate_basis", "status": "passed", "detail": "Based on module inventory."}],
+        "suggested_next_steps": [], "requires_confirmation": false,
+        "usage": {"model_calls": 0, "input_tokens": 0, "output_tokens": 0, "usage_reported_calls": 0, "tools": []}, "errors": []
+      }
+    },
+    {
+      "agent_id": "oracle",
+      "objective": "Research existing competitors",
+      "result": {
+        "protocol_version": "1.0", "task_id": "jarvis-41-oracle", "agent_id": "oracle", "status": "completed",
+        "summary": "Three direct competitors exist.",
+        "findings": [
+          {"text": "Three direct competitors already offer similar functionality in this niche.", "source_ids": ["doc-1", "doc-2"]}
+        ],
+        "calculations": [], "assumptions": [],
+        "sources": [
+          {"id": "doc-1", "name": "Competitor A product page", "date": "2026-11-20", "url": "https://example.com/a", "kind": "web_document", "limitation": "Vendor claims."},
+          {"id": "doc-2", "name": "App store listing review", "date": "2026-11-18", "url": "https://example.com/b", "kind": "web_document", "limitation": "Snapshot in time."}
+        ],
+        "risks": [], "limitations": ["Search limited to English-language sources."],
+        "verification": [{"check": "source_dates", "status": "passed", "detail": "Sources dated within 30 days."}],
+        "suggested_next_steps": [], "requires_confirmation": false,
+        "usage": {"model_calls": 0, "input_tokens": 0, "output_tokens": 0, "usage_reported_calls": 0, "tools": []}, "errors": []
+      }
+    }
+  ]
+}

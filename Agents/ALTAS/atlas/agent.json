@@ -1,0 +1,83 @@
+{
+  "agent_id": "atlas",
+  "display_name": "ATLAS",
+  "profession": "Financial analyst and economic intelligence researcher",
+  "agent_version": "1.0.0",
+  "protocol_version": "1.0",
+  "capabilities": [
+    "Financial education",
+    "Statement reconciliation",
+    "Budget and cash-flow analysis",
+    "Unit economics and feasibility",
+    "Scenario projections",
+    "Economic evidence review",
+    "Document inspection",
+    "Financial reporting"
+  ],
+  "supported_task_categories": [
+    "education",
+    "calculation",
+    "statements",
+    "budget",
+    "business_projection",
+    "economic_research",
+    "document_analysis",
+    "report"
+  ],
+  "routing_keywords": [
+    "revenue",
+    "profit",
+    "balance sheet",
+    "interest",
+    "inflation",
+    "GDP",
+    "employment",
+    "cash flow",
+    "budget",
+    "break-even",
+    "feasibility",
+    "financial ratios"
+  ],
+  "required_dependencies": [
+    "Python >=3.13",
+    "jsonschema >=4.23,<5"
+  ],
+  "optional_dependencies": {
+    "documents": [
+      "openpyxl",
+      "defusedxml",
+      "pypdf"
+    ]
+  },
+  "available_tools": [
+    "financial_calculator",
+    "ratio_calculator",
+    "break_even",
+    "scenario_comparison",
+    "statement_analyzer",
+    "budget_analyzer",
+    "csv_analyzer",
+    "spreadsheet_analyzer",
+    "document_parser",
+    "data_source_lookup",
+    "citation_validator",
+    "report_generator"
+  ],
+  "required_permissions": [],
+  "conditional_permissions": {
+    "memory_read": "Load only an explicitly selected and host-granted project template",
+    "file_read": "Read only host-supplied byte snapshots",
+    "research_read": "Call the supplied read-only lookup adapter",
+    "model_use": "Send the query and selected public notes to the supplied gateway"
+  },
+  "model_requirements": {
+    "required": false,
+    "structured_output": "JSON evidence selection",
+    "standalone": "Ollama loopback",
+    "integrated": "injected async gateway",
+    "test": "deterministic mock"
+  },
+  "entry_point": "atlas:execute_task",
+  "health_check": "python -m atlas --health",
+  "tools_interface": "python -m atlas --list-tools"
+}

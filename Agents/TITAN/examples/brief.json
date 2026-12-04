@@ -1,0 +1,22 @@
+{
+  "idea": "Done-for-you websites for independent physiotherapy clinics, live in one week",
+  "problem": "Clinic owners lose bookings because their sites are outdated and lack online booking",
+  "target_customer": "Independent physiotherapy clinics with 1-5 practitioners in Pune",
+  "solution": "Clinic-specific templates with booking and reminders, built with AI-assisted tooling",
+  "existing_alternatives": ["DIY website builders", "Freelance developers", "Local agencies"],
+  "differentiation": "Clinic-specific templates with booking and reminder setup included, live in seven days",
+  "channels": ["Direct outreach to clinics", "Referrals from physiotherapy associations"],
+  "business_type": "b2b",
+  "stage": "validation",
+  "resources": {"budget": "50000", "currency": "INR", "hours_per_week": 15, "months": 6, "skills": ["web development", "sales"]},
+  "demand_evidence": [
+    {"type": "interviews", "count": 12, "description": "12 clinic owners interviewed about missed bookings"},
+    {"type": "preorders", "count": 3, "description": "3 clinics paid a deposit"}
+  ],
+  "willingness_to_pay": [{"amount": "25000", "currency": "INR", "period": "one_time", "source": "preorder", "count": 3}],
+  "startup_costs": [{"name": "Templates and tools", "amount": "15000"}, {"name": "Hosting for pilots", "amount": "5000"}],
+  "technical_requirements": "Static site templates, booking integration, hosting",
+  "operations_notes": "Founder builds each site; booking setup is scripted",
+  "competitors": ["Agency A", "Freelancer marketplace B"],
+  "assumptions": ["Clinics will renew hosting annually", "Associations will refer members"]
+}

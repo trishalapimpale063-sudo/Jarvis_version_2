@@ -1,0 +1,195 @@
+[
+  {
+    "id": "current-ratio",
+    "category": "Corporate finance",
+    "terms": ["current ratio", "current assets", "current liabilities", "working capital"],
+    "text": "Divide current assets by current liabilities to obtain the current ratio. Working capital measures the difference between the same two amounts. Both are snapshots. Cash collection and payment dates matter when assessing whether bills can be paid on time.",
+    "source": "OpenStax · Liquidity Ratios",
+    "url": "https://openstax.org/books/principles-finance/pages/6-3-liquidity-ratios",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "revenue-profit",
+    "category": "Financial terminology",
+    "terms": [
+      "revenue",
+      "profit",
+      "expenses",
+      "income statement",
+      "profitability"
+    ],
+    "text": "Revenue measures sales before expenses. Net profit is the income left after all expenses for the period. A business can grow sales and still lose money if its expenses rise faster.",
+    "source": "SEC · Beginners' Guide to Financial Statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "published": "2014-01-12",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "balance-sheet",
+    "category": "Accounting",
+    "terms": [
+      "balance sheet",
+      "assets",
+      "liabilities",
+      "equity"
+    ],
+    "text": "A balance sheet reports assets, liabilities and equity at a date. Assets must equal liabilities plus equity. A mismatch calls for checking scope, units and missing line items before interpreting ratios.",
+    "source": "SEC · Beginners' Guide to Financial Statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "published": "2014-01-12",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "cash-flow",
+    "category": "Corporate finance",
+    "terms": [
+      "cash flow",
+      "cash-flow",
+      "operating cash",
+      "cash and profit",
+      "liquidity"
+    ],
+    "text": "Operating cash flow tracks cash from running the business. Accrual profit can include sales awaiting collection and expenses with no current cash payment. Read operating, investing and financing flows together to explain the change in cash.",
+    "source": "SEC · Beginners' Guide to Financial Statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "published": "2014-01-12",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "margin",
+    "category": "Accounting",
+    "terms": [
+      "margin",
+      "operating margin",
+      "net margin",
+      "financial ratios"
+    ],
+    "text": "Margins express a specified level of profit as a percentage of revenue. Label the profit measure and compare businesses with similar operations and accounting periods.",
+    "source": "SEC · Beginners' Guide to Financial Statements",
+    "url": "https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements",
+    "published": "2014-01-12",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "interest",
+    "category": "Financial mathematics",
+    "terms": [
+      "simple interest",
+      "compound interest",
+      "compounding",
+      "interest rate"
+    ],
+    "text": "Simple interest accrues on the original principal. With compounding, interest enters the balance used for later periods. A projection needs the starting amount, rate, time and compounding frequency.",
+    "source": "Investor.gov · Compound Interest Calculator",
+    "url": "https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "break-even",
+    "category": "Business finance",
+    "terms": [
+      "break even",
+      "break-even",
+      "contribution margin",
+      "unit economics",
+      "fixed costs",
+      "variable cost"
+    ],
+    "text": "Each sale contributes its price less its variable cost toward fixed costs. With positive contribution per unit, divide fixed costs by that contribution and round up to a whole unit for minimum sales volume.",
+    "source": "OpenStax · Calculate a Break-Even Point",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "scenarios",
+    "category": "Risk management",
+    "terms": [
+      "scenario",
+      "sensitivity",
+      "risk assessment",
+      "feasibility",
+      "startup cost"
+    ],
+    "text": "Test whether the business can cover fixed costs if sales volume, unit price or unit cost changes. Show the inputs for each scenario so readers can see which change drives a shortfall.",
+    "source": "OpenStax · Break-Even Sensitivity Analysis",
+    "url": "https://openstax.org/books/principles-managerial-accounting/pages/3-3-perform-break-even-sensitivity-analysis-for-a-single-product-under-changing-business-situations",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "inflation",
+    "category": "Economics",
+    "terms": [
+      "inflation",
+      "consumer price index",
+      "cpi"
+    ],
+    "text": "A consumer price index tracks changes in prices for a defined basket. An inflation rate compares index levels over a stated interval. Geography, population and seasonal adjustment affect comparisons.",
+    "source": "U.S. Bureau of Labor Statistics · CPI FAQ",
+    "url": "https://www.bls.gov/cpi/questions-and-answers.htm",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "growth",
+    "category": "Economics",
+    "terms": [
+      "gdp",
+      "economic growth",
+      "gross domestic product"
+    ],
+    "text": "GDP measures production within an economy. Real GDP adjusts for price changes. Before comparing growth rates, check whether they describe quarter-to-quarter, annualized or year-over-year changes.",
+    "source": "U.S. Bureau of Economic Analysis · GDP",
+    "url": "https://www.bea.gov/data/gdp/gross-domestic-product",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "employment",
+    "category": "Economics",
+    "terms": [
+      "employment",
+      "unemployment",
+      "labor force",
+      "labour force"
+    ],
+    "text": "The unemployment rate uses the labor force as its denominator. Interpret a change alongside employment and labor force participation because people can move into or out of the labor force.",
+    "source": "U.S. Bureau of Labor Statistics · CPS definitions",
+    "url": "https://www.bls.gov/cps/definitions.htm",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "monetary-fiscal",
+    "category": "Economics",
+    "terms": [
+      "monetary policy",
+      "fiscal policy",
+      "central bank",
+      "interest rates"
+    ],
+    "text": "Monetary policy uses central bank instruments to influence economic conditions. Fiscal policy uses government spending and taxes. Identify the institution and jurisdiction before interpreting a policy change.",
+    "source": "Federal Reserve · Monetary and fiscal policy",
+    "url": "https://www.federalreserve.gov/faqs/money_12855.htm",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "industry",
+    "category": "Analytical frameworks",
+    "terms": [
+      "market research",
+      "industry trends",
+      "market size",
+      "competitive analysis"
+    ],
+    "text": "Define the market by product, geography and customer group. Compare demand, pricing and competition using observations from the same market and period. Record gaps before using a market estimate in a sales projection.",
+    "source": "U.S. Small Business Administration · Market research and competitive analysis",
+    "url": "https://legacy.sba.gov/es/guia-de-negocios/planifique-su-empresa/investigacion-de-mercado-y-analisis-competitivo",
+    "published": null,
+    "reviewed": "2026-11-29"
+  }
+]

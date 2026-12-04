@@ -1,0 +1,82 @@
+[
+  {
+    "id": "equivalent-duration",
+    "claim": "The test took 2 minutes.",
+    "expected": "SUPPORTED",
+    "passages": [
+      "The test took 120 seconds."
+    ]
+  },
+  {
+    "id": "active-paraphrase",
+    "claim": "Orchid requires a network connection.",
+    "expected": "CONTRADICTED",
+    "passages": [
+      "Orchid can operate entirely offline."
+    ]
+  },
+  {
+    "id": "populations",
+    "claim": "The South group contained 30 adults.",
+    "expected": "INSUFFICIENT EVIDENCE",
+    "passages": [
+      "The North group contained 30 adults."
+    ]
+  },
+  {
+    "id": "unit-and-scope",
+    "claim": "The sample mass was 2 kilograms.",
+    "expected": "SUPPORTED",
+    "passages": [
+      "The sample mass was 2000 grams."
+    ]
+  },
+  {
+    "id": "reverse-quantifier",
+    "claim": "All participants finished the study.",
+    "expected": "CONTRADICTED",
+    "passages": [
+      "One of the participants withdrew before the end of the study."
+    ]
+  },
+  {
+    "id": "wrong-direction",
+    "claim": "Lily runs faster than Orchid.",
+    "expected": "CONTRADICTED",
+    "passages": [
+      "Orchid runs faster than Lily under the same conditions."
+    ]
+  },
+  {
+    "id": "negated-measurement",
+    "claim": "The count was not 10.",
+    "expected": "INSUFFICIENT EVIDENCE",
+    "passages": [
+      "The count was not 9."
+    ]
+  },
+  {
+    "id": "unchanged-limits",
+    "claim": "Orchid is available in all regions.",
+    "expected": "INSUFFICIENT EVIDENCE",
+    "passages": [
+      "Orchid is available for testing in one region."
+    ]
+  },
+  {
+    "id": "single-sided",
+    "claim": "The workshop was optional.",
+    "expected": "SUPPORTED",
+    "passages": [
+      "Attendance at the workshop was voluntary."
+    ]
+  },
+  {
+    "id": "association-not-causal",
+    "claim": "Reading causes higher scores.",
+    "expected": "MISLEADING WITHOUT CONTEXT",
+    "passages": [
+      "Reading was correlated with higher scores."
+    ]
+  }
+]

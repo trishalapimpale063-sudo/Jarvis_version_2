@@ -1,0 +1,21 @@
+{
+  "mode": "dashboard",
+  "brief": {
+    "brand": "Gallery attendance",
+    "purpose": "Compare two exhibition periods",
+    "audience": "Visitor services team"
+  },
+  "dataset": {
+    "source": "Synthetic example ledger",
+    "unit": "visits",
+    "labels": [
+      "Thursday evening",
+      "Friday evening"
+    ],
+    "values": [
+      18,
+      24
+    ],
+    "synthetic": true
+  }
+}

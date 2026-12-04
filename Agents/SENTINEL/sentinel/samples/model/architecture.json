@@ -1,0 +1,1 @@
+{"kind":"architecture","boundaries":[{"asset":"task request","from":"mobile","to":"desktop","authenticated":true,"authorized":true,"encrypted":true,"integrity":true,"bounded":false,"audited":true}]}

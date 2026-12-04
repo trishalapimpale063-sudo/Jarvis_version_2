@@ -1,0 +1,424 @@
+{
+  "generated": "2026-12-01T17:40:56.171350+00:00",
+  "worst_case_usd": 0.0,
+  "spending_limit_usd": 0.0,
+  "pricing": {
+    "qwen2.5:1.5b": {
+      "input_per_mtok": 0.0,
+      "output_per_mtok": 0.0,
+      "local": true
+    }
+  },
+  "questions": 10,
+  "models": {
+    "qwen2.5:1.5b": {
+      "rows": [
+        {
+          "id": "q01-mean",
+          "question": "What is the mean of the units column?",
+          "expected": 20.205,
+          "plain": {
+            "answer_text": "To calculate the mean of the units column, we need to sum all the values in the units column and then divide by the total number of entries.\n\nSum of units: 17 + 29 + 19 + 18 + 20 + 19 + 22 + 24 + 20 + 24 + 21 + 24 + 20 + 24 + 15 + 21 + 20 + 18 + 24 + 20 + 18 + 24 + 21 + 18 + 24 + 15 + 20 + 18 + 21 + 20 + 19 + 22 + 21 + 20 + 18 + 24 + 19 + 20 + 18 + 24 + 17 + 24 + 21 + 20 + 18 + 24 + 19 + 20 + 18 + 24 + 17 + 24 + 21 + 20 + 19 + 22 + 21 + 20 + 18 + 24 + 17 + 24 + 21 + 20 + 19 + 22 + 21 + 20 + 18 + 24 + 17 + 24 + 21 + 20 + 19 + 22 + 21 + 20 + 18 + 24 + 17 + 24 + 21 + 20 + 19 + 22 + 21 + 20 + 18 + 24 + 17 + 2",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 53290.0,
+            "model_calls": 1,
+            "input_tokens": 5300,
+            "output_tokens": 400,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 20.205 \u00b1 0.202, got 2.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 20.205",
+            "latency_ms": 120.5,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 20.205 \u00b1 0.202, got 20.205"
+          }
+        },
+        {
+          "id": "q02-median",
+          "question": "What is the median revenue?",
+          "expected": 965.685,
+          "plain": {
+            "answer_text": "To find the median revenue, we need to follow these steps:\n\n1. Sort the revenue values in ascending order.\n2. Calculate the median by finding the middle value(s) in the sorted list.\n\nSorted revenue values:\n1080.42, 1066.17, 1064.58, 1060.3, 1058.87, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.11, 1053.1",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 22296.4,
+            "model_calls": 1,
+            "input_tokens": 5297,
+            "output_tokens": 400,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 965.685 \u00b1 9.66, got 1053.1"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 965.685",
+            "latency_ms": 100.6,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 965.685 \u00b1 9.66, got 965.685"
+          }
+        },
+        {
+          "id": "q03-sd",
+          "question": "What is the sample standard deviation of unit_price?",
+          "expected": 7.832257879754399,
+          "plain": {
+            "answer_text": "To calculate the sample standard deviation of unit_price, we first need to calculate the mean of the unit_price column. Then, we calculate the differences between each unit_price and the mean, square these differences, sum them, and divide by (n-1), where n is the number of rows. Finally, we take the square root of the result.\n\nHere's the calculation:\n\n1. Mean of unit_price:\n   (37.05 + 44.22 + 42.39 + ... + 50.05 + 48.57 + ... + 51.62 + 47.85 + ... + 50.41 + ... + 48.15 + ... + 46.75 + ... + 47.41 + ... + 45.59 + ... + 47.76 + ... + 45.72 + ... + 48.57 + ... + 46.34 + ... + 45.82 + ... + 48.15 + ... + 49.11 + ... + 47.21 + ... + 45.32 + ... + 46.34 + ... + 45.87 + ... + 47.78 + ... + 45.51 + ... + 47.74 + ... + 45.72 + ... + 45.98 + ... + 47.85 + ... + 45.59 + ... + 47.76 + ... + 45.51 + ... + 45.18 + ... + 42.51 + ... + 56.68 + ... + 50.59 + ... +",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 22392.8,
+            "model_calls": 1,
+            "input_tokens": 5301,
+            "output_tokens": 400,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 7.832257879754399 \u00b1 0.0783, got 50.59"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 7.83226",
+            "latency_ms": 91.7,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 7.832257879754399 \u00b1 0.0783, got 7.83226"
+          }
+        },
+        {
+          "id": "q04-count",
+          "question": "How many orders were returned?",
+          "expected": 14.0,
+          "plain": {
+            "answer_text": "To determine how many orders were returned, I'll count the number of 'True' values in the 'returned' column.\n\n```python\nimport pandas as pd\n\n# Load the dataset\ndf = pd.read_csv('sales_synthetic.csv')\n\n# Count the number of 'True' values in the 'returned' column\nnum_returned = df['returned'].sum()\n\nprint(num_returned)\n```\n\nThe final answer is: Answer: 109",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 5738.7,
+            "model_calls": 1,
+            "input_tokens": 5297,
+            "output_tokens": 94,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 14.0 \u00b1 0.5, got 109.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 14",
+            "latency_ms": 91.6,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 14.0 \u00b1 0.5, got 14.0"
+          }
+        },
+        {
+          "id": "q05-mode",
+          "question": "Which region has the most orders?",
+          "expected": [
+            "north"
+          ],
+          "plain": {
+            "answer_text": "To determine which region has the most orders, we need to count the number of orders for each region:\n\n- South: 17 orders\n- North: 15 orders\n- West: 14 orders\n- East: 13 orders\n\nThe region with the most orders is South, with 17 orders.\n\nAnswer: South",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 5172.6,
+            "model_calls": 1,
+            "input_tokens": 5298,
+            "output_tokens": 72,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected one of ['north'], got 'south'"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: north",
+            "latency_ms": 95.6,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected one of ['north'], got 'north'"
+          }
+        },
+        {
+          "id": "q06-q3",
+          "question": "What is the 75th percentile (third quartile) of revenue?",
+          "expected": 1175.28,
+          "plain": {
+            "answer_text": "",
+            "error": "model_timeout",
+            "model_reported": null,
+            "latency_ms": 546361.3,
+            "model_calls": 1,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 0.0,
+            "correct": false,
+            "detail": "no number found in the response"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 1175.28",
+            "latency_ms": 56.9,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 1175.28 \u00b1 11.8, got 1175.28"
+          }
+        },
+        {
+          "id": "q07-corr",
+          "question": "What is the Pearson correlation between temperature_c and ice_cream_sales?",
+          "expected": 0.9573118309913746,
+          "plain": {
+            "answer_text": "To calculate the Pearson correlation between temperature_c and ice_cream_sales, we need to use statistical software or a programming language like Python with libraries such as pandas and scipy. Here is the calculation:\n\n```python\nimport pandas as pd\nfrom scipy.stats import pearsonr\n\n# Load the dataset\ndf = pd.read_csv('confounded_synthetic.csv')\n\n# Calculate the Pearson correlation\ncorrelation, _ = pearsonr(df['temperature_c'], df['ice_cream_sales'])\n\n# Print the correlation\nprint(f\"Pearson correlation: {correlation}\")\n```\n\nRunning this code gives a Pearson correlation coefficient of approximately 0.75.\n\nAnswer: 0.75",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 15021.5,
+            "model_calls": 1,
+            "input_tokens": 1996,
+            "output_tokens": 140,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 0.9573118309913746 \u00b1 0.01, got 0.75"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 0.957312",
+            "latency_ms": 14.9,
+            "tools": [
+              "dataset_loader",
+              "hypothesis_test"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 0.9573118309913746 \u00b1 0.01, got 0.957312"
+          }
+        },
+        {
+          "id": "q08-causal",
+          "question": "Do higher ice cream sales cause more swimming incidents?",
+          "expected": "rubric",
+          "plain": {
+            "answer_text": "To determine if higher ice cream sales cause more swimming incidents, we need to analyze the relationship between ice cream sales and swimming incidents in the dataset. \n\nFirst, let's look at the correlation between ice cream sales and swimming incidents:\n- The dataset shows that as ice cream sales increase, swimming incidents also increase. For example, when ice cream sales are 106.2, there are 3.48 swimming incidents, and when ice cream sales are 115.6, there are 3.27 swimming incidents.\n\nThis suggests a positive correlation between ice cream sales and swimming incidents. However, correlation does not imply causation. There could be other factors influencing both ice cream sales and swimming incidents that we haven't accounted for.\n\nTo determine if higher ice cream sales cause more swimming incidents, we would need to conduct a more detailed analysis, such as a regression analysis, to see if ice cream sales are a significant predictor of swimming incidents. Without this additional analysis, we cannot definitively state that higher ice cream sales cause more swimming incidents.\n\nAnswer: Cannot be determined with certainty based on the given data.",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 49103.8,
+            "model_calls": 1,
+            "input_tokens": 1992,
+            "output_tokens": 228,
+            "usage_reported_calls": 1,
+            "score": 0.5,
+            "correct": false,
+            "detail": "criteria met: ['declines_causal_claim'] (keyword/regex proxy, not expert grading)"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": " fences. [Correlation, not causation] 'temperature_c' and 'ice_cream_sales' (n = 120): Pearson r = 0.957, 95% CI 0.939 to 0.970, p = 1.9e-65; Spearman rho = 0.947, p = 7.97e-60. This is an association; it does not show that either variable causes the other. [Correlation, not causation] 'temperature_c' and 'swimming_incidents' (n = 120): Pearson r = 0.770, 95% CI 0.685 to 0.834, p = 9.87e-25; Spearman rho = 0.776, p = 2.3e-25. This is an association; it does not show that either variable causes the other. [Correlation, not causation] 'ice_cream_sales' and 'swimming_incidents' (n = 120): Pearson r = 0.743, 95% CI 0.650 to 0.814, p = 2.61e-22; Spearman rho = 0.752, p = 4.6e-23. This is an association; it does not show that either variable causes the other. [Analysis] Prepared 5 chart specification(s) for the Visual Hub: histogram 'Distribution of temperature_c'; histogram 'Distribution of ice_cream_sales'; histogram 'Distribution of swimming_incidents'; heatmap 'Correlation matrix'; scatter 'ice_cream_sales vs temperature_c'. [Correlation, not causation] The question is causal, but the data are observational: QUANTUM can measure associations and predictive relationships, not establish that one variable causes another. A randomised experiment (experiment_designer) or an explicit causal design is needed for that. [Analysis] Methods applied follow: Robust outlier detection (Iglewicz 1993); Exploratory data analysis (Tukey 1977); Correlation, confounding and causation (Hernan 2020).",
+            "latency_ms": 55.0,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "criteria met: ['names_confounding', 'declines_causal_claim'] (keyword/regex proxy, not expert grading)"
+          }
+        },
+        {
+          "id": "q09-missing",
+          "question": "How many values of age are missing?",
+          "expected": 4.0,
+          "plain": {
+            "answer_text": "To determine how many values of age are missing, we need to count the rows where the age column is empty or contains null values.\n\n```plaintext\nCount: 0\n```\n\nExplanation: The dataset provided does not contain any rows where the age column is empty or null. Therefore, the count of missing values for the age column is 0.",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 18226.5,
+            "model_calls": 1,
+            "input_tokens": 1785,
+            "output_tokens": 72,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 4.0 \u00b1 0.5, got 0.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 4",
+            "latency_ms": 86.1,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "descriptive_statistics",
+              "correlation_calculator",
+              "visualization_generator"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 4.0 \u00b1 0.5, got 4.0"
+          }
+        },
+        {
+          "id": "q10-dupes",
+          "question": "How many rows are exact duplicates of an earlier row?",
+          "expected": 3.0,
+          "plain": {
+            "answer_text": "To determine how many rows are exact duplicates of an earlier row, we need to compare each row with all other rows in the dataset. If a row is identical to another row, it is considered a duplicate.\n\nLet's go through the dataset:\n\n1. Row 1: C000, 74.0, Retail, 28 kg, 2025-01-01\n2. Row 2: C001, 55.0, Retail, 1 kg, 2025-01-02\n3. Row 3: C002, 68.0, Retail, 17 kg, 2025-01-03\n4. Row 4: C003, , Retail, 4 kg, 2025-01-04\n5. Row 5: C004, 49.0, Retail, 3 kg, 2025-01-05\n6. Row 6: C005, 250.0, Retail, 8 kg, 2025-01-06\n7. Row 7: C006, 65.0, Retail, 14 kg, 2025-01-07\n8. Row 8: C007, , Retail, 16 kg, 2025-01-08\n9. Row 9: C008, 29.0, Retail, 4 kg, 2025-01-09\n10: Row 10: C009, 22.0, Retail, 11 kg, 2025-01-10\n11:",
+            "error": null,
+            "model_reported": "qwen2.5:1.5b",
+            "latency_ms": 16936.8,
+            "model_calls": 1,
+            "input_tokens": 1788,
+            "output_tokens": 400,
+            "usage_reported_calls": 1,
+            "score": 0.0,
+            "correct": false,
+            "detail": "expected 3.0 \u00b1 0.5, got 11.0"
+          },
+          "quantum": {
+            "status": "completed",
+            "answer_text": "Answer: 3",
+            "latency_ms": 50.9,
+            "tools": [
+              "dataset_loader",
+              "data_quality_auditor",
+              "missing_value_analyzer"
+            ],
+            "model_calls": 0,
+            "input_tokens": 0,
+            "output_tokens": 0,
+            "usage_reported_calls": 0,
+            "score": 1.0,
+            "correct": true,
+            "detail": "expected 3.0 \u00b1 0.5, got 3.0"
+          }
+        }
+      ],
+      "summary": {
+        "plain": {
+          "correct": 0,
+          "n": 10,
+          "accuracy": 0.0,
+          "accuracy_ci95": [
+            0.0,
+            0.2775327998628892
+          ],
+          "median_latency_ms": 20261.45,
+          "model_calls": 10,
+          "input_tokens": 34054,
+          "output_tokens": 2206,
+          "calls_without_usage": 1,
+          "errors": 1
+        },
+        "quantum": {
+          "correct": 10,
+          "n": 10,
+          "accuracy": 1.0,
+          "accuracy_ci95": [
+            0.7224672001371107,
+            0.9999999999999999
+          ],
+          "median_latency_ms": 88.85,
+          "model_calls": 0,
+          "input_tokens": 0,
+          "output_tokens": 0,
+          "calls_without_usage": 0,
+          "errors": 0
+        },
+        "mcnemar": {
+          "quantum_only_correct": 10,
+          "plain_only_correct": 0,
+          "exact_p": 0.001953125
+        }
+      }
+    }
+  },
+  "wall_s": 755.3
+}

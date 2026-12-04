@@ -1,0 +1,22 @@
+{
+  "decision": {
+    "alternatives": [
+      {"id": "cloud", "name": "Cloud API"},
+      {"id": "local", "name": "Local model"},
+      {"id": "hybrid", "name": "Hybrid"}
+    ],
+    "criteria": [
+      {"id": "cost", "name": "Monthly cost", "weight": 0.2, "direction": "cost", "unit": "USD/month"},
+      {"id": "quality", "name": "Answer quality", "weight": 0.6, "direction": "benefit", "rubric": "1-10 from a fixed 50-task evaluation"},
+      {"id": "privacy", "name": "Privacy", "weight": 0.2, "direction": "benefit", "rubric": "1-10: share of data kept on device"}
+    ],
+    "scores": {
+      "cloud": {"cost": 100, "quality": 10, "privacy": 3},
+      "local": {"cost": 20, "quality": 6, "privacy": 9},
+      "hybrid": {"cost": 60, "quality": 7, "privacy": 7}
+    },
+    "weights_basis": "user_supplied",
+    "score_basis": "user_supplied",
+    "constraints": [{"target": "cost", "op": "<=", "value": 80, "unit": "USD/month", "hard": true, "reason": "monthly budget"}]
+  }
+}

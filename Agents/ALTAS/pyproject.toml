@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "atlas-financial-agent"
+version = "1.0.0"
+description = "Permission-scoped financial analysis for JARVIS"
+requires-python = ">=3.13"
+dependencies = ["jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+ollama = ["httpx>=0.28,<1"]
+documents = ["openpyxl>=3.1.5,<4", "defusedxml>=0.7.1,<1", "pypdf>=6.10,<8"]
+
+[project.scripts]
+atlas = "atlas.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["atlas*"]
+
+[tool.setuptools.package-data]
+atlas = ["knowledge/*.json", "agent.json"]

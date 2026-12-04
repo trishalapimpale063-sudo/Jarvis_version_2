@@ -1,0 +1,1 @@
+{"agent":"forge","task":"fixture-task","tools":["review_patch"],"permissions":["patch_review"],"grants":[{"action":{"agent":"forge","task":"fixture-task","tool":"review_patch","operation":"review","resource":"approved-project"},"permission":"patch_review","requires_confirmation":true}],"confirmations":[]}

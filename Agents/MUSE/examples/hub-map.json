@@ -1,0 +1,32 @@
+{
+  "mode": "visual-hub",
+  "visual": {
+    "kind": "map",
+    "title": "Approved product imagery",
+    "labels": [
+      "Approved artwork",
+      "Front view",
+      "Rear view",
+      "Texture verification"
+    ],
+    "links": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ]
+    ],
+    "explanation": "Both reference views lead to independent texture verification."
+  }
+}

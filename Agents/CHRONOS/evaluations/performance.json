@@ -1,0 +1,29 @@
+{
+  "python": "3.13.14",
+  "sqlite": "3.50.4",
+  "system": "Windows",
+  "workload": "128 tasks, eight chains of 16, four slots; 30 samples per CPU operation",
+  "validate": {
+    "count": 30,
+    "median_ms": 2.3048,
+    "p95_ms": 3.2282
+  },
+  "schedule": {
+    "count": 30,
+    "median_ms": 5.5479,
+    "p95_ms": 8.0075
+  },
+  "critical_path": {
+    "count": 30,
+    "median_ms": 0.5235,
+    "p95_ms": 0.6673
+  },
+  "schedule_peak_traced_bytes": 220548,
+  "empty_db_bytes": 122880,
+  "inspect_six_tasks": {
+    "count": 30,
+    "median_ms": 0.6055,
+    "p95_ms": 0.8032
+  },
+  "six_verified_fixture_tasks_db_bytes": 147456
+}

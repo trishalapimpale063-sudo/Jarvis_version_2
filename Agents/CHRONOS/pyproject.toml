@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "chronos-operations-agent"
+version = "1.1.0"
+description = "JARVIS operations planning, scheduling and verified workflow state"
+requires-python = ">=3.13"
+readme = "README.md"
+dependencies = ["tzdata; sys_platform == 'win32'"]
+
+[project.optional-dependencies]
+contract-tests = ["jsonschema>=4.23,<5"]
+
+[project.scripts]
+chronos = "chronos.cli:main"
+
+[tool.setuptools]
+packages = ["chronos"]
+
+[tool.setuptools.package-data]
+chronos = ["agent.json", "knowledge.json"]
+

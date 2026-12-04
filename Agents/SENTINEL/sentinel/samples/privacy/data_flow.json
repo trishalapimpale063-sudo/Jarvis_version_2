@@ -1,0 +1,1 @@
+{"flows":[{"purpose":"transcription","data":"voice_recording","storage":"local","access":"owner","external_sharing":false,"retention_days":365,"required_days":2,"consent":true,"deletion":true,"necessary":true,"export":true}]}

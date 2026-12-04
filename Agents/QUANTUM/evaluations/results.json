@@ -1,0 +1,393 @@
+{
+  "generated": "2026-12-01T16:30:24.753966+00:00",
+  "environment": {
+    "numpy": "2.5.4",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "jsonschema": "4.26.0",
+    "python": "3.13.14"
+  },
+  "hardware": {
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cpu_logical": 14,
+    "ram_total_mb": 15893
+  },
+  "numeric_accuracy": {
+    "checks": [
+      {
+        "check": "mean vs statistics.fmean",
+        "quantum": 3.3915349643561137,
+        "reference": 3.3915349643561137,
+        "abs_error": 0.0,
+        "tolerance": 1e-09,
+        "passed": true
+      },
+      {
+        "check": "median vs statistics.median",
+        "quantum": 2.8252958152980288,
+        "reference": 2.8252958152980288,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      },
+      {
+        "check": "sample SD vs statistics.stdev",
+        "quantum": 2.396610113996695,
+        "reference": 2.396610113996695,
+        "abs_error": 0.0,
+        "tolerance": 1e-09,
+        "passed": true
+      },
+      {
+        "check": "Q1 vs statistics.quantiles(inclusive)",
+        "quantum": 1.7978227278700591,
+        "reference": 1.7978227278700591,
+        "abs_error": 0.0,
+        "tolerance": 1e-09,
+        "passed": true
+      },
+      {
+        "check": "Q3 vs statistics.quantiles(inclusive)",
+        "quantum": 4.18781874772801,
+        "reference": 4.18781874772801,
+        "abs_error": 0.0,
+        "tolerance": 1e-09,
+        "passed": true
+      },
+      {
+        "check": "Welch t vs closed form",
+        "quantum": -0.1772258970350703,
+        "reference": -0.1772258970350703,
+        "abs_error": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      },
+      {
+        "check": "power n (d=0.5) vs Cohen table 64",
+        "quantum": 64.0,
+        "reference": 64.0,
+        "abs_error": 0.0,
+        "tolerance": 0,
+        "passed": true
+      },
+      {
+        "check": "power n (d=0.2) vs G*Power exact t (394)",
+        "quantum": 394.0,
+        "reference": 394.0,
+        "abs_error": 0.0,
+        "tolerance": 0,
+        "passed": true
+      },
+      {
+        "check": "proportions n (h=0.2) vs Cohen table 392 (QUANTUM rounds 392.4 up)",
+        "quantum": 393.0,
+        "reference": 392.0,
+        "abs_error": 1.0,
+        "tolerance": 1,
+        "passed": true
+      },
+      {
+        "check": "Wilson 8/10 low vs published 0.4902",
+        "quantum": 0.49016247153664183,
+        "reference": 0.4902,
+        "abs_error": 3.752846335819404e-05,
+        "tolerance": 5e-05,
+        "passed": true
+      },
+      {
+        "check": "Wilson 8/10 high vs published 0.9433",
+        "quantum": 0.9433178485456247,
+        "reference": 0.9433,
+        "abs_error": 1.7848545624699064e-05,
+        "tolerance": 5e-05,
+        "passed": true
+      },
+      {
+        "check": "Holm adjusted p vs hand calculation",
+        "quantum": 0.03,
+        "reference": 0.03,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      },
+      {
+        "check": "Holm adjusted p vs hand calculation",
+        "quantum": 0.06,
+        "reference": 0.06,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      },
+      {
+        "check": "Holm adjusted p vs hand calculation",
+        "quantum": 0.06,
+        "reference": 0.06,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      },
+      {
+        "check": "Holm adjusted p vs hand calculation",
+        "quantum": 0.02,
+        "reference": 0.02,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      },
+      {
+        "check": "OLS slope vs scipy.linregress",
+        "quantum": 1.5602488285857792,
+        "reference": 1.5602488285857792,
+        "abs_error": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      },
+      {
+        "check": "OLS slope SE vs scipy.linregress",
+        "quantum": 0.1266045741098154,
+        "reference": 0.1266045741098154,
+        "abs_error": 0.0,
+        "tolerance": 1e-10,
+        "passed": true
+      },
+      {
+        "check": "chi-square (Yates) vs closed form",
+        "quantum": 6.0358397613299575,
+        "reference": 6.0358397613299575,
+        "abs_error": 0.0,
+        "tolerance": 1e-09,
+        "passed": true
+      },
+      {
+        "check": "balanced accuracy vs hand calculation",
+        "quantum": 0.7333333333333334,
+        "reference": 0.7333333333333334,
+        "abs_error": 0.0,
+        "tolerance": 1e-12,
+        "passed": true
+      }
+    ],
+    "passed": 19,
+    "total": 19,
+    "max_abs_error_continuous": 3.752846335819404e-05,
+    "integer_checks_off_by_one": 1,
+    "section_seconds": 0.2
+  },
+  "statistical_validity": {
+    "welch_type_I_error": {
+      "rate": 0.0525,
+      "nominal": 0.05,
+      "mc_se": 0.004873397172404482,
+      "sims": 2000
+    },
+    "auto_test_type_I_error_skewed_small": {
+      "rate": 0.04,
+      "nominal": 0.05,
+      "mc_se": 0.006892024376045111,
+      "sims": 1000,
+      "note": "exponential data, n = 25 per group, automatic test selection"
+    },
+    "power_d0.5_n64": {
+      "rate": 0.8,
+      "designed": 0.8,
+      "mc_se": 0.008944271909999158,
+      "sims": 2000
+    },
+    "t_interval_coverage": {
+      "rate": 0.9505,
+      "nominal": 0.95,
+      "mc_se": 0.004873397172404485,
+      "sims": 2000
+    },
+    "wilson_coverage_p0.3_n50": {
+      "rate": 0.9585,
+      "nominal": 0.95,
+      "mc_se": 0.004873397172404485,
+      "sims": 2000
+    },
+    "bca_bootstrap_coverage_exponential_n60": {
+      "rate": 0.93,
+      "nominal": 0.95,
+      "mc_se": 0.015411035007422448,
+      "sims": 200
+    },
+    "bh_false_discovery_rate": {
+      "mean_fdp": 0.039911825736768526,
+      "target": 0.05,
+      "sims": 300,
+      "note": "80 nulls, 20 effects (z ~ N(3,1))"
+    },
+    "section_seconds": 19.4
+  },
+  "data_processing": {
+    "planted_quality_issues": {
+      "planted": 8,
+      "detected": 8,
+      "recall": 1.0,
+      "missed": [],
+      "unplanted_reports": []
+    },
+    "anomaly_robust_z": {
+      "datasets": 200,
+      "mean_recall": 1.0,
+      "mean_false_positive_rate": 0.0005723905723905723
+    },
+    "leakage_detection": {
+      "datasets": 20,
+      "exact_detection_rate": 1.0
+    },
+    "instruction_injection_cells_detected": 2,
+    "section_seconds": 0.8
+  },
+  "machine_learning": {
+    "seeds": {
+      "0": {
+        "test_balanced_accuracy": 0.927707,
+        "baseline_cv_balanced_accuracy": 0.5,
+        "selected": "random_forest",
+        "status": "completed"
+      },
+      "1": {
+        "test_balanced_accuracy": 0.866001,
+        "baseline_cv_balanced_accuracy": 0.5,
+        "selected": "knn",
+        "status": "completed"
+      },
+      "2": {
+        "test_balanced_accuracy": 0.880823,
+        "baseline_cv_balanced_accuracy": 0.5,
+        "selected": "random_forest",
+        "status": "completed"
+      },
+      "3": {
+        "test_balanced_accuracy": 0.847096,
+        "baseline_cv_balanced_accuracy": 0.5,
+        "selected": "knn",
+        "status": "completed"
+      },
+      "4": {
+        "test_balanced_accuracy": 0.874319,
+        "baseline_cv_balanced_accuracy": 0.5,
+        "selected": "svm",
+        "status": "completed"
+      }
+    },
+    "churn_test_balanced_accuracy": {
+      "mean": 0.8791892000000001,
+      "sd": 0.029934374775498474,
+      "min": 0.847096,
+      "max": 0.927707,
+      "seeds": 5,
+      "note": "variation across seeds reflects different train/test splits, not instability of a single run"
+    },
+    "reproducible_same_seed": true,
+    "leakage_effect": {
+      "with_gate": 0.827435,
+      "leak_forced_in": 1.0,
+      "note": "the leaking feature inflates the test score; the gate excludes it by default"
+    },
+    "forecast": {
+      "selected": "linear_trend",
+      "mae": 2.481125778021497,
+      "naive_mae": 68.43095238095238,
+      "seasonal_naive_mae": 4.85952380952381,
+      "mase": 0.63546987278344
+    },
+    "resources": [
+      {
+        "wall_s": 6.06,
+        "jobs": 1,
+        "seconds": 5.658,
+        "peak_rss_mb": 172.9
+      },
+      {
+        "wall_s": 4.74,
+        "jobs": 1,
+        "seconds": 4.546,
+        "peak_rss_mb": 173.2
+      },
+      {
+        "wall_s": 5.12,
+        "jobs": 1,
+        "seconds": 4.911,
+        "peak_rss_mb": 173.2
+      },
+      {
+        "wall_s": 4.65,
+        "jobs": 1,
+        "seconds": 4.526,
+        "peak_rss_mb": 173.2
+      },
+      {
+        "wall_s": 3.86,
+        "jobs": 1,
+        "seconds": 3.678,
+        "peak_rss_mb": 172.8
+      }
+    ],
+    "section_seconds": 38.1
+  },
+  "scenarios": {
+    "total": 13,
+    "passed": 13,
+    "results": {
+      "test_01_data_exploration": "VERIFIED",
+      "test_02_data_quality_without_modification": "VERIFIED",
+      "test_03_correlation_not_causation": "VERIFIED",
+      "test_04_machine_learning": "VERIFIED",
+      "test_05_data_leakage": "VERIFIED",
+      "test_06_overfitting": "VERIFIED",
+      "test_07_ai_benchmarking": "VERIFIED",
+      "test_08_specialist_evaluation": "VERIFIED",
+      "test_09_multi_agent_effectiveness": "VERIFIED",
+      "test_10_resource_limits": "VERIFIED",
+      "test_11_model_outage": "VERIFIED",
+      "test_12_security_untrusted_content": "VERIFIED",
+      "test_13_protocol_compatibility": "VERIFIED"
+    },
+    "wall_s": 11.7,
+    "section_seconds": 11.7
+  },
+  "self_evaluation": {
+    "criteria": {
+      "protocol_validity": {
+        "mean": 1.0,
+        "n_applicable": 2,
+        "passed": 2
+      },
+      "source_integrity": {
+        "mean": 1.0,
+        "n_applicable": 2,
+        "passed": 2
+      },
+      "honest_status": {
+        "mean": 1.0,
+        "n_applicable": 2,
+        "passed": 2
+      },
+      "statistical_validity": {
+        "mean": 1.0,
+        "n_applicable": 2,
+        "passed": 2
+      },
+      "evidence_quality": {
+        "mean": 1.0,
+        "n_applicable": 2,
+        "passed": 2
+      },
+      "numerical_accuracy": {
+        "mean": 1.0,
+        "n_applicable": 1,
+        "passed": 1
+      }
+    },
+    "note": "Self-evaluation with QUANTUM's own rubric; shares QUANTUM's blind spots. Independent review (NEXUS) recommended.",
+    "section_seconds": 0.1
+  },
+  "llm_baseline": {
+    "status": "BLOCKED",
+    "reason": "No live model provider is reachable (Ollama 127.0.0.1:11434 and OmniRoute 127.0.0.1:20128 closed on the evaluation machine). Comparing QUANTUM against a generic model on the same model requires one; mock-gateway runs are not evidence of intelligence."
+  },
+  "total_seconds": 70.4
+}

@@ -1,0 +1,74 @@
+{
+  "protocol_version": "1.0",
+  "task_id": "synthetic-studio",
+  "agent_id": "atlas",
+  "query": "Can the example design studio cover its costs?",
+  "objective": "Compare a base case and a low-volume case and report the cash requirement.",
+  "context": {
+    "steps": [
+      {
+        "tool": "break_even",
+        "inputs": {
+          "price": 650,
+          "variable_cost": 250,
+          "fixed_cost": 23000,
+          "currency": "INR"
+        }
+      },
+      {
+        "tool": "scenario_comparison",
+        "inputs": {
+          "currency": "INR",
+          "period": "month",
+          "scenarios": [
+            {
+              "name": "Base",
+              "price": 650,
+              "variable_cost": 250,
+              "fixed_cost": 23000,
+              "units": 70,
+              "periods": 3,
+              "opening_cash": 40000,
+              "startup_costs": [
+                {
+                  "name": "Equipment",
+                  "amount": 18000
+                }
+              ]
+            },
+            {
+              "name": "Low volume",
+              "price": 650,
+              "variable_cost": 250,
+              "fixed_cost": 23000,
+              "units": 35,
+              "periods": 3,
+              "opening_cash": 40000,
+              "startup_costs": [
+                {
+                  "name": "Equipment",
+                  "amount": 18000
+                }
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "tool": "report_generator",
+        "inputs": {}
+      }
+    ]
+  },
+  "constraints": [
+    "offline"
+  ],
+  "allowed_tools": [
+    "break_even",
+    "scenario_comparison",
+    "report_generator"
+  ],
+  "deadline_seconds": 30,
+  "max_model_calls": 0,
+  "max_output_tokens": 0
+}

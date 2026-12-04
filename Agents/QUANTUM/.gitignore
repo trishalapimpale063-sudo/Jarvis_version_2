@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.work/
+.quantum/
+reports/generated/
+*.sqlite3
+.env

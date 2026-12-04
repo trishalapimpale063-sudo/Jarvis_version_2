@@ -1,0 +1,12 @@
+[{
+  "id": "PYSEC-2021-108",
+  "aliases": ["CVE-2021-33503", "GHSA-q2q7-5pp4-w6pg"],
+  "package": "urllib3",
+  "ecosystem": "PyPI",
+  "introduced": "1.25.4",
+  "fixed": "1.26.5",
+  "source": "https://osv.dev/vulnerability/PYSEC-2021-108",
+  "published": "2021-06-29",
+  "modified": "2026-10-13",
+  "range_type": "ECOSYSTEM"
+}]

@@ -1,0 +1,71 @@
+{
+  "id": "software-demo",
+  "name": "Study dashboard",
+  "objective": "Prepare an authorized prototype for a study dashboard",
+  "scope": "Local prototype and synthetic inputs",
+  "timezone": "UTC",
+  "capacities": {
+    "slots": 2
+  },
+  "budgets": {},
+  "tasks": [
+    {
+      "id": "needs",
+      "title": "Define student needs",
+      "specialist": "titan",
+      "output": "Requirements brief",
+      "criteria": [
+        "Each feature has an acceptance criterion"
+      ],
+      "minutes": 20,
+      "weight": 1
+    },
+    {
+      "id": "sources",
+      "title": "Identify approved inputs",
+      "specialist": "oracle",
+      "output": "Source list",
+      "criteria": [
+        "Each source has a reference"
+      ],
+      "minutes": 15,
+      "weight": 1
+    },
+    {
+      "id": "build",
+      "title": "Prepare the local prototype",
+      "specialist": "forge",
+      "needs": [
+        "needs",
+        "sources"
+      ],
+      "output": "Prototype reference",
+      "criteria": [
+        "Build passes for the approved revision"
+      ],
+      "minutes": 45,
+      "weight": 3
+    },
+    {
+      "id": "review",
+      "title": "Check privacy requirements",
+      "specialist": "sentinel",
+      "needs": [
+        "build"
+      ],
+      "operation": "verify",
+      "output": "Privacy review",
+      "criteria": [
+        "Required access checks passed"
+      ],
+      "minutes": 15,
+      "weight": 1
+    }
+  ],
+  "milestones": {
+    "Prototype reviewed": [
+      "build",
+      "review"
+    ]
+  }
+}

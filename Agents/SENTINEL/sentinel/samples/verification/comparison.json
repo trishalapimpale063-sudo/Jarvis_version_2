@@ -1,0 +1,35 @@
+{
+  "kind": "verification",
+  "before": {
+    "kind": "policy",
+    "default": "deny",
+    "rules": [
+      {
+        "role": "member",
+        "operation": "read",
+        "ownership": "any"
+      },
+      {
+        "role": "admin",
+        "operation": "admin",
+        "ownership": "any"
+      }
+    ]
+  },
+  "after": {
+    "kind": "policy",
+    "default": "deny",
+    "rules": [
+      {
+        "role": "member",
+        "operation": "read",
+        "ownership": "own"
+      },
+      {
+        "role": "admin",
+        "operation": "admin",
+        "ownership": "any"
+      }
+    ]
+  }
+}

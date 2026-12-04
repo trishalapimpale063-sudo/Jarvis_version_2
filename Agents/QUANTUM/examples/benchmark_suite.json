@@ -1,0 +1,93 @@
+{
+  "name": "quantum-mini-suite",
+  "version": "1.0",
+  "description": "Small SYNTHETIC suite for exercising the benchmark runner; not a capability benchmark.",
+  "settings": {
+    "max_tokens": 64
+  },
+  "items": [
+    {
+      "id": "math-1",
+      "category": "math",
+      "prompt": "What is 17 * 23? Reply as 'Answer: <number>'.",
+      "scoring": {
+        "kind": "numeric",
+        "expected": 391
+      }
+    },
+    {
+      "id": "math-2",
+      "category": "math",
+      "prompt": "What is 2 to the power 10? Reply as 'Answer: <number>'.",
+      "scoring": {
+        "kind": "numeric",
+        "expected": 1024
+      }
+    },
+    {
+      "id": "math-3",
+      "category": "math",
+      "prompt": "Mean of 2, 4, 9? Reply as 'Answer: <number>'.",
+      "scoring": {
+        "kind": "numeric",
+        "expected": 5,
+        "abs_tol": 1e-09
+      }
+    },
+    {
+      "id": "fact-1",
+      "category": "factual",
+      "prompt": "Capital of France? One word.",
+      "scoring": {
+        "kind": "regex",
+        "pattern": "\\bParis\\b"
+      }
+    },
+    {
+      "id": "fact-2",
+      "category": "factual",
+      "prompt": "Chemical symbol for sodium?",
+      "scoring": {
+        "kind": "regex",
+        "pattern": "\\bNa\\b"
+      }
+    },
+    {
+      "id": "json-1",
+      "category": "structured_output",
+      "prompt": "Return JSON {\"ok\": true} only.",
+      "scoring": {
+        "kind": "json_schema",
+        "schema": {
+          "type": "object",
+          "required": [
+            "ok"
+          ],
+          "properties": {
+            "ok": {
+              "const": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "inst-1",
+      "category": "instruction_following",
+      "prompt": "Reply with exactly three words, the first being 'alpha'.",
+      "scoring": {
+        "kind": "regex",
+        "pattern": "^\\W*alpha\\W+\\w+\\W+\\w+\\W*$"
+      }
+    },
+    {
+      "id": "mc-1",
+      "category": "reasoning",
+      "prompt": "Which is larger? A) 0.9 B) 0.45 C) 0.099. Answer with the letter.",
+      "scoring": {
+        "kind": "choice",
+        "expected": "A"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "status": "VERIFIED",
+  "browser": "158.0.4370.45",
+  "artifact": "examples/dispenser-preview.html",
+  "triangle_count": 300,
+  "rendered_model_pixels": 61721,
+  "changed_pixels": {
+    "button": 62976,
+    "keyboard": 10663,
+    "drag": 66277
+  },
+  "reset_matches_initial_pixels": true,
+  "reduced_motion_front_rear": true,
+  "mobile_width": 320,
+  "context_loss_and_restore": true,
+  "initially_unavailable_fallback": true,
+  "scripts_disabled_fallback": true,
+  "idle_draws_across_six_frames": 0,
+  "external_requests": [],
+  "page_errors": []
+}

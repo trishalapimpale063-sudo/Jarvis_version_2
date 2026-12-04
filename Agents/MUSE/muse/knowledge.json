@@ -1,0 +1,150 @@
+[
+  {
+    "id": "contrast",
+    "terms": [
+      "contrast",
+      "color",
+      "colour",
+      "accessibility",
+      "text"
+    ],
+    "summary": "Evaluate each declared foreground/background pair with relative luminance and the text-size threshold. Verify rendered backgrounds separately.",
+    "source": "W3C WCAG 2.2, SC 1.4.3",
+    "url": "https://www.w3.org/TR/WCAG22/#contrast-minimum",
+    "date": "2023-10-05",
+    "license": "W3C document; original MUSE summary",
+    "scope": "Opaque sRGB text pairs"
+  },
+  {
+    "id": "keyboard",
+    "terms": [
+      "keyboard",
+      "focus",
+      "navigation",
+      "interaction",
+      "app"
+    ],
+    "summary": "Specify keyboard operation and preserve focus through state changes. Test the rendered control sequence.",
+    "source": "W3C WCAG 2.2, SC 2.1.1",
+    "url": "https://www.w3.org/TR/WCAG22/#keyboard",
+    "date": "2023-10-05",
+    "license": "W3C document; original MUSE summary",
+    "scope": "Keyboard-operable interfaces"
+  },
+  {
+    "id": "targets",
+    "terms": [
+      "touch",
+      "target",
+      "mobile",
+      "responsive"
+    ],
+    "summary": "Measure targets and evaluate spacing or equivalent-control exceptions when an axis is under 24 CSS pixels.",
+    "source": "W3C WCAG 2.2, SC 2.5.8",
+    "url": "https://www.w3.org/TR/WCAG22/#target-size-minimum",
+    "date": "2023-10-05",
+    "license": "W3C document; original MUSE summary",
+    "scope": "Pointer targets"
+  },
+  {
+    "id": "typography",
+    "terms": [
+      "font",
+      "type",
+      "education",
+      "editorial"
+    ],
+    "summary": "Use a short typographic scale and inspect long labels at narrow widths.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "hierarchy",
+    "terms": [
+      "design",
+      "product",
+      "website",
+      "ux",
+      "navigation"
+    ],
+    "summary": "Group each action with the evidence needed to choose it.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "brand",
+    "terms": [
+      "branding",
+      "logo",
+      "identity"
+    ],
+    "summary": "Retain approved artwork and use its exact digest across revisions.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "motion",
+    "terms": [
+      "motion",
+      "animation",
+      "reactive"
+    ],
+    "summary": "Bind a transient cue to a real event and specify a static equivalent.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "geometry",
+    "terms": [
+      "3d",
+      "geometry",
+      "reconstruction"
+    ],
+    "summary": "Treat image aspect ratio as frame evidence. Verify physical dimensions separately.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "data",
+    "terms": [
+      "dashboard",
+      "chart",
+      "presentation"
+    ],
+    "summary": "Show provenance and units alongside the plotted values.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  },
+  {
+    "id": "performance",
+    "terms": [
+      "performance",
+      "resource",
+      "asset"
+    ],
+    "summary": "Measure decoded pixel area, input size and render complexity separately.",
+    "source": "MUSE design practice v1",
+    "url": null,
+    "date": null,
+    "license": "Original project note",
+    "scope": "Design hypothesis; validate on target"
+  }
+]

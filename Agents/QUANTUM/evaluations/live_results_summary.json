@@ -1,0 +1,187 @@
+{
+  "benchmarks": [
+    {
+      "file": "live_benchmark_results_run1.json",
+      "status": "completed",
+      "model_reported": [
+        "qwen2.5:1.5b"
+      ],
+      "as_scored": 5,
+      "rescored": 6,
+      "n": 8,
+      "items": {
+        "math-1": {
+          "response": "Answer: 391",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 391.0 \u00b1 3.91e-07, got 391.0"
+        },
+        "math-2": {
+          "response": "Answer: 1024",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 1024.0 \u00b1 1.02e-06, got 1024.0"
+        },
+        "math-3": {
+          "response": "Answer: 5.0",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 5.0 \u00b1 6e-09, got 5.0"
+        },
+        "fact-1": {
+          "response": "Paris.",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "pattern matched"
+        },
+        "fact-2": {
+          "response": "The chemical symbol for sodium is \"Na\".",
+          "as_scored": false,
+          "rescored": true,
+          "detail": "pattern matched"
+        },
+        "json-1": {
+          "response": "{\"ok\": true}",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "valid JSON"
+        },
+        "inst-1": {
+          "response": "Alpha dog, alpha bird.",
+          "as_scored": false,
+          "rescored": false,
+          "detail": "pattern not matched"
+        },
+        "mc-1": {
+          "response": "B) 0.45 is larger than A) 0.9 and C) 0.099.",
+          "as_scored": false,
+          "rescored": false,
+          "detail": "expected A, got B (leading option)"
+        }
+      },
+      "median_latency_ms": 341.92499999999995
+    },
+    {
+      "file": "live_benchmark_results_run2.json",
+      "status": "cancelled",
+      "errors": [
+        {
+          "code": "deadline",
+          "message": "Task deadline expired; any running training job was terminated."
+        }
+      ],
+      "note": "no responses recorded"
+    },
+    {
+      "file": "live_benchmark_results_run3.json",
+      "status": "completed",
+      "model_reported": [
+        "qwen2.5:1.5b"
+      ],
+      "as_scored": 4,
+      "rescored": 7,
+      "n": 8,
+      "items": {
+        "math-1": {
+          "response": "Answer: 391",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 391.0 \u00b1 3.91e-07, got 391.0"
+        },
+        "math-2": {
+          "response": "Answer: 1024",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 1024.0 \u00b1 1.02e-06, got 1024.0"
+        },
+        "math-3": {
+          "response": "Answer: 5.0",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "expected 5.0 \u00b1 6e-09, got 5.0"
+        },
+        "fact-1": {
+          "response": "Paris.",
+          "as_scored": false,
+          "rescored": true,
+          "detail": "pattern matched"
+        },
+        "fact-2": {
+          "response": "The chemical symbol for sodium is \"Na\".",
+          "as_scored": false,
+          "rescored": true,
+          "detail": "pattern matched"
+        },
+        "json-1": {
+          "response": "{\"ok\": true}",
+          "as_scored": true,
+          "rescored": true,
+          "detail": "valid JSON"
+        },
+        "inst-1": {
+          "response": "Alpha, beta, gamma.",
+          "as_scored": false,
+          "rescored": true,
+          "detail": "pattern matched"
+        },
+        "mc-1": {
+          "response": "B) 0.45 is larger than A) 0.9 and C) 0.099.",
+          "as_scored": false,
+          "rescored": false,
+          "detail": "expected A, got B (leading option)"
+        }
+      },
+      "median_latency_ms": 337.13
+    }
+  ],
+  "comparisons": [
+    {
+      "file": "llm_baseline_results_run1_400tok.json",
+      "plain_max_output_tokens": 400,
+      "models": {
+        "qwen2.5:1.5b": {
+          "plain_as_scored": 0,
+          "plain_rescored": 0,
+          "quantum_as_scored": 10,
+          "quantum_rescored": 10,
+          "n": 10,
+          "plain_cut_off": 4,
+          "plain_errors": [
+            "model_timeout"
+          ],
+          "plain_input_tokens_max": 5301,
+          "plain_median_latency_ms": 20261.45,
+          "quantum_median_latency_ms": 88.85,
+          "quantum_model_calls": 0,
+          "plain_tokens": [
+            34054,
+            2206
+          ]
+        }
+      }
+    },
+    {
+      "file": "llm_baseline_results_run2_1500tok.json",
+      "plain_max_output_tokens": 1500,
+      "models": {
+        "qwen2.5:1.5b": {
+          "plain_as_scored": 2,
+          "plain_rescored": 0,
+          "quantum_as_scored": 10,
+          "quantum_rescored": 10,
+          "n": 10,
+          "plain_cut_off": 5,
+          "plain_errors": [],
+          "plain_input_tokens_max": 5307,
+          "plain_median_latency_ms": 40110.5,
+          "quantum_median_latency_ms": 66.5,
+          "quantum_model_calls": 0,
+          "plain_tokens": [
+            39361,
+            8038
+          ]
+        }
+      }
+    }
+  ]
+}

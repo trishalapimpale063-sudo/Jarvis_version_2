@@ -1,0 +1,338 @@
+[
+  {
+    "set": "first (tuned against)",
+    "query": "We're moving all our servers to a new cloud vendor next month because their sales rep said it would halve our bill.",
+    "status": "completed",
+    "mode": "Mode: standard (general strategic wording); depth: standard.",
+    "tools": [
+      "assumption_tracker",
+      "consequence_analyzer",
+      "argument_analyzer"
+    ],
+    "summary": "The request rests on 1 unstated assumption(s) that need evidence before acting (first: The promised savings will materialise for your actual usage).",
+    "flags": [
+      "[Hypothesis] Hidden assumption (pattern 'halve our bill'): The promised savings will materialise for your actual usage. It is not stated or evidenced in the input. Validate by: Get a written quote pri"
+    ],
+    "next_steps": [
+      "Test the implicit assumption 'The promised savings will materialise for your actual usage.': Get a written quote priced on your real usage logs and run one repr",
+      "Provide commercial strategy and customer analysis for: We're moving all our servers to a new cloud vendor next month because their sales rep said it would halve"
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Churn went up after the redesign, so we should roll back the redesign.",
+    "status": "completed",
+    "mode": "Mode: first_principles (problem description matches a limiting-factor checklist); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "argument_analyzer"
+    ],
+    "summary": "Reasoning check: 1 issue(s) to resolve before acting (correlation causation).",
+    "flags": [
+      "[Reasoning issue] Potential correlation causation: Sequence-implies-cause wording ('after the redesign, so'); timing alone does not establish cause. Why it matters: Acting on a cause that is not real "
+    ],
+    "next_steps": [
+      "Instrument the funnel for two weeks and find the step with the largest drop-off."
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Everyone on the team agrees we should hire two more engineers.",
+    "status": "completed",
+    "mode": "Mode: first_principles (wording matched first principles cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "assumption_tracker",
+      "consequence_analyzer",
+      "argument_analyzer"
+    ],
+    "summary": "The proposed solution ('hire two more engineers') is not yet justified: the limiting factor has not been measured. Measure first, then choose the remedy that matches the evidence.",
+    "flags": [
+      "[Analysis] The request names a proposed solution ('hire two more engineers') rather than the outcome it should achieve. State the outcome you want, measured how.",
+      "[Hypothesis] Hidden assumption (pattern 'Everyone on the team agrees'): Agreement among sources reflects independent evidence. It is not stated or evidenced in the input. Validate by: Check whether th",
+      "[Reasoning issue] Potential overgeneralization: Absolute wording ('Everyone') is rarely literally true. Why it matters: Absolute words ('always', 'everyone') are rarely literally true and are easy to "
+    ],
+    "next_steps": [
+      "What outcome do you want (e.g. response time under N seconds), and how will you measure it?",
+      "Which facts about the current situation are measured, and which constraints are truly fixed?",
+      "Test the implicit assumption 'Agreement among sources reflects independent evidence.': Check whether the agreeing sources rely on independent evidence or share "
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Should I learn Rust or Go for backend jobs?",
+    "status": "completed",
+    "mode": "Mode: quick (short either/or choice with no flagged assumptions); depth: quick.",
+    "tools": [],
+    "summary": "Options identified in the request: Rust; Go for backend jobs. No criteria, scores or evidence were supplied to compare them.",
+    "flags": [
+      "[Analysis] Options identified in the request: Rust; Go for backend jobs. No criteria, scores or evidence were supplied to compare them."
+    ],
+    "next_steps": [
+      "Which criteria matter most for this choice, and what do you know about each option against them?"
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "The investors said our market is worth 50 billion dollars, so raising money will be easy.",
+    "status": "completed",
+    "mode": "Mode: standard (general strategic wording); depth: standard.",
+    "tools": [
+      "argument_analyzer"
+    ],
+    "summary": "Reasoning check: 2 issue(s) to resolve before acting (unjustified certainty, unsupported inference).",
+    "flags": [
+      "[Reasoning issue] unjustified certainty: Certainty language ('will be easy') is used although the support is incomplete or contested. Why it matters: Certainty language hides real uncertainty and disc",
+      "[Reasoning issue] Potential unsupported inference: A conclusion is drawn from what someone said ('investors said our market is worth 50 billion dollars, so'); the statement is a claim to verify, not e"
+    ],
+    "next_steps": [
+      "Provide financial calculations and feasibility for: The investors said our market is worth 50 billion dollars, so raising money will be easy.",
+      "Provide commercial strategy and customer analysis for: The investors said our market is worth 50 billion dollars, so raising money will be easy."
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "I think we need a bigger database server because queries are slow.",
+    "status": "completed",
+    "mode": "Mode: first_principles (wording matched first principles cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "assumption_tracker",
+      "argument_analyzer"
+    ],
+    "summary": "The proposed solution ('a bigger database server because queries are slow') is not yet justified: the limiting factor has not been measured. Measure first, then choose the remedy that matches the evidence.",
+    "flags": [
+      "[Analysis] The request names a proposed solution ('a bigger database server because queries are slow') rather than the outcome it should achieve. The likely underlying objective is faster, smoother op",
+      "[Hypothesis] Hidden assumption (pattern 'need a bigger database server'): Hardware is the binding constraint. It is not stated or evidenced in the input. Validate by: Measure CPU, RAM, disk and networ"
+    ],
+    "next_steps": [
+      "What outcome do you want (e.g. response time under N seconds), and how will you measure it?",
+      "Profile one representative slow request end to end, recording CPU, RAM, disk and the time of each external call. It takes about an hour and shows whether hardwa",
+      "Test the implicit assumption 'Hardware is the binding constraint.': Measure CPU, RAM, disk and network during the slow operation before buying anything."
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Our competitor cut prices by 30%. Should we match them?",
+    "status": "completed",
+    "mode": "Mode: standard (wording matched standard cues); depth: standard.",
+    "tools": [
+      "consequence_analyzer"
+    ],
+    "summary": "Second-order effects to weigh (cutting or matching prices) are listed with controls; they are plausible effects to check, not forecasts.",
+    "flags": [],
+    "next_steps": [
+      "Provide commercial strategy and customer analysis for: Our competitor cut prices by 30%. Should we match them?"
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Is it worth rewriting our Python backend in Go for performance?",
+    "status": "completed",
+    "mode": "Mode: first_principles (wording matched first principles cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "consequence_analyzer"
+    ],
+    "summary": "The proposed solution ('rewriting our Python backend in Go for performance') is not yet justified: the limiting factor has not been measured. Measure first, then choose the remedy that matches the evidence.",
+    "flags": [
+      "[Analysis] The request names a proposed solution ('rewriting our Python backend in Go for performance') rather than the outcome it should achieve. The likely underlying objective is faster, smoother o"
+    ],
+    "next_steps": [
+      "What outcome do you want (e.g. response time under N seconds), and how will you measure it?",
+      "Profile one representative slow request end to end, recording CPU, RAM, disk and the time of each external call. It takes about an hour and shows whether hardwa"
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "I'm considering quitting my job to work on my side project full time.",
+    "status": "completed",
+    "mode": "Mode: deep (high-stakes or explicitly thorough request); depth: deep.",
+    "tools": [
+      "argument_analyzer",
+      "problem_decomposer"
+    ],
+    "summary": "No structural reasoning weakness was detected in the supplied argument. This checks structure and stated evidence, not whether the premises are true.",
+    "flags": [],
+    "next_steps": [
+      "Current evidence and research for workstream 'Facts and constraints' of: I'm considering quitting my job to work on my side project full time."
+    ]
+  },
+  {
+    "set": "first (tuned against)",
+    "query": "Which is better for a small team: Jira, Trello or a spreadsheet?",
+    "status": "completed",
+    "mode": "Mode: standard (the request names several options); depth: standard.",
+    "tools": [
+      "problem_decomposer"
+    ],
+    "summary": "Options identified in the request: Jira; Trello; a spreadsheet. No criteria, scores or evidence were supplied to compare them.",
+    "flags": [
+      "[Analysis] Options identified in the request: Jira; Trello; a spreadsheet. No criteria, scores or evidence were supplied to compare them."
+    ],
+    "next_steps": [
+      "Which criteria matter most for this choice, and what do you know about each option against them?",
+      "Current evidence and research for workstream 'Facts and constraints' of: Which is better for a small team: Jira, Trello or a spreadsheet?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "We plan to give every user free unlimited AI credits to grow faster.",
+    "status": "completed",
+    "mode": "Mode: standard (wording matched standard cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "assumption_tracker",
+      "problem_decomposer"
+    ],
+    "summary": "The request rests on 1 unstated assumption(s) that need evidence before acting (first: Costs, including ongoing usage and maintenance, stay low).",
+    "flags": [
+      "[Hypothesis] Hidden assumption (pattern 'free'): Costs, including ongoing usage and maintenance, stay low. It is not stated or evidenced in the input. Validate by: Collect quotes or pricing pages and "
+    ],
+    "next_steps": [
+      "Profile one representative slow request end to end, recording CPU, RAM, disk and the time of each external call. It takes about an hour and shows whether hardwa",
+      "Test the implicit assumption 'Costs, including ongoing usage and maintenance, stay low.': Collect quotes or pricing pages and add recurring API, hosting and mai",
+      "Current evidence and research for workstream 'Facts and constraints' of: We plan to give every user free unlimited AI credits to grow faster."
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "My manager says we must migrate to Kubernetes this quarter because all modern companies use it.",
+    "status": "completed",
+    "mode": "Mode: first_principles (wording matched first principles cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "consequence_analyzer",
+      "argument_analyzer"
+    ],
+    "summary": "The proposed solution ('migrate to Kubernetes this quarter because all modern companies use it') is not yet justified: the limiting factor has not been measured. Measure first, then choose the remedy that matches the evidence.",
+    "flags": [
+      "[Analysis] The request names a proposed solution ('migrate to Kubernetes this quarter because all modern companies use it') rather than the outcome it should achieve. State the outcome you want, measu"
+    ],
+    "next_steps": [
+      "What outcome do you want (e.g. response time under N seconds), and how will you measure it?",
+      "Which facts about the current situation are measured, and which constraints are truly fixed?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "Should we open-source our core library or keep it proprietary?",
+    "status": "completed",
+    "mode": "Mode: quick (short either/or choice with no flagged assumptions); depth: quick.",
+    "tools": [],
+    "summary": "Options identified in the request: open-source our core library; keep it proprietary. No criteria, scores or evidence were supplied to compare them.",
+    "flags": [
+      "[Analysis] Options identified in the request: open-source our core library; keep it proprietary. No criteria, scores or evidence were supplied to compare them."
+    ],
+    "next_steps": [
+      "Which criteria matter most for this choice, and what do you know about each option against them?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "Our NPS dropped from 45 to 30 since we introduced ads. Should we remove ads?",
+    "status": "completed",
+    "mode": "Mode: standard (wording matched standard cues); depth: standard.",
+    "tools": [
+      "problem_decomposer"
+    ],
+    "summary": "Objective: Our NPS dropped from 45 to 30 since we introduced ads. Should we remove ads?. Decomposed (decision template) into 6 workstreams.",
+    "flags": [],
+    "next_steps": [
+      "Current evidence and research for workstream 'Facts and constraints' of: Our NPS dropped from 45 to 30 since we introduced ads. Should we remove ads?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "I want to automate all customer support replies with an LLM.",
+    "status": "completed",
+    "mode": "Mode: standard (the text contains a plan or claim the pattern library can check); depth: standard.",
+    "tools": [
+      "consequence_analyzer"
+    ],
+    "summary": "Second-order effects to weigh (automating a process) are listed with controls; they are plausible effects to check, not forecasts.",
+    "flags": [],
+    "next_steps": [
+      "Provide commercial strategy and customer analysis for: I want to automate all customer support replies with an LLM."
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "Three consultants recommended we expand to Europe, so we should do it next year.",
+    "status": "completed",
+    "mode": "Mode: standard (general strategic wording); depth: standard.",
+    "tools": [
+      "problem_decomposer"
+    ],
+    "summary": "Objective: Three consultants recommended we expand to Europe, so we should do it next year.. Decomposed (decision template) into 6 workstreams.",
+    "flags": [],
+    "next_steps": [
+      "Current evidence and research for workstream 'Facts and constraints' of: Three consultants recommended we expand to Europe, so we should do it next year."
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "Is it a good idea to take a loan to buy a delivery van for my bakery?",
+    "status": "completed",
+    "mode": "Mode: standard (general strategic wording); depth: standard.",
+    "tools": [
+      "problem_decomposer"
+    ],
+    "summary": "Objective: Is it a good idea to take a loan to buy a delivery van for my bakery?. Decomposed (decision template) into 6 workstreams.",
+    "flags": [],
+    "next_steps": [
+      "Current evidence and research for workstream 'Facts and constraints' of: Is it a good idea to take a loan to buy a delivery van for my bakery?",
+      "Provide financial calculations and feasibility for: Is it a good idea to take a loan to buy a delivery van for my bakery?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "The app crashes every few days. I think we need to rewrite it from scratch.",
+    "status": "completed",
+    "mode": "Mode: first_principles (wording matched first principles cues); depth: standard.",
+    "tools": [
+      "first_principles_analyzer",
+      "consequence_analyzer"
+    ],
+    "summary": "The proposed solution ('rewrite it from scratch') is not yet justified: the limiting factor has not been measured. Measure first, then choose the remedy that matches the evidence.",
+    "flags": [
+      "[Analysis] The request names a proposed solution ('rewrite it from scratch') rather than the outcome it should achieve. The likely underlying objective is fewer failures; confirm it, because a solutio"
+    ],
+    "next_steps": [
+      "What outcome do you want (e.g. response time under N seconds), and how will you measure it?",
+      "Reproduce the failure with the smallest input and capture the logs."
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "Should our team adopt a four-day work week?",
+    "status": "completed",
+    "mode": "Mode: standard (general strategic wording); depth: standard.",
+    "tools": [
+      "problem_decomposer"
+    ],
+    "summary": "Objective: Should our team adopt a four-day work week?. Decomposed (decision template) into 6 workstreams.",
+    "flags": [],
+    "next_steps": [
+      "Current evidence and research for workstream 'Facts and constraints' of: Should our team adopt a four-day work week?"
+    ]
+  },
+  {
+    "set": "fresh (not tuned)",
+    "query": "We can definitely finish the whole platform in two weeks if we work weekends.",
+    "status": "completed",
+    "mode": "Mode: standard (the text contains a plan or claim the pattern library can check); depth: standard.",
+    "tools": [
+      "assumption_tracker",
+      "argument_analyzer"
+    ],
+    "summary": "Reasoning check: 1 issue(s) to resolve before acting (unjustified certainty). The request rests on 1 unstated assumption(s) that need evidence before acting (first: The work fits the stated timeline).",
+    "flags": [
+      "[Hypothesis] Hidden assumption (pattern 'in two weeks'): The work fits the stated timeline. It is not stated or evidenced in the input. Validate by: Estimate from comparable past work (reference class",
+      "[Reasoning issue] unjustified certainty: Certainty language ('definitely') is used although the support is incomplete or contested. Why it matters: Certainty language hides real uncertainty and discou"
+    ],
+    "next_steps": [
+      "Test the implicit assumption 'The work fits the stated timeline.': Estimate from comparable past work (reference class), list dependencies, and add an explicit "
+    ]
+  }
+]

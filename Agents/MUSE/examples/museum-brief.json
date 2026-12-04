@@ -1,0 +1,36 @@
+{
+  "purpose": "Help evening visitors plan a museum visit",
+  "brand": "The Evening Collection",
+  "introduction": "Plan an evening at the museum, from the first exhibition to the last admission.",
+  "primary_action": "Plan a visit",
+  "audience": "Visitors planning a short evening visit",
+  "business_objective": "Help visitors choose an exhibition and find the ticket desk",
+  "platform": "Responsive museum website",
+  "primary": "#365545",
+  "preferences": [
+    "Editorial typography and a quiet reading area"
+  ],
+  "requirements": [
+    "Expose closing time before ticket selection",
+    "Preserve the approved identity"
+  ],
+  "pages": [
+    "Plan a visit",
+    "Exhibitions",
+    "Tickets"
+  ],
+  "content": [
+    {
+      "page": "Plan a visit",
+      "body": "Start with the date of your visit. Check the published closing time and the last admission time before choosing a ticket."
+    },
+    {
+      "page": "Exhibitions",
+      "body": "Choose the exhibition you want to see first. Look for an access guide and a floor plan alongside each listing."
+    },
+    {
+      "page": "Tickets",
+      "body": "Review your selection and admission conditions before continuing to the museum’s ticket desk."
+    }
+  ]
+}

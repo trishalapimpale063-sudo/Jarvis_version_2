@@ -1,0 +1,142 @@
+[
+  {
+    "id": "dependency-order",
+    "topics": [
+      "project",
+      "management",
+      "dependency",
+      "scheduling",
+      "workflow"
+    ],
+    "method": "List each task’s prerequisites and validate the graph before estimating dates.",
+    "applicability": "Acyclic, explicitly declared dependencies.",
+    "source": "Python graphlib documentation",
+    "reference": "https://docs.python.org/3.13/library/graphlib.html",
+    "publication_date": null,
+    "licensing": "PSF documentation license"
+  },
+  {
+    "id": "wall-time",
+    "topics": [
+      "scheduling",
+      "timezone",
+      "recurrence",
+      "reminder"
+    ],
+    "method": "Anchor recurring work to its intended local wall time and test the transition around clock changes.",
+    "applicability": "CHRONOS supports once, daily and weekly recurrence.",
+    "source": "RFC 5545",
+    "reference": "https://www.rfc-editor.org/rfc/rfc5545",
+    "publication_date": "2009-09",
+    "licensing": "IETF Trust terms"
+  },
+  {
+    "id": "atomic-state",
+    "topics": [
+      "reliability",
+      "recovery",
+      "operations",
+      "failure"
+    ],
+    "method": "Commit the task lease, attempt budget and event together before returning a claim.",
+    "applicability": "Use local storage with working filesystem locks.",
+    "source": "Atomic Commit In SQLite",
+    "reference": "https://www.sqlite.org/atomiccommit.html",
+    "publication_date": null,
+    "licensing": "External reference only"
+  },
+  {
+    "id": "scope-control",
+    "topics": [
+      "agile",
+      "delivery",
+      "project",
+      "scope",
+      "risk"
+    ],
+    "method": "Identify changed deliverables, their downstream consumers and the acceptance evidence that needs review.",
+    "applicability": "A trusted owner must approve a revision before activation.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  },
+  {
+    "id": "capacity",
+    "topics": [
+      "resource",
+      "allocation",
+      "scheduling",
+      "kanban",
+      "management"
+    ],
+    "method": "Limit work in progress by the scarcest required resource. Reserve shared resources for the whole active interval.",
+    "applicability": "Concurrent capacities and cumulative budgets use different units.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  },
+  {
+    "id": "critical-path",
+    "topics": [
+      "critical-path",
+      "scheduling",
+      "slack",
+      "duration"
+    ],
+    "method": "Calculate the earliest and latest precedence times. Compare that lower bound with a resource-feasible schedule.",
+    "applicability": "Durations are estimates and conditional outcomes must be explicit.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  },
+  {
+    "id": "improvement",
+    "topics": [
+      "process",
+      "improvement",
+      "operations",
+      "analytics"
+    ],
+    "method": "Measure queue waiting and active stages independently before proposing a change.",
+    "applicability": "A missing runtime event leaves the corresponding stage unmeasured.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  },
+  {
+    "id": "study",
+    "topics": [
+      "personal",
+      "productivity",
+      "study",
+      "planning",
+      "breaks"
+    ],
+    "method": "Place manageable study blocks within available time. Leave room for breaks, feedback and revision.",
+    "applicability": "Availability and workload preferences come from the user.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  },
+  {
+    "id": "evidence",
+    "topics": [
+      "verification",
+      "task",
+      "management",
+      "software",
+      "delivery"
+    ],
+    "method": "Tie each acceptance criterion to an independent observation of the requested output.",
+    "applicability": "A tool receipt alone can only advance work to verification.",
+    "source": "CHRONOS original engineering note",
+    "reference": null,
+    "publication_date": "2026-12-02",
+    "licensing": "Original project text"
+  }
+]

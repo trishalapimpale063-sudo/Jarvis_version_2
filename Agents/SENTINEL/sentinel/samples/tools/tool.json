@@ -1,0 +1,1 @@
+{"kind":"tool","side_effect":"external","input_validation":true,"output_validation":true,"timeout":true,"cancellation":true,"permission_gate":true,"error_handling":true,"verification":true,"resource_scope":true,"data_filter":true,"network_scope":true,"confirmation":false}

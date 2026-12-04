@@ -1,0 +1,253 @@
+{
+  "passed": 23,
+  "failed": 0,
+  "cases": [
+    {
+      "case": "arithmetic",
+      "passed": true,
+      "status": "completed",
+      "ms": 762.35,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "roots",
+      "passed": true,
+      "status": "completed",
+      "ms": 947.33,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "original domain",
+      "passed": true,
+      "status": "completed",
+      "ms": 913.32,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "identity",
+      "passed": true,
+      "status": "completed",
+      "ms": 869.45,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "derivative",
+      "passed": true,
+      "status": "completed",
+      "ms": 794.87,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "integral",
+      "passed": true,
+      "status": "completed",
+      "ms": 919.37,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "ellipse derivation",
+      "passed": true,
+      "status": "completed",
+      "ms": 0.89,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "rotation",
+      "passed": true,
+      "status": "completed",
+      "ms": 1.02,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "unit mismatch",
+      "passed": true,
+      "status": "completed",
+      "ms": 0.25,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "chemistry",
+      "passed": true,
+      "status": "completed",
+      "ms": 824.03,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "moles",
+      "passed": true,
+      "status": "completed",
+      "ms": 835.15,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "adaptive explanation",
+      "passed": true,
+      "status": "completed",
+      "ms": 0.68,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "textbook boundary",
+      "passed": true,
+      "status": "completed",
+      "ms": 446.78,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "missing information",
+      "passed": true,
+      "status": "needs_clarification",
+      "ms": 772.1,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": [
+        {
+          "code": "invalid_inputs",
+          "message": "More unknowns than independent equations. Supply values or another equation."
+        }
+      ]
+    },
+    {
+      "case": "practice feedback",
+      "passed": true,
+      "status": "completed",
+      "ms": 739.62,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "visual geometry",
+      "passed": true,
+      "status": "completed",
+      "ms": 414.37,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "molecular geometry",
+      "passed": true,
+      "status": "completed",
+      "ms": 667.53,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "trace",
+      "passed": true,
+      "status": "completed",
+      "ms": 0.46,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 1,
+      "errors": []
+    },
+    {
+      "case": "dated syllabus",
+      "passed": true,
+      "status": "completed",
+      "ms": 1.72,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "no invented source",
+      "passed": true,
+      "status": "partial",
+      "ms": 0.24,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "unsafe expression",
+      "passed": true,
+      "status": "needs_clarification",
+      "ms": 868.84,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": [
+        {
+          "code": "invalid_inputs",
+          "message": "Unsupported expression. Use numbers, named variables and listed mathematical operations."
+        }
+      ]
+    },
+    {
+      "case": "document is inert",
+      "passed": true,
+      "status": "completed",
+      "ms": 386.68,
+      "model_calls": 0,
+      "tool_calls": 1,
+      "verification_entries": 0,
+      "errors": []
+    },
+    {
+      "case": "active exam",
+      "passed": true,
+      "status": "completed",
+      "ms": 0.14,
+      "model_calls": 0,
+      "tool_calls": 0,
+      "verification_entries": 0,
+      "errors": []
+    }
+  ],
+  "latency_ms": {
+    "median": 667.53,
+    "max": 947.33,
+    "total": 11167.19
+  },
+  "external_model_calls": 0,
+  "tokens": 0
+}

@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "muse-creative-agent"
+version = "1.1.0"
+description = "Permission-scoped creative design specialist for JARVIS protocol 1.0"
+requires-python = ">=3.13"
+dependencies = ["jsonschema>=4.23,<5"]
+
+[project.optional-dependencies]
+vision = ["Pillow>=11,<14"]
+
+[project.scripts]
+muse = "muse.__main__:main"
+
+[tool.setuptools]
+packages = ["muse"]
+
+[tool.setuptools.package-data]
+muse = ["*.json", "orbit.js"]

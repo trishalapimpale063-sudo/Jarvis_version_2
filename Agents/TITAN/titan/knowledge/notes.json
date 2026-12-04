@@ -1,0 +1,352 @@
+[
+  {
+    "id": "problem-solution",
+    "category": "Entrepreneurship",
+    "terms": ["business idea", "idea", "viable", "viability", "feasibility", "problem", "opportunity", "startup idea"],
+    "text": "An attractive idea becomes a commercial opportunity only when a specific customer has a problem they already spend time or money on, can be reached at an acceptable cost, and will pay more than it costs to serve them. Describe the problem in the customer's terms before describing the product.",
+    "source": "OpenStax · Entrepreneurship",
+    "url": "https://openstax.org/details/books/entrepreneurship",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "customer-development",
+    "category": "Startup methodology",
+    "terms": ["customer development", "customer discovery", "validate", "validation", "hypothesis", "hypotheses"],
+    "text": "Customer development treats a new venture's plan as a set of untested hypotheses about customers, problems, channels and pricing. Founders test the riskiest hypotheses directly with prospective customers before scaling spending, and revise the plan when evidence contradicts it.",
+    "source": "Steve Blank · The Four Steps to the Epiphany (book)",
+    "url": null,
+    "published": "2005",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "build-measure-learn",
+    "category": "Startup methodology",
+    "terms": ["lean startup", "mvp", "minimum viable product", "build measure learn", "pivot", "experiment"],
+    "text": "A minimum viable product is the smallest experiment that tests a specific learning goal, not a cut-down final product. Define the hypothesis, the measurement and the decision rule before building, then decide whether to persevere or change direction.",
+    "source": "Eric Ries · The Lean Startup (book)",
+    "url": null,
+    "published": "2011",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "interviews",
+    "category": "Customer discovery",
+    "terms": ["customer interview", "interviews", "interview", "user research", "discovery questions", "mom test"],
+    "text": "Useful discovery interviews ask about specific past behaviour (the last time the problem happened, what it cost, what was tried) instead of asking whether people like an idea. Compliments and hypothetical promises are weak evidence. Commitments such as time, introductions or a deposit are stronger.",
+    "source": "Rob Fitzpatrick · The Mom Test (book)",
+    "url": null,
+    "published": "2013",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "jobs-to-be-done",
+    "category": "Customer discovery",
+    "terms": ["jobs to be done", "jtbd", "job to be done", "customer job", "progress"],
+    "text": "Jobs-to-be-Done analysis describes the progress a customer is trying to make in a particular circumstance. The functional, social and emotional dimensions of that job explain why customers switch from their current solution better than demographic attributes do.",
+    "source": "Christensen, Hall, Dillon, Duncan · Know Your Customers' Jobs to Be Done, Harvard Business Review",
+    "url": "https://hbr.org/2016/09/know-your-customers-jobs-to-be-done",
+    "published": "2016-09",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "segmentation",
+    "category": "Marketing",
+    "terms": ["segmentation", "segment", "segments", "target market", "ideal customer profile", "icp", "persona", "personas", "target audience"],
+    "text": "Segment customers by needs, situations and buying behaviour, then choose segments that are reachable, large enough to matter and underserved by current alternatives. A persona is a hypothesis until interviews or usage data support it.",
+    "source": "OpenStax · Principles of Marketing",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "market-research",
+    "category": "Market research",
+    "terms": ["market research", "market analysis", "industry analysis", "demand", "market demand", "competitive analysis"],
+    "text": "Market research combines primary data collected directly from prospective customers with secondary data from government statistics, industry associations and public company disclosures. Record the publisher, date and geography of every figure, because market data ages quickly and definitions differ between sources.",
+    "source": "U.S. Small Business Administration · Market research and competitive analysis",
+    "url": "https://www.sba.gov/business-guide/plan-your-business/market-research-competitive-analysis",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "market-sizing",
+    "category": "Market research",
+    "terms": ["tam", "sam", "som", "market size", "market sizing", "total addressable market", "serviceable available market", "serviceable obtainable market", "top down", "bottom up"],
+    "text": "TAM is total demand for the product category in a defined scope. SAM is the part your business model, geography and channels can serve. SOM is the part you can realistically win in a stated period. Bottom-up estimates (reachable customers x purchase frequency x price) are usually more defensible than taking a percentage of a large published figure.",
+    "source": "TITAN editorial note (common market-research practice)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "five-forces",
+    "category": "Competitive strategy",
+    "terms": ["five forces", "porter", "porters five forces", "industry structure", "competitive rivalry", "barriers to entry", "bargaining power"],
+    "text": "Industry profitability depends on rivalry among existing competitors, the threat of new entrants, the threat of substitutes, and the bargaining power of buyers and suppliers. Assess each force with evidence about the specific industry rather than general impressions.",
+    "source": "Michael E. Porter · The Five Competitive Forces That Shape Strategy, Harvard Business Review",
+    "url": "https://hbr.org/2008/01/the-five-competitive-forces-that-shape-strategy",
+    "published": "2008-01",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "vrio",
+    "category": "Competitive strategy",
+    "terms": ["vrio", "resource based view", "competitive advantage", "sustained advantage", "capabilities"],
+    "text": "A resource supports sustained competitive advantage only if it is valuable, rare, costly to imitate, and the organisation is set up to exploit it. Valuable but common resources give parity. Valuable and rare but easily copied resources give a temporary advantage.",
+    "source": "Jay Barney · Firm Resources and Sustained Competitive Advantage, Journal of Management",
+    "url": "https://doi.org/10.1177/014920639101700108",
+    "published": "1991",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "ansoff",
+    "category": "Competitive strategy",
+    "terms": ["ansoff", "ansoff matrix", "growth strategy", "market penetration", "market development", "product development", "diversification", "expansion"],
+    "text": "The Ansoff matrix classifies growth options as market penetration (existing products, existing markets), product development, market development and diversification. Risk generally rises as a business moves further from products and markets it already knows.",
+    "source": "H. Igor Ansoff · Strategies for Diversification, Harvard Business Review",
+    "url": null,
+    "published": "1957",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "value-chain",
+    "category": "Competitive strategy",
+    "terms": ["value chain", "primary activities", "support activities", "cost advantage"],
+    "text": "Value-chain analysis breaks a business into the activities that create value and cost, such as inbound logistics, operations, outbound logistics, marketing and sales and service, supported by procurement, technology, people and infrastructure. Advantage comes from performing specific activities differently or more efficiently.",
+    "source": "Michael E. Porter · Competitive Advantage (book)",
+    "url": null,
+    "published": "1985",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "swot-pestle",
+    "category": "Business fundamentals",
+    "terms": ["swot", "pestle", "pest", "strengths", "weaknesses", "opportunities", "threats", "external environment", "macro environment"],
+    "text": "SWOT separates internal strengths and weaknesses from external opportunities and threats. PESTLE scans political, economic, social, technological, legal and environmental factors. Both are only as useful as the evidence behind each entry. Generic entries such as 'good team' or 'growing market' add little without specifics.",
+    "source": "TITAN editorial note (common strategic-management practice)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "business-model-canvas",
+    "category": "Business fundamentals",
+    "terms": ["business model canvas", "business model", "value proposition", "key partners", "key activities", "key resources", "cost structure", "revenue streams"],
+    "text": "The Business Model Canvas describes a business in nine blocks: customer segments, value propositions, channels, customer relationships, revenue streams, key resources, key activities, key partnerships and cost structure. The blocks must be consistent with each other, for example a low-price model with an expensive sales channel is a warning sign.",
+    "source": "Alexander Osterwalder, Yves Pigneur · Business Model Generation (book)",
+    "url": null,
+    "published": "2010",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "lean-canvas",
+    "category": "Startup methodology",
+    "terms": ["lean canvas", "unfair advantage", "key metrics", "early adopters"],
+    "text": "The Lean Canvas adapts the business model canvas for early-stage ventures by emphasising problem, solution, key metrics and unfair advantage. Each box records a current hypothesis, and the riskiest boxes are tested first.",
+    "source": "Ash Maurya · Lean Canvas (LEANSTACK)",
+    "url": "https://leanstack.com/lean-canvas",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "revenue-models",
+    "category": "Business fundamentals",
+    "terms": ["revenue model", "subscription", "saas", "marketplace", "licensing", "freemium", "transaction fee", "service business", "monetization", "monetisation", "make money"],
+    "text": "Common revenue models differ in cash timing and risk: services earn per engagement but scale with labour; subscriptions trade lower upfront revenue for recurring income that depends on retention; marketplaces must attract both buyers and sellers before either side gets value; licensing depends on owning protectable intellectual property; freemium needs a large free user base and a clear reason to upgrade.",
+    "source": "TITAN editorial note (common business-model practice)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "rice",
+    "category": "Product management",
+    "terms": ["rice", "reach impact confidence effort", "prioritization", "prioritisation", "feature prioritization", "backlog"],
+    "text": "RICE scores a feature as reach times impact times confidence divided by effort. It forces explicit estimates, but the score is only as good as those estimates. Reach and effort should come from data or the team's own estimates, and confidence should fall when evidence is thin.",
+    "source": "Sean McBride · RICE: Simple prioritization for product managers (Intercom)",
+    "url": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "moscow-ice",
+    "category": "Product management",
+    "terms": ["moscow", "must have", "should have", "could have", "ice score", "ice", "impact effort", "impact effort matrix", "quick wins"],
+    "text": "MoSCoW sorts requirements into must, should, could and won't-have-this-time. DSDM guidance keeps must-haves to about 60 percent of effort so the release still delivers if estimates slip. ICE multiplies impact, confidence and ease scores for quick comparisons. An impact-effort matrix highlights quick wins and expensive low-value work.",
+    "source": "Agile Business Consortium · DSDM Project Framework (MoSCoW); Sean Ellis · Hacking Growth (ICE)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "pricing-methods",
+    "category": "Pricing",
+    "terms": ["pricing", "price", "cost plus", "cost-plus", "value based pricing", "value-based", "competitor based pricing", "willingness to pay", "tiered pricing", "how much to charge"],
+    "text": "Cost-plus pricing sets a floor, competitor prices show the customer's reference points, and value-based pricing estimates the economic value delivered. Stated willingness to pay in surveys is weak evidence. Purchases, preorders and price tests are stronger. No single method establishes an optimal price.",
+    "source": "OpenStax · Principles of Marketing",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "discount-math",
+    "category": "Pricing",
+    "terms": ["discount", "discounting", "promotion", "price cut", "markup", "margin"],
+    "text": "A discount removes contribution from every unit sold. With contribution margin m and discount d (both as a share of price), volume must rise by d / (m - d) to keep total contribution unchanged. Markup is profit as a share of cost, margin is profit as a share of price.",
+    "source": "TITAN editorial note (standard contribution-margin arithmetic)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "unit-economics",
+    "category": "Business analytics",
+    "terms": ["cac", "ltv", "clv", "customer lifetime value", "customer acquisition cost", "unit economics", "payback", "ltv cac", "ltv to cac"],
+    "text": "Customer acquisition cost is acquisition spend divided by new customers in the same period. A simple lifetime value is average revenue per period times gross margin divided by the churn rate per period. If lifetime value is below acquisition cost, each new customer loses money. Ratio benchmarks such as 3:1 are rules of thumb, not laws.",
+    "source": "TITAN editorial note (standard unit-economics definitions)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "retention-churn",
+    "category": "Business analytics",
+    "terms": ["churn", "churn rate", "retention", "retention rate", "cohort", "cohorts"],
+    "text": "Churn rate is customers lost in a period divided by customers at the start of that period. Retention excludes customers acquired during the period: (customers at end minus new customers) divided by customers at start. Compare cohorts rather than blended totals when growth is fast.",
+    "source": "TITAN editorial note (standard retention definitions)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "funnel-conversion",
+    "category": "Marketing",
+    "terms": ["conversion rate", "conversion", "funnel", "sales funnel", "roas", "return on ad spend", "landing page"],
+    "text": "Conversion rate is completed conversions divided by eligible visitors or leads for the same step and period. Return on advertising spend is attributed revenue divided by ad spend. ROAS measures revenue, not profit: with gross margin g, break-even ROAS is 1 / g before other costs.",
+    "source": "TITAN editorial note (standard marketing-metric definitions)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "experiments",
+    "category": "Business analytics",
+    "terms": ["a/b test", "ab test", "split test", "sample size", "statistical significance", "experiment design"],
+    "text": "Decide the metric, minimum detectable effect, significance level and power before an A/B test. Sample size per variant for two proportions is roughly (z_alpha/2 + z_beta)^2 x [p1(1-p1) + p2(1-p2)] / (p1 - p2)^2. Stopping early when a result looks good inflates false positives.",
+    "source": "NIST/SEMATECH e-Handbook of Statistical Methods",
+    "url": "https://www.itl.nist.gov/div898/handbook/",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "startup-costs",
+    "category": "Operations",
+    "terms": ["startup costs", "start-up costs", "launch costs", "budget", "runway", "capital requirements", "funding"],
+    "text": "List one-time startup costs and recurring operating costs separately, and keep a reserve for costs that are hard to predict. Compare the total with funds actually available before committing. Detailed cash-flow planning belongs to financial analysis.",
+    "source": "U.S. Small Business Administration · Calculate your startup costs",
+    "url": "https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "business-plan",
+    "category": "Business fundamentals",
+    "terms": ["business plan", "lean business plan", "executive summary", "operations plan"],
+    "text": "A business plan explains what the company does, who it serves, how it reaches customers, how it operates and how it will be funded. Lean plans focus on key assumptions and are updated as evidence arrives. Traditional plans add detail mainly for lenders and investors.",
+    "source": "U.S. Small Business Administration · Write your business plan",
+    "url": "https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "operations-basics",
+    "category": "Operations",
+    "terms": ["operations", "operational", "capacity", "supply chain", "fulfilment", "fulfillment", "process", "delivery"],
+    "text": "Operational planning covers how the product or service is produced and delivered: capacity, suppliers, quality control, service levels and the time each unit takes. In service businesses the founder's available hours are often the binding capacity constraint.",
+    "source": "OpenStax · Introduction to Business",
+    "url": "https://openstax.org/details/books/introduction-business",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "strategy-decisions",
+    "category": "Business fundamentals",
+    "terms": ["strategy", "strategic", "decision matrix", "decision", "opportunity cost", "scenario planning", "scenarios", "trade-off", "tradeoff"],
+    "text": "Strategic choices are trade-offs. A weighted decision matrix makes criteria and weights explicit; opportunity cost is the value of the best alternative given up; scenario planning tests a plan against several plausible futures instead of one forecast. Record which inputs are evidence and which are judgement.",
+    "source": "OpenStax · Principles of Management",
+    "url": "https://openstax.org/details/books/principles-management",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "go-to-market",
+    "category": "Marketing",
+    "terms": ["go to market", "marketing strategy", "marketing channels", "channel", "channels", "customer acquisition", "seo", "content marketing", "referral", "launch", "growth"],
+    "text": "Choose a small number of acquisition channels that match where target customers already look for solutions, then measure cost and conversion per channel. Search and content compound slowly, paid channels are fast but stop when spending stops, and referrals depend on a product customers already value.",
+    "source": "OpenStax · Principles of Marketing",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "honest-advertising",
+    "category": "Ethical business practices",
+    "terms": ["advertising", "ads", "reviews", "testimonials", "endorsements", "influencer", "claims", "ethical marketing"],
+    "text": "Advertising claims must be truthful and supported by evidence. Fake or AI-generated reviews, undisclosed paid endorsements and testimonials from people who are not real customers mislead buyers. U.S. regulators finalised a rule in 2024 that bans fake reviews and testimonials. Other jurisdictions, including India, have their own consumer-protection and self-regulatory advertising codes.",
+    "source": "U.S. Federal Trade Commission · Endorsements, Influencers, and Reviews",
+    "url": "https://www.ftc.gov/business-guidance/advertising-marketing/endorsements-influencers-reviews",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "fake-review-rule",
+    "category": "Ethical business practices",
+    "terms": ["fake reviews", "fake review", "review rule", "testimonial rule"],
+    "text": "In August 2024 the U.S. Federal Trade Commission announced a final rule banning fake consumer reviews and testimonials, including reviews by people who do not exist or who did not use the product, and buying positive or negative reviews.",
+    "source": "U.S. Federal Trade Commission · Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials",
+    "url": "https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials",
+    "published": "2024-08-14",
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "advertising-india",
+    "category": "Ethical business practices",
+    "terms": ["india", "asci", "indian advertising", "consumer protection"],
+    "text": "In India, advertising is self-regulated by the Advertising Standards Council of India, and misleading advertisements can also be addressed under consumer-protection law. Check current rules for the specific product category before publishing claims.",
+    "source": "Advertising Standards Council of India",
+    "url": "https://www.ascionline.in/",
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "data-protection",
+    "category": "Ethical business practices",
+    "terms": ["privacy", "personal data", "data protection", "customer data", "gdpr", "dpdp", "consent"],
+    "text": "Collect only the customer data a business needs, tell people how it will be used and get consent where the law requires it. India's Digital Personal Data Protection Act, 2023 and the EU GDPR both impose duties on businesses that process personal data. Specialist review is advisable before launching data-heavy products.",
+    "source": "TITAN editorial note referencing the Digital Personal Data Protection Act, 2023 (India) and the EU GDPR",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "competitive-intelligence-ethics",
+    "category": "Ethical business practices",
+    "terms": ["competitor research", "competitive intelligence", "competitor pricing", "competitor features", "public information"],
+    "text": "Ethical competitive intelligence uses public sources: company websites, published pricing, public filings, product documentation, reviews and trade press. It does not involve misrepresenting your identity, obtaining confidential information or bypassing access controls. Record when each observation was made, since prices and features change.",
+    "source": "TITAN editorial note (ethical research practice)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  },
+  {
+    "id": "growth-assumptions",
+    "category": "Business analytics",
+    "terms": ["growth rate", "cagr", "compound annual growth", "month over month", "growth assumptions", "projection", "forecast"],
+    "text": "Compound growth rates multiply quickly: a constant 20 percent monthly rate is close to nine times in a year. State the base, the period and the driver behind every growth assumption, and test the plan under slower growth.",
+    "source": "TITAN editorial note (compound growth arithmetic)",
+    "url": null,
+    "published": null,
+    "reviewed": "2026-11-29"
+  }
+]

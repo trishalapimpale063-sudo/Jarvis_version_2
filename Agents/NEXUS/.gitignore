@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.env
+*.sqlite
+*.sqlite-journal
+evaluations/scratch/
+.ruff_cache/

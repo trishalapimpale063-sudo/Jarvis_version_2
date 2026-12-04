@@ -1,0 +1,104 @@
+{
+  "agent_id": "chronos",
+  "display_name": "CHRONOS",
+  "profession": "Operations director and workflow planning specialist",
+  "agent_version": "1.1.0",
+  "protocol_version": "1.0",
+  "capabilities": [
+    "Project decomposition and scoped handoff proposals",
+    "Deterministic scheduling and critical path",
+    "Evidence-based project reporting",
+    "Scoped briefings and recovery inspection"
+  ],
+  "supported_task_categories": [
+    "project",
+    "quick",
+    "coordinate",
+    "workflow",
+    "critical-path",
+    "schedule",
+    "simulate",
+    "priority",
+    "conflicts",
+    "recurrence",
+    "availability",
+    "reminder",
+    "status",
+    "audit",
+    "report",
+    "recovery",
+    "briefing",
+    "events",
+    "knowledge",
+    "risks",
+    "recurring-tasks",
+    "study",
+    "service"
+  ],
+  "routing_keywords": [
+    "plan execution",
+    "manage resources",
+    "workflow",
+    "coordinate agents",
+    "schedule",
+    "reminder",
+    "prioritize",
+    "deadline",
+    "project",
+    "recover interrupted tasks",
+    "track progress"
+  ],
+  "required_dependencies": [
+    "Python >=3.13",
+    "tzdata on Windows"
+  ],
+  "optional_dependencies": {
+    "contract-tests": [
+      "jsonschema >=4.23,<5"
+    ],
+    "calendar": [
+      "Injected authorized calendar reader"
+    ]
+  },
+  "available_tools": [
+    "project",
+    "quick",
+    "coordinate",
+    "workflow",
+    "critical-path",
+    "schedule",
+    "simulate",
+    "priority",
+    "conflicts",
+    "recurrence",
+    "availability",
+    "reminder",
+    "status",
+    "audit",
+    "report",
+    "recovery",
+    "briefing",
+    "events",
+    "knowledge",
+    "risks",
+    "recurring-tasks",
+    "study",
+    "service",
+    "model_consult"
+  ],
+  "required_permissions": [],
+  "conditional_permissions": {
+    "model_use": "Send scoped objective and constraints to the selected model",
+    "project_read": "Read specified projects from the supplied repository",
+    "calendar_read": "Read free time from host-approved calendar IDs"
+  },
+  "model_requirements": {
+    "required": false,
+    "standalone": "Explicit OpenAI-compatible endpoint",
+    "integrated": "Injected async complete(ModelRequest) -> ModelReply",
+    "test": "Deterministic MockGateway"
+  },
+  "entry_point": "chronos:execute_task",
+  "health_check": "python -m chronos --health",
+  "tools_interface": "python -m chronos --list-tools"
+}

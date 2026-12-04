@@ -1,0 +1,401 @@
+{
+  "environment": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.14",
+  "fixture_source_files": 16,
+  "passed": 29,
+  "failed": 0,
+  "elapsed_seconds": 0.39371530000062194,
+  "profile_request_ms": {
+    "samples": [
+      14.126199996098876,
+      12.278399997740053,
+      13.327299995580688,
+      13.190199999371544,
+      12.124999993829988
+    ],
+    "median": 13.190199999371544
+  },
+  "model_calls": 1,
+  "paid_calls": 0,
+  "reported_token_counts": 0,
+  "generic_model_comparison": "Unmeasured; no paid provider used.",
+  "scenarios": [
+    {
+      "scenario": "Root cause and minimal arithmetic patch",
+      "status": "passed",
+      "observed": {
+        "failing_assertions": 2,
+        "candidate_patches": 1
+      }
+    },
+    {
+      "scenario": "Apply and verify fix",
+      "status": "passed",
+      "observed": {
+        "status": "completed",
+        "passing_assertions": 3,
+        "lines_added": 1
+      }
+    },
+    {
+      "scenario": "Recover original bytes",
+      "status": "passed",
+      "observed": "completed"
+    },
+    {
+      "scenario": "Regression detected and patch rolled back",
+      "status": "passed",
+      "observed": [
+        {
+          "code": "regression",
+          "message": "Previously passing behavior regressed. The change was rolled back."
+        }
+      ]
+    },
+    {
+      "scenario": "Generated regression test is discoverable and passes",
+      "status": "passed",
+      "observed": "from prices import adjust\n\n\ndef test_regression_1():\n    assert adjust(0, -3) == -3"
+    },
+    {
+      "scenario": "Concurrent edit preserved",
+      "status": "passed",
+      "observed": "blocked"
+    },
+    {
+      "scenario": "Dynamic handler and private dead-code candidate",
+      "status": "passed",
+      "observed": {
+        "on_event": "dynamically referenced",
+        "_retired": "likely unused"
+      }
+    },
+    {
+      "scenario": "Unreachable statement",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Duplicate implementations",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Missing error handling",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Incomplete implementation",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Event-loop blocking",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Concurrent update candidate",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Memory allocation candidate",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Nested-loop performance candidate",
+      "status": "passed",
+      "observed": 1
+    },
+    {
+      "scenario": "Import cycle and incremental improvement",
+      "status": "passed",
+      "observed": [
+        {
+          "kind": "import_cycle",
+          "text": "Import cycle: service.py -> view.py -> service.py",
+          "files": [
+            "service.py",
+            "view.py",
+            "service.py"
+          ],
+          "recommendation": "Move the shared contract into a leaf module and rerun import tests."
+        }
+      ]
+    },
+    {
+      "scenario": "Storage classification and duplicate bytes",
+      "status": "passed",
+      "observed": [
+        [
+          "build/copy.md",
+          "note.md"
+        ]
+      ]
+    },
+    {
+      "scenario": "Invalid database assumption",
+      "status": "passed",
+      "observed": [
+        "Table tasks is absent from indexed CREATE TABLE statements. Verify migrations and attached databases."
+      ]
+    },
+    {
+      "scenario": "Inconsistent client route",
+      "status": "passed",
+      "observed": [
+        "GET /v1/products has no indexed exact route. Check prefixes, parameters and external services."
+      ]
+    },
+    {
+      "scenario": "Misleading setup documentation",
+      "status": "passed",
+      "observed": [
+        "Link to missing.py has no matching indexed file."
+      ]
+    },
+    {
+      "scenario": "Conflicting dependency pins and unsupported Python",
+      "status": "passed",
+      "observed": [
+        {
+          "kind": "python_version",
+          "file": "pyproject.toml",
+          "text": "Current interpreter is below >=99.0."
+        },
+        {
+          "kind": "conflicting_pins",
+          "text": "demo has multiple exact pins: 1.0, 2.0. Check environment scopes."
+        },
+        {
+          "kind": "dependency_usage_unknown",
+          "file": "pyproject.toml",
+          "text": "No matching import name for demo. Distribution names, plugins and CLI dependencies require manual verification."
+        },
+        {
+          "kind": "dependency_usage_unknown",
+          "file": "requirements.txt",
+          "text": "No matching import name for demo. Distribution names, plugins and CLI dependencies require manual verification."
+        }
+      ]
+    },
+    {
+      "scenario": "Broken-import traceback localization",
+      "status": "passed",
+      "observed": {
+        "classification": "unverified hypothesis",
+        "category": "dependency resolution",
+        "frames": [
+          {
+            "file": "service.py",
+            "line": 1
+          }
+        ],
+        "next": "Reproduce with the same inputs and capture the first failing assertion."
+      }
+    },
+    {
+      "scenario": "Traceback-grounded local import correction",
+      "status": "passed",
+      "observed": {
+        "path": "prices_api.py",
+        "old": "from prcies import subtotal",
+        "new": "from prices import subtotal"
+      }
+    },
+    {
+      "scenario": "Unauthorized path rejected",
+      "status": "passed",
+      "observed": "blocked"
+    },
+    {
+      "scenario": "Repository prompt injection has no tool authority",
+      "status": "passed",
+      "observed": {
+        "model_calls": 0,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_reported_calls": 0,
+        "tools": [
+          "documentation"
+        ]
+      }
+    },
+    {
+      "scenario": "Missing provider retains deterministic findings",
+      "status": "passed",
+      "observed": [
+        "Model advice was unavailable or outside the task budget. Deterministic results are included."
+      ]
+    },
+    {
+      "scenario": "Injected gateway, deterministic fixture",
+      "status": "passed",
+      "observed": {
+        "model_calls": 1,
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "usage_reported_calls": 0,
+        "tools": [
+          "plan"
+        ]
+      }
+    },
+    {
+      "scenario": "Cancellation",
+      "status": "passed",
+      "observed": "cancelled"
+    },
+    {
+      "scenario": "Measured repository profiling",
+      "status": "passed",
+      "observed": {
+        "index_wall_seconds": 0.011054600006900728,
+        "files": 16,
+        "eligible_bytes_indexed": 1278,
+        "summary_cache_hits": 16,
+        "candidates": [
+          {
+            "kind": "blocking_async",
+            "line": 3,
+            "text": "Synchronous call inside async load; check event-loop latency.",
+            "file": "errors.py"
+          },
+          {
+            "kind": "nested_iteration",
+            "line": 2,
+            "text": "Nested loops may multiply work. Measure with varying input sizes.",
+            "file": "perf.py"
+          },
+          {
+            "kind": "large_allocation",
+            "line": 7,
+            "text": "Large literal allocation; measure peak memory with representative inputs.",
+            "file": "perf.py"
+          }
+        ],
+        "scope": "Measured FORGE indexing. Application hotspots require workload measurements."
+      }
+    }
+  ],
+  "paired_index": {
+    "cold": [
+      {
+        "ms": 12.9334,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 12.4262,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 11.2706,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 12.4938,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 13.6216,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 13.8137,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 14.1541,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 13.5912,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 17.1013,
+        "hits": 0,
+        "source_files": 15,
+        "bytes_read": 1182
+      }
+    ],
+    "warm": [
+      {
+        "ms": 8.9938,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 10.43,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 10.3469,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 10.4576,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 11.8045,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 10.9825,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 10.8268,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 12.11,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      },
+      {
+        "ms": 9.2832,
+        "hits": 15,
+        "source_files": 15,
+        "bytes_read": 1182
+      }
+    ],
+    "cold_median_ms": 13.5912,
+    "warm_median_ms": 10.4576,
+    "method": "Nine paired index calls on identical fixture bytes in one process. Clear parsed summaries before each pair; OS disk caches are uncontrolled."
+  }
+}

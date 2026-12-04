@@ -1,0 +1,84 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel",
+  "import": {
+    "interpreter_only_ms": 172.5,
+    "with_nexus_import_ms": 551.1,
+    "nexus_import_overhead_ms": 378.6,
+    "runs": 7
+  },
+  "workloads": {
+    "decision_matrix_with_sensitivity": {
+      "status": "completed",
+      "runs": 20,
+      "median_ms": 4.52,
+      "p95_ms": 9.68,
+      "max_ms": 19.6,
+      "peak_python_alloc_kib": 48.1
+    },
+    "scenario_comparison": {
+      "status": "completed",
+      "runs": 20,
+      "median_ms": 1.86,
+      "p95_ms": 2.49,
+      "max_ms": 2.51,
+      "peak_python_alloc_kib": 36.6
+    },
+    "specialist_review_4_reports": {
+      "status": "completed",
+      "runs": 20,
+      "median_ms": 13.45,
+      "p95_ms": 16.06,
+      "max_ms": 16.56,
+      "peak_python_alloc_kib": 116.1
+    },
+    "specialist_review_12_reports": {
+      "status": "completed",
+      "runs": 20,
+      "median_ms": 60.02,
+      "p95_ms": 65.5,
+      "max_ms": 66.27,
+      "peak_python_alloc_kib": 384.8
+    },
+    "free_text_first_principles": {
+      "status": "completed",
+      "runs": 20,
+      "median_ms": 1.86,
+      "p95_ms": 3.5,
+      "max_ms": 3.6,
+      "peak_python_alloc_kib": 40.3
+    },
+    "allocation_16_options_65536_subsets": {
+      "status": "completed",
+      "runs": 5,
+      "median_ms": 870.16,
+      "p95_ms": 923.37,
+      "max_ms": 936.69,
+      "peak_python_alloc_kib": 49.9
+    },
+    "tornado_8_variables_256_corners": {
+      "status": "completed",
+      "runs": 5,
+      "median_ms": 51.18,
+      "p95_ms": 52.45,
+      "max_ms": 52.57,
+      "peak_python_alloc_kib": 53.9
+    }
+  },
+  "package": {
+    "files": 39,
+    "bytes": 390212
+  },
+  "installed_distributions": [
+    "attrs==26.1.0",
+    "jsonschema-specifications==2025.9.1",
+    "jsonschema==4.26.0",
+    "nexus-strategy-agent==1.0.0",
+    "nexus-strategy-agent==1.0.0",
+    "pip==26.1.2",
+    "referencing==0.37.0",
+    "rpds-py==2026.9.1",
+    "ruff==0.17.6"
+  ]
+}

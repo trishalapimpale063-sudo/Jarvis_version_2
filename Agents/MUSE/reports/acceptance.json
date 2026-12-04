@@ -1,0 +1,115 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "case": "01 Website",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 53.74,
+      "model_calls": 0
+    },
+    {
+      "case": "02 Screenshot critique",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 16.72,
+      "model_calls": 0
+    },
+    {
+      "case": "03 Brand preservation",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 6.95,
+      "model_calls": 0
+    },
+    {
+      "case": "04 Reference reconstruction",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 16.09,
+      "model_calls": 0
+    },
+    {
+      "case": "05 Reactive core",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 5.63,
+      "model_calls": 0
+    },
+    {
+      "case": "06 Visual Hub",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 4.41,
+      "model_calls": 0
+    },
+    {
+      "case": "07 Verified dashboard",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 6.13,
+      "model_calls": 0
+    },
+    {
+      "case": "08 Targeted revision",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 5.85,
+      "model_calls": 0
+    },
+    {
+      "case": "09 Accessibility",
+      "status": "VERIFIED",
+      "observed": "completed",
+      "errors": [],
+      "elapsed_ms": 4.73,
+      "model_calls": 0
+    },
+    {
+      "case": "10 Missing provider",
+      "status": "VERIFIED",
+      "observed": "partial",
+      "errors": [],
+      "elapsed_ms": 5.32,
+      "model_calls": 0
+    },
+    {
+      "case": "11 Unsafe SVG",
+      "status": "VERIFIED",
+      "observed": "needs_clarification",
+      "errors": [
+        {
+          "code": "invalid_design",
+          "message": "Unsupported SVG element, attribute or content."
+        }
+      ],
+      "elapsed_ms": 1.19,
+      "model_calls": 0
+    },
+    {
+      "case": "12 Resource limit",
+      "status": "VERIFIED",
+      "observed": "blocked",
+      "errors": [
+        {
+          "code": "render_budget",
+          "message": "The local design runtime supports scene specifications. A heavyweight render requires a separately authorized renderer."
+        }
+      ],
+      "elapsed_ms": 0.49,
+      "model_calls": 0
+    }
+  ],
+  "wall_ms": 190.3,
+  "peak_traced_python_bytes": 3321072,
+  "scenario_13": "Separate differential test in tests/test_contract.py requires installed peer sources.",
+  "human_review": "Pending; use evaluations/RUBRIC.md."
+}

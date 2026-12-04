@@ -1,0 +1,9 @@
+# Tutoring, assessment and learner records
+
+Beginner, mastery, solver, exam, Socratic, revision, advanced and assessment modes choose different forms of help. Cards include a prerequisite, worked example, misconception and understanding check. A learner signalling confusion can receive an alternative example, an analogy or a prerequisite prompt. Interactive sessions retain the last topic in memory for follow-up. Receiving a lesson creates no assessment evidence.
+
+A practice ticket stores topic, seed, difficulty and format. ATHENA regenerates the original question and key for scoring. Eight practice topics cover arithmetic reasoning in algebra, calculus, physics, chemistry, probability, computing and conics. MCQ validation checks equivalent choices for ambiguity. When supplied, intermediate equalities receive individual feedback. Written answers receive a transparent rubric and a review-required verdict. Timed mixed practice in the interactive CLI uses the local monotonic clock and accepts submissions until the time limit.
+
+An optional learner database stores preferences, goals, custom formula notes, practice results and revision events. The host grants a scope and operation. Retention defaults to 90 days with expiry purged on read or write. Records can be reviewed, exported, corrected and deleted. Replaying the same assessment task ID replaces its record. For automatic difficulty selection, two scored attempts are required before an observed proportion can change the default. Explicit difficulty takes precedence.
+
+Revision intervals use previous spacing and learner feedback. Again schedules the next day. Hard, good and easy multiply the previous interval by 1.25, 2.5 and 4, respectively, adjusted for chosen intensity and capped at 120 days. Study plans order prerequisites, prioritize supplied review needs, respect unavailable days and stop before an exam. The daily budget includes breaks. Reminders are optional downstream CHRONOS work.

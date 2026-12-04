@@ -1,0 +1,28 @@
+{
+  "recorded_utc": "2026-11-30T12:56:30+00:00",
+  "crossref": [
+    {
+      "title": "Master Retrieval-Augmented Generation (RAG) Systems",
+      "url": "https://doi.org/10.5040/9781350865778",
+      "access": "metadata"
+    }
+  ],
+  "web": {
+    "status": "partial",
+    "url": "https://www.rfc-editor.org/rfc/rfc8259.html",
+    "claim": "A JSON text is a serialized value.",
+    "verdict": "SUPPORTED",
+    "evidence": {
+      "e-d667ff187a585a2bb3c7": {
+        "id": "e-d667ff187a585a2bb3c7",
+        "source_id": "s-fe4dd298229f7dffbbc1",
+        "location": "body / block 1",
+        "text": "A JSON text is a serialized value."
+      }
+    },
+    "limitations": [
+      "No authorized search provider available. Coverage is limited to supplied material."
+    ],
+    "elapsed_seconds": 0.852311
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "protocol_version": "1.0",
+  "task_id": "example-pricing-1",
+  "agent_id": "titan",
+  "query": "How should I price my clinic websites, and is a 15% launch discount sensible?",
+  "objective": "Compare the proposed price with observed competitor prices and test the launch discount.",
+  "allowed_tools": ["pricing_scenario_calculator", "business_report_generator"],
+  "constraints": ["offline"],
+  "context": {
+    "report": true,
+    "steps": [
+      {
+        "tool": "pricing_scenario_calculator",
+        "inputs": {
+          "operation": "competitor_based",
+          "currency": "INR",
+          "period": "one_time",
+          "observations": [
+            {"name": "Agency A", "amount": "40000", "currency": "INR", "period": "one_time", "observed_on": "2026-11-01", "url": "https://agency-a.example/pricing"},
+            {"name": "Freelancer B", "amount": "15000", "currency": "INR", "period": "one_time", "observed_on": "2026-11-10"}
+          ],
+          "our_price": "25000"
+        }
+      },
+      {
+        "tool": "pricing_scenario_calculator",
+        "inputs": {"operation": "discount", "price": "25000", "unit_variable_cost": "6000", "discount_pct": "15"}
+      }
+    ]
+  },
+  "max_model_calls": 0
+}

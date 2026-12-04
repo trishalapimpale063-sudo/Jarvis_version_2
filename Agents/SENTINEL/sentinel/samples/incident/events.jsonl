@@ -1,0 +1,4 @@
+{"timestamp":"2026-01-01T01:00:00Z","category":"authentication_failure","component":"auth"}
+{"timestamp":"2026-01-01T01:00:02Z","category":"authentication_failure","component":"auth"}
+{"timestamp":"2026-01-01T01:00:04Z","category":"authentication_failure","component":"auth"}
+{"timestamp":"2026-01-01T01:01:00Z","category":"connection_failure","component":"relay"}

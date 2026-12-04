@@ -1,0 +1,100 @@
+{
+  "agent_id": "forge",
+  "display_name": "FORGE",
+  "profession": "Principal software engineer, architect and debugging specialist",
+  "agent_version": "1.0.0",
+  "protocol_version": "1.0",
+  "capabilities": [
+    "Bounded source indexing and symbol discovery",
+    "Architecture graphs and coupling review",
+    "Evidence-based debugging and regression checks",
+    "Dead code, dependency and storage audits",
+    "Structured engineering plans and documentation",
+    "Targeted patch proposals, exact approvals, verification and rollback",
+    "Scoped engineering memory and specialist recommendations"
+  ],
+  "supported_task_categories": [
+    "storage",
+    "architecture",
+    "dependencies",
+    "debug",
+    "quality",
+    "profile",
+    "documentation",
+    "contracts",
+    "plan",
+    "symbols",
+    "knowledge",
+    "repository_scan",
+    "programming",
+    "testing",
+    "backend",
+    "frontend",
+    "database",
+    "refactoring"
+  ],
+  "routing_keywords": [
+    "software engineering",
+    "debug",
+    "code review",
+    "architecture",
+    "test",
+    "API",
+    "frontend",
+    "backend",
+    "database",
+    "traceback",
+    "refactor",
+    "performance",
+    "storage",
+    "dependency"
+  ],
+  "required_dependencies": [
+    "Python >=3.11"
+  ],
+  "optional_dependencies": {
+    "isolated_unittest": "Local Docker Engine with an explicitly reviewed, digest-pinned Python image"
+  },
+  "available_tools": [
+    "apply_patch",
+    "architecture",
+    "contracts",
+    "debug",
+    "dependencies",
+    "documentation",
+    "file_metadata",
+    "git_diff",
+    "isolated_tests",
+    "knowledge",
+    "plan",
+    "profile",
+    "propose",
+    "quality",
+    "regression_test",
+    "repository_scan",
+    "rollback",
+    "source_reader",
+    "storage",
+    "symbols",
+    "test_snapshot",
+    "verify"
+  ],
+  "required_permissions": [],
+  "conditional_permissions": {
+    "file_read": "Inspect authorized workspace content",
+    "file_write": "Apply one reviewed edit or restoration",
+    "test_run": "Execute approved tests",
+    "model_use": "Use injected or explicitly configured model gateway",
+    "knowledge_read": "Read bundled reference notes",
+    "memory_read": "Use host-approved scoped notes"
+  },
+  "model_requirements": {
+    "required": false,
+    "integrated": "ATLAS-compatible async complete(ModelRequest) returning ModelReply",
+    "standalone": "Explicit OpenAI-compatible Chat Completions endpoint",
+    "test": "Deterministic mock"
+  },
+  "entry_point": "forge:execute_task",
+  "health_check": "python -m forge --health",
+  "tools_interface": "python -m forge --list-tools"
+}

@@ -1,0 +1,19 @@
+{
+  "agent_id": "sentinel",
+  "display_name": "SENTINEL",
+  "profession": "Defensive cybersecurity architect and privacy engineer",
+  "agent_version": "1.0.0",
+  "protocol_version": "1.0",
+  "capabilities": ["Evidence-linked local source and configuration review", "Dependency inventory and advisory matching", "Credential-safe reporting", "Scoped specialist policy decisions", "Privacy and platform design assessment", "Declarative security regression verification"],
+  "supported_task_categories": ["audit","source","dependencies","secrets","authentication","authorization","permissions","tools","injection","privacy","memory","windows","android","remote","cloud","api","threat-model","incident","integrity","remediation","verify","policy"],
+  "routing_keywords": ["security","cybersecurity","privacy","vulnerability","authentication","authorization","permission review","API security","security audit","dependency security","credential exposure","threat modelling","defensive investigation","system protection"],
+  "required_dependencies": ["Python >=3.13"],
+  "optional_dependencies": {"contract-tests":["jsonschema >=4.23,<5"],"advisories":["OSV public API with exact coordinate approval"]},
+  "available_tools": ["advisory_lookup","android","api","audit","authentication","authorization","cloud","dependencies","incident","injection","integrity","memory","model_consult","permissions","policy","privacy","remediation","remote","secrets","source","threat-model","tools","verify","windows"],
+  "required_permissions": [],
+  "conditional_permissions": {"file_read":"Inspect approved local evidence","policy_review":"Evaluate a proposed action against trusted host state","model_use":"Send only rule identifiers and counts to the selected provider","advisory_lookup":"Query explicitly approved public package coordinates"},
+  "model_requirements": {"required":false,"standalone":"Explicit OpenAI-compatible provider","integrated":"Injected async complete(ModelRequest) -> ModelReply","test":"Deterministic fixture","model_context":"Rule IDs and counts only"},
+  "entry_point": "sentinel:execute_task",
+  "health_check": "python -m sentinel --health",
+  "tools_interface": "python -m sentinel --list-tools"
+}

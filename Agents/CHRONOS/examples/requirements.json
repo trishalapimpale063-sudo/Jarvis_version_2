@@ -1,0 +1,7 @@
+{
+  "objective": "Build an interactive website for a study club",
+  "template": "software",
+  "constraints": [
+    "Use approved local input references"
+  ]
+}

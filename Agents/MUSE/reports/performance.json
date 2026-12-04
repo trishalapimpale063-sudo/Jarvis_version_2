@@ -1,0 +1,14 @@
+{
+  "python": "3.13.14",
+  "platform": "Windows",
+  "cases": 30,
+  "warmups": 1,
+  "measurement": "Warm sequential in-process execute_task; fresh host and result per task. No browser, provider or disk export.",
+  "median_ms": 1.26,
+  "p95_ms": 1.973,
+  "peak_traced_python_bytes_one_task": 42031,
+  "model_calls": 0,
+  "source_package_bytes": 193405,
+  "development_venv_bytes": 15859108,
+  "wheel_bytes": 69602
+}

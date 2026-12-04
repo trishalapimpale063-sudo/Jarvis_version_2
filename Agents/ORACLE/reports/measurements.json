@@ -1,0 +1,376 @@
+{
+  "recorded_utc": "2026-11-30T12:56:07+00:00",
+  "python": "3.13.14",
+  "platform": "Windows",
+  "reference_suite": {
+    "dataset": "oracle-synthetic-v1",
+    "as_of": "2026-11-30",
+    "passed": 30,
+    "metrics": {
+      "verdict_accuracy": 1.0,
+      "citation_correctness": 1.0,
+      "evidence_completeness": 1.0,
+      "cited_source_precision": 1.0,
+      "unsupported_decisive_verdict_rate": 0.0,
+      "decisive_verdicts": 10,
+      "conflict_classification_accuracy": 1.0,
+      "current_case_accuracy": 1.0,
+      "completed_status_rate": 0.33333,
+      "cases_returning_verdict": 30,
+      "search_calls": 97,
+      "tool_calls": 386,
+      "model_calls": 0,
+      "tokens": 0,
+      "median_ms": 0.665,
+      "max_ms": 4.625
+    },
+    "cases": [
+      {
+        "id": "direct",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "negative",
+        "expected": "CONTRADICTED",
+        "actual": "CONTRADICTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "reported-quantity",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "different-quantity",
+        "expected": "CONTRADICTED",
+        "actual": "CONTRADICTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "incompatible-scope",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "units",
+        "expected": "CONTRADICTED",
+        "actual": "CONTRADICTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "absence",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "disagreement",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 2,
+        "cited_sources": 2,
+        "conflict": true
+      },
+      {
+        "id": "duplicate",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "causality",
+        "expected": "MISLEADING WITHOUT CONTEXT",
+        "actual": "MISLEADING WITHOUT CONTEXT",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "part",
+        "expected": "PARTIALLY SUPPORTED",
+        "actual": "PARTIALLY SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "subjective",
+        "expected": "NOT VERIFIABLE",
+        "actual": "NOT VERIFIABLE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "stale",
+        "expected": "OUTDATED",
+        "actual": "OUTDATED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "recent-report-old-launch",
+        "expected": "OUTDATED",
+        "actual": "OUTDATED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "unknown-date",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "future-date",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "abstract",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "snippet",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "metadata",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "injection",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "qualifier",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "numeric-format",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "two-dates",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "conflicting-measurements",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 2,
+        "cited_sources": 2,
+        "conflict": true
+      },
+      {
+        "id": "retraction",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "same-direction",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "group-boundary",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "estimates",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      },
+      {
+        "id": "separate-study",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "pass": true,
+        "expected_sources": 1,
+        "cited_sources": 1,
+        "conflict": false
+      },
+      {
+        "id": "different-denominator",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "pass": true,
+        "expected_sources": 0,
+        "cited_sources": 0,
+        "conflict": false
+      }
+    ]
+  },
+  "challenge": {
+    "correct": 6,
+    "total": 10,
+    "cases": [
+      {
+        "id": "equivalent-duration",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "match": true
+      },
+      {
+        "id": "active-paraphrase",
+        "expected": "CONTRADICTED",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": false
+      },
+      {
+        "id": "populations",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": true
+      },
+      {
+        "id": "unit-and-scope",
+        "expected": "SUPPORTED",
+        "actual": "SUPPORTED",
+        "match": true
+      },
+      {
+        "id": "reverse-quantifier",
+        "expected": "CONTRADICTED",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": false
+      },
+      {
+        "id": "wrong-direction",
+        "expected": "CONTRADICTED",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": false
+      },
+      {
+        "id": "negated-measurement",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": true
+      },
+      {
+        "id": "unchanged-limits",
+        "expected": "INSUFFICIENT EVIDENCE",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": true
+      },
+      {
+        "id": "single-sided",
+        "expected": "SUPPORTED",
+        "actual": "INSUFFICIENT EVIDENCE",
+        "match": false
+      },
+      {
+        "id": "association-not-causal",
+        "expected": "MISLEADING WITHOUT CONTEXT",
+        "actual": "MISLEADING WITHOUT CONTEXT",
+        "match": true
+      }
+    ]
+  },
+  "index": {
+    "sources": 12,
+    "passages": 1200,
+    "queries": 100,
+    "indexed_characters": 59960,
+    "index_build_ms_with_tracing": 41.788,
+    "peak_traced_python_bytes_during_build": 1418420,
+    "median_query_ms": 0.0073,
+    "max_query_ms": 0.0328
+  }
+}

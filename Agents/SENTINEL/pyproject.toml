@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-defensive-agent"
+version = "1.0.0"
+description = "Scoped, evidence-based security assessment for JARVIS"
+requires-python = ">=3.13"
+dependencies = []
+
+[project.optional-dependencies]
+contract-tests = ["jsonschema>=4.23,<5"]
+
+[project.scripts]
+sentinel = "sentinel.__main__:main"
+
+[tool.setuptools]
+packages = ["sentinel"]
+
+[tool.setuptools.package-data]
+sentinel = ["*.json", "samples/*/*.json", "samples/*/*.py", "samples/*/*.txt", "samples/*/*.jsonl", "samples/*/*.md", "samples/*/*.xml"]

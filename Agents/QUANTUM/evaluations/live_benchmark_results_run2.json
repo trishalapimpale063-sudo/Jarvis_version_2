@@ -1,0 +1,36 @@
+{
+  "task_id": "live-bench-ollama",
+  "protocol_version": "1.0",
+  "agent_id": "quantum",
+  "status": "cancelled",
+  "summary": "Task deadline expired; any running training job was terminated.",
+  "findings": [],
+  "calculations": [],
+  "assumptions": [],
+  "sources": [],
+  "risks": [],
+  "limitations": [],
+  "verification": [
+    {
+      "check": "mode_selection",
+      "status": "passed",
+      "detail": "Mode: benchmark (context supplies a benchmark suite)."
+    }
+  ],
+  "suggested_next_steps": [],
+  "requires_confirmation": false,
+  "usage": {
+    "model_calls": 1,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "usage_reported_calls": 0,
+    "tools": [],
+    "elapsed_ms": 22866355.353
+  },
+  "errors": [
+    {
+      "code": "deadline",
+      "message": "Task deadline expired; any running training job was terminated."
+    }
+  ]
+}
