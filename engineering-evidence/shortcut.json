@@ -1,0 +1,11 @@
+{
+  "shortcut": "J.A.R.V.I.S.lnk",
+  "installed_target_exists": true,
+  "arguments_point_to_checkout": true,
+  "mode": "Windows shell launch of copied shortcut with an empty disposable configuration",
+  "window_titles": [
+    "JARVIS \u2014 MARK LIII"
+  ],
+  "visible": true,
+  "seconds": 2.890709900006186
+}

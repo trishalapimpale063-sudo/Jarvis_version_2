@@ -1,7 +1,8 @@
 """
 QUANTUM data-science specialist for JARVIS (drop-in plugin).
 
-QUANTUM lives in its own folder and Python environment (default D:\\QUANTUM). This plugin calls it
+QUANTUM lives in its own folder and Python environment (default <ecosystem>\\Agents\\QUANTUM, beside the
+Jarvis_Upgraded folder). This plugin calls it
 through its protocol-1.0 entry point in a separate process:
 
     <QUANTUM>\\.venv\\Scripts\\python.exe -m quantum --request -     (request JSON on stdin, result JSON on stdout)
@@ -25,6 +26,10 @@ import subprocess
 import time
 import uuid
 from pathlib import Path
+
+# Installed as <ecosystem>\Jarvis_Upgraded\plugins\quantum_analysis.py; QUANTUM sits in <ecosystem>\Agents\QUANTUM.
+# The old default D:\QUANTUM stopped existing when the projects moved into one folder (4 Dec 2026).
+_QUANTUM_DIR = Path(__file__).resolve().parents[2] / "Agents" / "QUANTUM"
 
 PLUGIN = {
     "name": "quantum_analysis",
@@ -57,9 +62,9 @@ PLUGIN_SETTINGS = {
     "namespace": "quantum",
     "title": "QUANTUM data analysis",
     "fields": [
-        {"key": "quantum_dir", "label": "QUANTUM folder", "type": "text", "default": r"D:\QUANTUM"},
+        {"key": "quantum_dir", "label": "QUANTUM folder", "type": "text", "default": str(_QUANTUM_DIR)},
         {"key": "allow_training", "label": "Allow model training", "type": "toggle", "default": True},
-        {"key": "report_dir", "label": "Report folder", "type": "text", "default": r"D:\QUANTUM\.quantum\jarvis-reports"},
+        {"key": "report_dir", "label": "Report folder", "type": "text", "default": str(_QUANTUM_DIR / ".quantum" / "jarvis-reports")},
         {"key": "max_seconds", "label": "Time limit per analysis (seconds)", "type": "text", "default": "110"},
     ],
 }

@@ -1,0 +1,19 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-danl5crw
+........................................................................ [ 31%]
+........................................................................ [ 63%]
+........................................................................ [ 95%]
+...s.......                                                              [100%]
+============================== warnings summary ===============================
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-danl5crw\core\screen_reader.py:305: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    if sum(grey.resize((64, 36)).getdata()) / (64 * 36) < 110:
+
+tests/test_straight_quick_screen.py::test_screen_reading_sends_a_lossless_picture_and_the_ocr_text
+tests/test_straight_quick_screen.py::test_screen_reading_sends_a_lossless_picture_and_the_ocr_text
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-danl5crw\core\vision.py:96: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    px = list(small.getdata())
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+226 passed, 1 skipped, 5 warnings in 35.93s

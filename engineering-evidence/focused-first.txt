@@ -1,0 +1,47 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wh2n8sn5
+......................................F................................. [ 30%]
+........................................................................ [ 61%]
+..................................................................F..... [ 92%]
+.................                                                        [100%]
+================================== FAILURES ===================================
+E   AssertionError: [{'id': '265efe312f07', 'objective': 'build the UI for my Jarvis Ai system', 'agents': ['chronos', 'muse', 'forge', 's....}, {'id': '8cab3bd003f5', 'objective': 'Explain compound interest.', 'agents': ['atlas'], 'status': 'CANCELLED', ...}]
+    assert ('PARTIAL' == 'COMPLETED'
+      
+      - COMPLETED
+      + PARTIAL)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (5 steps) for goal: 'Local analytical project 265efe312f07'
+[TaskEngine] >> Step 1: CHRONOS review via [prime_review]
+[TaskEngine] Starting workflow (2 steps) for goal: 'Local analytical project 98627f7499e7'
+[TaskEngine] >> Step 1: ATHENA review via [prime_review]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+[TaskEngine] Starting workflow (2 steps) for goal: 'Local analytical project 8cab3bd003f5'
+[TaskEngine] >> Step 1: ATLAS review via [prime_review]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+[TaskEngine] >> Step 2: MUSE review via [prime_review]
+[TaskEngine] >> Step 3: FORGE review via [prime_review]
+[TaskEngine] >> Step 4: SENTINEL review via [prime_review]
+[TaskEngine] >> Step 5: VERIFY OUTPUTS review via [prime_review]
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wh2n8sn5\tests\test_prime_repair.py:74: AssertionError: [{'id': '265efe312f07', 'objective': 'build the UI for my Jarvis Ai system', 'agents': ['chronos', 'muse', 'forge', 's....}, {'id': '8cab3bd003f5', 'objective': 'Explain compound interest.', 'agents': ['atlas'], 'status': 'CANCELLED', ...}]
+E   AssertionError: assert ('I did not ru...id arguments.' == 'echo hi'
+      
+      - echo hi
+      + I did not run qa_echo: arguments.t is unexpected. Please specify valid arguments.)
+---------------------------- Captured stderr call -----------------------------
+Traceback (most recent call last):
+  File "D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wh2n8sn5\core\plugin_loader.py", line 198, in discover_plugins
+    spec.loader.exec_module(module)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "<frozen importlib._bootstrap_external>", line 1019, in exec_module
+  File "<frozen importlib._bootstrap_external>", line 1157, in get_code
+  File "<frozen importlib._bootstrap_external>", line 1087, in source_to_code
+  File "<frozen importlib._bootstrap>", line 488, in _call_with_frames_removed
+  File "D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wh2n8sn5\test-temp\test_plugins_good_broken_clash0\broken.py", line 1
+    def run(:
+            ^
+SyntaxError: invalid syntax
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wh2n8sn5\tests\test_qa_hardening.py:842: AssertionError: assert ('I did not ru...id arguments.' == 'echo hi'
+=========================== short test summary info ===========================
+FAILED tests/test_prime_repair.py::test_real_projects_have_independent_results_cancel_and_approval
+FAILED tests/test_qa_hardening.py::test_plugins_good_broken_clashing_and_crashing
+2 failed, 231 passed in 36.95s

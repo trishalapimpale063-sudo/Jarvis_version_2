@@ -12,7 +12,7 @@ from pathlib import Path
 from ..helpers import EXAMPLES, ROOT
 
 PLUGIN = ROOT / "integrations" / "jarvis" / "quantum_analysis.py"
-INSTALLED = ROOT.parent / "Jarvis_Upgraded" / "plugins" / "quantum_analysis.py"
+INSTALLED = ROOT.parents[1] / "Jarvis_Upgraded" / "plugins" / "quantum_analysis.py"   # <ecosystem>\Agents\QUANTUM -> <ecosystem>
 
 
 def load():

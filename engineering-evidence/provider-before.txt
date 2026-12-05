@@ -1,0 +1,31 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch
+FFFFFFF                                                                  [100%]
+================================== FAILURES ===================================
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   Failed: DID NOT RAISE LLMError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:236: Failed: DID NOT RAISE LLMError
+E   assert [10, 10] == [10, 4]
+      
+      At index 1 diff: 10 != 4
+      Use -v to get more diff
+---------------------------- Captured stdout call -----------------------------
+[LLM] openai/sample: network � mock transport error
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-npgaydch\tests\test_engineering_upgrade.py:258: assert [10, 10] == [10, 4]
+=========================== short test summary info ===========================
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[garbled]
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[text {}]
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[[1]]
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[null]
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[{"a":1,"a":2}]
+FAILED tests/test_engineering_upgrade.py::test_invalid_provider_call_never_becomes_empty_action[{"n":1e999}]
+FAILED tests/test_engineering_upgrade.py::test_fallback_only_gets_remaining_time
+7 failed, 41 deselected in 0.41s

@@ -1,0 +1,133 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o
+FFFFFFFFFFFFFFFFFFFFFFFFFFFF                                             [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='How do I build a website?') is None
+     +  where Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='How do I build a website?') = project_route('How do I build a website?')
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:19: AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='How do I build a website?') is None
+E   AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='Do not build a dashboard; explain the term.') is None
+     +  where Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='Do not build a dashboard; explain the term.') = project_route('Do not build a dashboard; explain the term.')
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:19: AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='Do not build a dashboard; explain the term.') is None
+E   AssertionError: assert Route(category='clarify', agents=(), query='What is a detailed report?') is None
+     +  where Route(category='clarify', agents=(), query='What is a detailed report?') = project_route('What is a detailed report?')
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:19: AssertionError: assert Route(category='clarify', agents=(), query='What is a detailed report?') is None
+E   AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='If I build a web app, what would it cost?') is None
+     +  where Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='If I build a web app, what would it cost?') = project_route('If I build a web app, what would it cost?')
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:19: AssertionError: assert Route(category='project', agents=('chronos', 'muse', 'forge', 'sentinel'), query='If I build a web app, what would it cost?') is None
+E   AssertionError: assert (<Status.SUCC...ind.NONE: ''>) == (<Status.FAIL...'tool_crash'>)
+      
+      At index 0 diff: <Status.SUCCESS: 'success'> != <Status.FAILED: 'failed'>
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:41: AssertionError: assert (<Status.SUCC...ind.NONE: ''>) == (<Status.FAIL...'tool_crash'>)
+E   AssertionError: assert (<Status.SUCC...ind.NONE: ''>) == (<Status.FAIL...'tool_crash'>)
+      
+      At index 0 diff: <Status.SUCCESS: 'success'> != <Status.FAILED: 'failed'>
+      Use -v to get more diff
+---------------------------- Captured stdout call -----------------------------
+[DevAgent] \U0001f680 Running: python fixture.py
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:41: AssertionError: assert (<Status.SUCC...ind.NONE: ''>) == (<Status.FAIL...'tool_crash'>)
+E   AssertionError: assert (<Status.FAIL...N: 'unknown'>) == (<Status.SUCC...ind.NONE: ''>)
+      
+      At index 0 diff: <Status.FAILED: 'failed'> != <Status.SUCCESS: 'success'>
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:41: AssertionError: assert (<Status.FAIL...N: 'unknown'>) == (<Status.SUCC...ind.NONE: ''>)
+E   AssertionError: assert (<Status.FAIL...N: 'unknown'>) == (<Status.SUCC...ind.NONE: ''>)
+      
+      At index 0 diff: <Status.FAILED: 'failed'> != <Status.SUCCESS: 'success'>
+      Use -v to get more diff
+---------------------------- Captured stdout call -----------------------------
+[DevAgent] \U0001f680 Running: python fixture.py
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:41: AssertionError: assert (<Status.FAIL...N: 'unknown'>) == (<Status.SUCC...ind.NONE: ''>)
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+---------------------------- Captured stdout call -----------------------------
+[DevAgent] \U0001f680 Running: python fixture.py
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+---------------------------- Captured stdout call -----------------------------
+[DevAgent] \U0001f680 Running: python fixture.py
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AttributeError: 'ToolResult' object has no attribute 'exit_code'
+---------------------------- Captured stdout call -----------------------------
+[DevAgent] \U0001f680 Running: python fixture.py
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:42: AttributeError: 'ToolResult' object has no attribute 'exit_code'
+E   AssertionError: assert <Status.SUCCESS: 'success'> == <Status.VERIF...ion_required'>
+      
+      - verification_required
+      + success
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:47: AssertionError: assert <Status.SUCCESS: 'success'> == <Status.VERIF...ion_required'>
+E   AssertionError: assert b'a bb\r\n' == b'aa bb\r\n'
+      
+      At index 1 diff: b' ' != b'a'
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:56: AssertionError: assert b'a bb\r\n' == b'aa bb\r\n'
+E   AssertionError: assert not True
+     +  where True = exists()
+     +    where exists = (WindowsPath('D:/JARVIS_ECOSYSTEM/Jarvis_Upgraded/reports/artifacts/test-workspace-58ggoq4o/test-temp/test_rollback_created0') / 'sub').exists
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:63: AssertionError: assert not True
+E   AssertionError: assert b'xyz' == b'abc'
+      
+      At index 0 diff: b'x' != b'a'
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:73: AssertionError: assert b'xyz' == b'abc'
+E   AssertionError: assert (not [{'n': 'hello'}])
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:83: AssertionError: assert (not [{'n': 'hello'}])
+E   AssertionError: assert (not [{'n': True}])
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:83: AssertionError: assert (not [{'n': True}])
+E   AssertionError: assert (not [{'n': 5}])
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:83: AssertionError: assert (not [{'n': 5}])
+E   AssertionError: assert (not [{'n': 1, 'extra': 0}])
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:83: AssertionError: assert (not [{'n': 1, 'extra': 0}])
+E   Failed: DID NOT RAISE ValueError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE ValueError
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:93: Failed: DID NOT RAISE ValueError
+E   Failed: DID NOT RAISE TaskStop
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:104: Failed: DID NOT RAISE TaskStop
+E   AssertionError: assert ('timed_out' == 'timed_out'
+      
+        timed_out and not False and 2 == 1)
+     +  where False = StepResult(step_id=1, tool_name='fixture_edit', description='edit a fixture', success=False, output='The step did not finish within 0 seconds.', observed_state={}, error='The step ran out of time.', recovered=False, status='timed_out').success
+     +  and   2 = len(['fixture_edit', 'fixture_edit'])
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] >> Step 1: edit a fixture via [fixture_edit]
+[TaskEngine] >> Step 1: edit a fixture via [fixture_edit]
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-58ggoq4o\tests\test_engineering_upgrade.py:121: AssertionError: assert ('timed_out' == 'timed_out'
+=========================== short test summary info ===========================
+FAILED tests/test_engineering_upgrade.py::test_no_unrequested_project[How do I build a website?]
+FAILED tests/test_engineering_upgrade.py::test_no_unrequested_project[Do not build a dashboard; explain the term.]
+FAILED tests/test_engineering_upgrade.py::test_no_unrequested_project[What is a detailed report?]
+FAILED tests/test_engineering_upgrade.py::test_no_unrequested_project[If I build a web app, what would it cost?]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[9--failed-tool_crash-code_helper]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[9--failed-tool_crash-dev_agent]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[0-failed requests: 0-success--code_helper]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[0-failed requests: 0-success--dev_agent]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[0--success--code_helper]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[0--success--dev_agent]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[None--failed-not_found-code_helper]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[None--failed-not_found-dev_agent]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[timeout--timed_out-timeout-code_helper]
+FAILED tests/test_engineering_upgrade.py::test_subprocess_evidence[timeout--timed_out-timeout-dev_agent]
+FAILED tests/test_engineering_upgrade.py::test_empty_legacy_result - Assertio...
+FAILED tests/test_engineering_upgrade.py::test_transaction_chain - AssertionE...
+FAILED tests/test_engineering_upgrade.py::test_rollback_created - AssertionEr...
+FAILED tests/test_engineering_upgrade.py::test_incomplete_test_cannot_commit
+FAILED tests/test_engineering_upgrade.py::test_reject_before_dispatch[bad0]
+FAILED tests/test_engineering_upgrade.py::test_reject_before_dispatch[bad1]
+FAILED tests/test_engineering_upgrade.py::test_reject_before_dispatch[bad2]
+FAILED tests/test_engineering_upgrade.py::test_reject_before_dispatch[bad3]
+FAILED tests/test_engineering_upgrade.py::test_reject_invalid_evidence[bad0]
+FAILED tests/test_engineering_upgrade.py::test_reject_invalid_evidence[bad1]
+FAILED tests/test_engineering_upgrade.py::test_reject_invalid_evidence[bad2]
+FAILED tests/test_engineering_upgrade.py::test_reject_invalid_evidence[bad3]
+FAILED tests/test_engineering_upgrade.py::test_actual_usage_overrun_stops_current_call
+FAILED tests/test_engineering_upgrade.py::test_active_mutation_cannot_overlap
+28 failed in 1.03s

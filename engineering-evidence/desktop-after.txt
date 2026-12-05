@@ -1,0 +1,103 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb
+........................................................................ [  5%]
+.....F.F.FFFF..................FFFF..................................... [ 11%]
+........................................................................ [ 17%]
+........................................................................ [ 22%]
+........................................................................ [ 28%]
+........................................................................ [ 34%]
+........................................................................ [ 39%]
+........................................................................ [ 45%]
+........................................................................ [ 51%]
+............................F........................................... [ 57%]
+........................................................................ [ 62%]
+........................................................................ [ 68%]
+........................................................................ [ 74%]
+........................................................................ [ 79%]
+.FF..................................................................... [ 85%]
+s....................................................................... [ 91%]
+........................................................ [ 95%]
+.......................................................                [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert {} == {'n': 7, 'b':...not a number'}
+      
+      Right contains 3 more items:
+      {'b': True, 'n': 7, 's': 'not a number'}
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:114: AssertionError: assert {} == {'n': 7, 'b':...not a number'}
+E   AssertionError: assert (<Status.FAILED: 'failed'> == <Status.CONFI...ion_required'>
+      
+      - confirmation_required
+      + failed)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:129: AssertionError: assert (<Status.FAILED: 'failed'> == <Status.CONFI...ion_required'>
+E   assert False
+     +  where False = wait(<function test_same_consequential_action_is_refused_right_after_it_succeeded.<locals>.<lambda> at 0x000001E612B145E0>)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:150: assert False
+E   assert 0 == 1
+     +  where 0 = len([])
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:161: assert 0 == 1
+E   AssertionError: assert 'I did not ru...id arguments.' == 'Opened'
+      
+      - Opened
+      + I did not run open_app: arguments.app_name is unexpected. Please specify valid arguments.
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:169: AssertionError: assert 'I did not ru...id arguments.' == 'Opened'
+E   FileNotFoundError: [Errno 2] No such file or directory: 'D:\\JARVIS_ECOSYSTEM\\Jarvis_Upgraded\\reports\\artifacts\\test-workspace-a3w0vpmb\\test-temp\\test_audit_keeps_no_message_te0\\actions.jsonl'
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\pathlib\_local.py:537: FileNotFoundError: [Errno 2] No such file or directory: 'D:\\JARVIS_ECOSYSTEM\\Jarvis_Upgraded\\reports\\artifacts\\test-workspace-a3w0vpmb\\test-temp\\test_audit_keeps_no_message_te0\\actions.jsonl'
+E   AssertionError: assert ('VERIFICATION_REQUIRED' == 'CANCELLED'
+      
+      - CANCELLED
+      + VERIFICATION_REQUIRED)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (2 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [t]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:347: AssertionError: assert ('VERIFICATION_REQUIRED' == 'CANCELLED'
+E   assert (False)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (1 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [t]
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:356: assert (False)
+E   AssertionError: assert ('VERIFICATION_REQUIRED' == 'CONFIRMATION_PENDING'
+      
+      - CONFIRMATION_PENDING
+      + VERIFICATION_REQUIRED)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (3 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [open_app]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+[TaskEngine] Step 3 not run: a step it depends on did not succeed.
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:374: AssertionError: assert ('VERIFICATION_REQUIRED' == 'CONFIRMATION_PENDING'
+E   assert ([])
+     +  where [] = wait(<function test_declining_a_step_stops_what_depends_on_it.<locals>.<lambda> at 0x000001E612B05800>)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (2 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [send_email]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_agent_core.py:389: assert ([])
+E   StopIteration
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_prime.py:125: StopIteration
+E   assert ([] == [1]
+      
+      Right contains one more item: 1
+      Use -v to get more diff)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_straight_quick_screen.py:67: assert ([] == [1]
+E   assert ([] == [1]
+      
+      Right contains one more item: 1
+      Use -v to get more diff)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb\tests\test_straight_quick_screen.py:76: assert ([] == [1]
+=========================== short test summary info ===========================
+FAILED tests/test_agent_core.py::test_numbers_and_booleans_from_voice_are_converted
+FAILED tests/test_agent_core.py::test_level_three_tool_without_its_own_gate_waits_for_a_person
+FAILED tests/test_agent_core.py::test_same_consequential_action_is_refused_right_after_it_succeeded
+FAILED tests/test_agent_core.py::test_self_gated_tool_is_not_asked_about_twice
+FAILED tests/test_agent_core.py::test_voice_chat_and_tasks_share_one_route - ...
+FAILED tests/test_agent_core.py::test_audit_keeps_no_message_text - FileNotFo...
+FAILED tests/test_agent_core.py::test_cancel_stops_the_rest - AssertionError:...
+FAILED tests/test_agent_core.py::test_failed_step_is_retried_but_a_send_never_is
+FAILED tests/test_agent_core.py::test_gated_step_is_not_counted_done_and_the_task_resumes_after_yes
+FAILED tests/test_agent_core.py::test_declining_a_step_stops_what_depends_on_it
+FAILED tests/test_prime.py::test_nexus_receives_valid_peer_documents - StopIt...
+FAILED tests/test_straight_quick_screen.py::test_level_three_tool_runs_straight_away
+FAILED tests/test_straight_quick_screen.py::test_the_same_send_twice_is_still_refused
+13 failed, 1249 passed, 1 skipped, 22 warnings, 18 subtests passed in 213.27s (0:03:33)
+Could not fully remove test workspace (a file is still in use): D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a3w0vpmb
