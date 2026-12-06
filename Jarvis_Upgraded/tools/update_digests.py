@@ -22,15 +22,18 @@ from core.prime.registry import AGENTS, Registry, VERSIONS  # noqa: E402
 APPROVED = ROOT / "core" / "prime" / "approved.py"
 
 
+REPO = AGENTS.parent          # the product repository (Jarvis_version_2). Agents/NEXUS, Agents/QUANTUM and
+                              # Jarvis_Upgraded may hold nested .git folders locally: always ask this repository.
+
+
 def tracked(folder: Path) -> list[str]:
-    """git-tracked files under folder, as sorted POSIX paths relative to it (without __pycache__)."""
-    out = subprocess.run(["git", "ls-files", "-z", "--full-name", "--", "."], cwd=folder, capture_output=True,
+    """Files under folder tracked by the product repository, as sorted POSIX paths relative to it (no __pycache__)."""
+    prefix = folder.resolve().relative_to(REPO.resolve()).as_posix()
+    out = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z", "--", prefix], capture_output=True,
                          check=True).stdout.decode("utf-8")
-    top = Path(subprocess.run(["git", "rev-parse", "--show-toplevel"], cwd=folder, capture_output=True, text=True,
-                              check=True).stdout.strip())
     rel = []
     for name in filter(None, out.split("\0")):
-        path = (top / name).relative_to(folder.resolve()).as_posix()
+        path = (REPO / name).resolve().relative_to(folder.resolve()).as_posix()
         if "__pycache__" not in path.split("/"):
             rel.append(path)
     return sorted(rel)
@@ -49,7 +52,8 @@ def compute(root: Path = AGENTS) -> tuple[dict, dict, list[str]]:
         if extra or missing:
             problems.append(f"{agent}: untracked {extra[:5]} missing {missing[:5]}")
             continue
-        if subprocess.run(["git", "ls-files", "--error-unmatch", "pyproject.toml"], cwd=pkg.directory,
+        meta = (pkg.directory / "pyproject.toml").resolve().relative_to(REPO.resolve()).as_posix()
+        if subprocess.run(["git", "-C", str(REPO), "ls-files", "--error-unmatch", "--", meta],
                           capture_output=True).returncode:
             problems.append(f"{agent}: pyproject.toml is not tracked by git")
             continue
