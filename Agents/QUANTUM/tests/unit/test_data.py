@@ -14,6 +14,11 @@ from scipy import stats
 from quantum.data import features, ingestion, preprocessing, profiling, quality
 from quantum.schemas import ResourceBudget, TaskError
 
+from importlib.util import find_spec
+
+HAS_EXCEL = find_spec("openpyxl") is not None and find_spec("defusedxml") is not None
+NEEDS_EXCEL = "openpyxl/defusedxml are not installed; install the test extra: pip install -e .[test]"
+
 from ..helpers import classification_frame, csv_bytes, dataset, example, state, texts, tool
 
 TODAY = date(2026, 12, 1)
@@ -67,6 +72,8 @@ class IngestionTests(unittest.TestCase):
             con.close()
             ds = self.load("x.sqlite", db.read_bytes())
             self.assertEqual((ds.meta["table"], ds.meta["rows_total"]), ("t", 25))
+            if not HAS_EXCEL:                  # JSON, JSONL and SQLite above always run; only .xlsx needs the extra
+                self.skipTest(NEEDS_EXCEL)
             xl = Path(d) / "x.xlsx"
             pd.DataFrame({"a": [1, 2, 3], "b": ["x", "y", "z"]}).to_excel(xl, index=False)
             ds = self.load("x.xlsx", xl.read_bytes())

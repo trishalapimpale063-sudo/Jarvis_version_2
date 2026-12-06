@@ -16,6 +16,11 @@ from muse.gateway import MockGateway, ModelReply, RateLimited, StreamingAdapter
 from muse.providers import ImageReply, image_job_id
 from muse.store import Store
 
+from importlib.util import find_spec
+
+HAS_PILLOW = find_spec("PIL") is not None
+NEEDS_PILLOW = "Pillow is not installed; install the test extra: pip install -e .[test]"
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -25,6 +30,8 @@ def step(name, **args):
 
 class AgentTests(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
+        if not HAS_PILLOW:                     # every test here uses the image fixture, which Pillow draws
+            self.skipTest(NEEDS_PILLOW)
         directory = ROOT / ".work" / "tmp"
         directory.mkdir(parents=True, exist_ok=True)
         self.temp = tempfile.TemporaryDirectory(dir=directory)
