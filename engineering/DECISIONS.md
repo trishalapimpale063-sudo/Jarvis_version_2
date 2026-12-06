@@ -50,8 +50,10 @@ line endings:
   cached `.pyc`, so Python can keep running the old code. It showed up as `test_native_python_fixture` failing after
   pytest had collected `examples/calculator`, and passing once that cache was removed. `testpaths` stops the
   collection; the product bug remains.
-- **MUSE contract test never runs.** `tests/test_contract.py` looks for its peer file at
-  `Agents\Jarvis_Upgraded\ultimate\visual_spec.py`, a wrong path, so it always skips with that reason.
+- **Some contract tests never run.** They look for the desktop code under `Agents\Jarvis_Upgraded\...`, a wrong
+  path, so they always skip with that reason: MUSE `tests/test_contract.py` (`ultimate\visual_spec.py`) and SENTINEL
+  `tests/test_protocol.py` (`core\permissions.py`). CHRONOS's "Desktop reference unavailable" (`test_delivery.py`) is
+  to be checked for the same cause. Backlog WP-021.
 
 ---
 

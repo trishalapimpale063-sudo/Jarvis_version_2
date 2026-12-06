@@ -461,10 +461,12 @@
       "phase": 1,
       "priority": "P2",
       "status": "PLANNED",
-      "description": "MUSE tests/test_contract.py looks for its peer at Agents/Jarvis_Upgraded/ultimate/visual_spec.py (wrong path), so the contract test always skips and never runs.",
+      "description": "Cross-component contract tests look for the desktop code under Agents/Jarvis_Upgraded/ (wrong path) and so never run: MUSE tests/test_contract.py (ultimate/visual_spec.py) and SENTINEL tests/test_protocol.py (core/permissions.py). CHRONOS tests/test_delivery.py ('Desktop reference unavailable') to be checked for the same cause.",
       "dependencies": [],
       "files": [
-        "Agents/MUSE/tests/test_contract.py"
+        "Agents/MUSE/tests/test_contract.py",
+        "Agents/SENTINEL/tests/test_protocol.py",
+        "Agents/CHRONOS/tests/test_delivery.py"
       ],
       "expected_outcome": "The contract test finds Jarvis_Upgraded/ultimate/visual_spec.py when present and runs.",
       "acceptance_tests": [
@@ -472,7 +474,7 @@
       ],
       "risk": "low",
       "rollback": "revert",
-      "evidence": "pytest -rs skip reason"
+      "evidence": "engineering/evidence/stage1/after-agents-pytest.json (skip reasons)"
     }
   ]
 }
