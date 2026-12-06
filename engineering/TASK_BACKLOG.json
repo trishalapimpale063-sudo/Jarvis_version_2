@@ -194,24 +194,31 @@
       "id": "WP-007",
       "phase": 1,
       "priority": "P0",
-      "status": "PLANNED",
-      "description": "Operating-mode contract: setting cloud (default, today's behaviour) / hybrid / local_only, with one egress guard at every provider and cloud-voice call site; local_only fails closed.",
+      "status": "VERIFIED",
+      "description": "Operating mode ai_mode = cloud (default) | local_only, enforced in three layers (core/egress.py): feature refusal at core/tool_runtime.invoke for internet tools (registered names) plus require_network() before native clients; a process-wide audit hook (loopback only to own listening ports and allow-listed endpoints, default Ollama 11434; LAN by explicit IP[:port]; browser/shell hand-offs of web addresses, app links and .url files, pip install and downloaders refused); host-side refusals (LLM router, OmniRoute entry points, cloud voice, live-voice fallback, specialist online grants, phone dashboard and JARVIS Anywhere not started). Unknown or unreadable settings -> local_only.",
       "dependencies": [],
       "files": [
-        "Jarvis_Upgraded/core/llm_router.py",
-        "core/providers/*",
+        "Jarvis_Upgraded/core/egress.py (new)",
+        "core/tool_runtime.py",
+        "core/llm_router.py",
+        "core/brain.py",
         "core/omniroute.py",
-        "core/prime/gateway.py",
-        "main.py voice supervisor"
+        "core/prime/{gateway,desktop,runtime,projects,cli}.py",
+        "actions/web_search.py",
+        "actions/media_player.py",
+        "main.py",
+        "tests/test_local_only_mode.py (88 tests)",
+        "engineering/LOCAL_AI_GUIDE.md"
       ],
       "expected_outcome": "In local_only, zero connections to provider hosts; the user sees why voice and cloud answers are disabled.",
       "acceptance_tests": [
-        "socket.create_connection/getaddrinfo patched to fail for non-loopback: startup plus one text command make no attempt",
-        "cloud mode unchanged (full suite)"
+        "tests/test_local_only_mode.py: 88 pass",
+        "mutation check: 13 safeguards + 2 review fixes each caught",
+        "full desktop suite x2 on the final code: 1,418 passed, 1 skipped, 0 failed"
       ],
-      "risk": "medium",
+      "risk": "medium (default cloud keeps today's behaviour; local_only is opt-in)",
       "rollback": "default stays cloud; revert",
-      "evidence": "grep: no local_only or equivalent anywhere"
+      "evidence": "Independent review: REJECT (native search client, loopback proxy, browser hand-off fallback, settings fail-open) -> redesign -> REJECT (tool listed by module name media_player, registered as play_media; app-link schemes) -> fixed -> APPROVE. First-version tests exposed a real leak: the cloud voice model answered a failed text request. Evidence logs: engineering/evidence/wp007-*.txt."
     },
     {
       "id": "WP-009",
@@ -410,6 +417,26 @@
       "risk": "medium (changes how the phone feature behaves)",
       "rollback": "flag",
       "evidence": "core/confirm.py:124-135, 154-161"
+    },
+    {
+      "id": "WP-007b",
+      "phase": 2,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "Local-only follow-ups from the reviews: settings-UI toggle; scheme check for app links passed through subprocess (cmd start spotify:...); policy for ui_task typing into a browser; open_app launching apps via app links is over-blocked; keep fail-closed after safe_store moves a damaged file aside; loopback self-listen check without psutil; Ollama remote-model detection beyond name and remote flags; asyncio IP-literal audit gap.",
+      "dependencies": [
+        "WP-007"
+      ],
+      "files": [
+        "core/egress.py",
+        "actions/open_app.py",
+        "ultimate/ or settings UI"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "engineering/DECISIONS.md ADR-009"
     }
   ]
 }

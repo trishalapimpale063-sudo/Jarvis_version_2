@@ -25,6 +25,7 @@ ADR-001).
 | WP-001 | PRIME CLI fails closed when the local model service is absent | `tests/test_prime_cli_local.py` 8/8; live exit 2; independent review approved |
 | WP-002a | Dashboard: revoke ends tokens, closes revoked sockets and clears pending codes; broadcasts skip revoked sockets; downloads confined | `tests/test_dashboard_tokens.py` 6/6 (3 failed before; 2 more added after the review, mutation-checked); independent review: REJECT, then APPROVE (ADR-007) |
 | WP-008 | Remote input cannot answer a waiting confirmation (locked by tests; mutation-checked) | `tests/test_remote_confirmation_contract.py` 10/10 (9 behavioural tests, 8 of which fail under the mutation, plus a structural guard: only `ui.py` and `core/brain.py` may call `confirm.resolve`) |
+| WP-007 | **Local-only mode** (`ai_mode`): feature refusal, audit-hook backstop, host-side grants; unknown or unreadable settings fail closed. See `LOCAL_AI_GUIDE.md`. | `tests/test_local_only_mode.py` 88/88; 15 mutations each caught; independent review: REJECT, REJECT, then APPROVE (ADR-009); full suite x2: 1,418 passed, 0 failed |
 
 ## Latest test results
 
@@ -76,7 +77,12 @@ Command, run from `Jarvis_Upgraded`: `python tools/run_tests.py tests -q -p no:r
 
 The checkpoint was pushed to GitHub at the owner's request on 6 Dec 2026.
 
+## Latest full-suite result
+
+WP-007 final code: **1,418 passed, 1 skipped, 0 failed**, twice (`evidence/wp007-final-run1.txt`, `wp007-final-run2.txt`). The fragile Qt test (#896–928, WP-009) did not abort in these runs or the two before them.
+
 ## Next recommended action
 
-If the owner has answered nothing yet, do **WP-007** (operating-mode contract with default `cloud`, so no behaviour
-change). It is the next unblocked P0. Otherwise, take the owner's decisions in this order: WP-002b, WP-019, WP-003.
+1. WP-007b, local-only follow-ups: a settings-UI toggle first (see `TASK_BACKLOG.json`).
+2. Owner decisions, in this order: WP-002b (dashboard on demand), WP-019 (phone actions policy), WP-003 (NEXUS digest), WP-006 (canonical repo).
+3. WP-004 (provider keys into the DPAPI vault).

@@ -64,7 +64,8 @@
         },
         {
           "criterion": "WP-007 local_only makes zero provider connections",
-          "status": "open"
+          "status": "met",
+          "evidence": "tests/test_local_only_mode.py 88/88 (no network use); mutation-checked; independent review APPROVE after two REJECT rounds; full suite x2 1,418 passed"
         },
         {
           "criterion": "WP-008 remote input cannot confirm actions (text and voice paths)",
@@ -73,8 +74,8 @@
         },
         {
           "criterion": "Desktop suite: 0 failures; all previously passing tests still pass",
-          "status": "met at checkpoint 1",
-          "evidence": "evidence/checkpoint-1-desktop-suite.txt: 1,316 passed, 1 skipped, 0 failed"
+          "status": "met at WP-007 checkpoint",
+          "evidence": "evidence/wp007-final-run1.txt, wp007-final-run2.txt: 1,418 passed, 1 skipped, 0 failed"
         },
         {
           "criterion": "Specialist suites: 0 failures in a default Windows environment",

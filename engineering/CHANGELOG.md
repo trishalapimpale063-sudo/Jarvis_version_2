@@ -1,5 +1,18 @@
 # Engineering changelog
 
+## 6 Dec 2026 · WP-007: local-only mode
+
+**Added**
+
+- `ai_mode` setting with `cloud` (default, unchanged behaviour) and `local_only`, in `Jarvis_Upgraded/core/egress.py`.
+- In `local_only`:
+  - internet tools, cloud models, OmniRoute, cloud voice, the phone dashboard, JARVIS Anywhere, specialist online research, browser and app-link hand-offs, and downloads are refused with a reason;
+  - Ollama on loopback keeps working;
+  - unknown or unreadable settings fail closed.
+- `tests/test_local_only_mode.py` (88 tests, no network use) and `engineering/LOCAL_AI_GUIDE.md`.
+
+**Review.** Independent review: REJECT, REJECT, then APPROVE. Four leaks found in the first design and one wrong tool name in the second were fixed. See ADR-009.
+
 ## 5 Dec 2026 · Phase 0 complete, Phase 1 started (branch `v3/phase0-audit` in both repositories)
 
 **Added**

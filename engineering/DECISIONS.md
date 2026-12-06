@@ -4,6 +4,79 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-009 · WP-007: local-only mode, redesigned after an independent REJECT (6 Dec 2026)
+
+**Context.** Cloud model calls are spread over about 30 call sites, each with its own client library: requests,
+google-genai on httpx, websockets, and a Rust client inside duckduckgo_search.
+
+**First design (rejected).** One `sys.addaudithook` hook allowed every loopback destination and refused everything
+else. The independent reviewer (separate agent, read-only, loopback-only experiments) showed four blocking leaks:
+
+1. DuckDuckGo search uses a Rust HTTP client (primp) that raises no audit events.
+2. A loopback or system proxy carries requests out: the hook only sees `127.0.0.1:<proxy>`.
+3. The weather tool's automatic fallback opens the browser with the query (another process).
+4. Unreadable settings fell back to `cloud`.
+
+**Decision: three layers, each documented in `core/egress.py`.**
+
+1. **Features.** `core/tool_runtime.invoke`, which every tool call passes through, refuses internet-dependent tools
+   unless the owner names them in `local_only_allow_tools`. `require_network()` runs before each native-client search.
+2. **Hook (backstop).**
+   - Loopback is allowed only to ports this process listens on, plus allow-listed endpoints (default: Ollama
+     11434). Proxies and forwarders such as OmniRoute are refused.
+   - LAN only by explicit `IP[:port]`.
+   - Browser and shell hand-offs of web addresses, `pip install` and downloaders are refused.
+3. **Host-side grants.**
+   - Specialists' online permission is refused by the host.
+   - Cloud voice, the phone dashboard and JARVIS Anywhere do not start.
+   - `llm_router` and the OmniRoute entry points refuse with a clear reason.
+   - `_ask_live` never falls back to the cloud voice model.
+
+**Second review (REJECT, fixed).** The refusal list used the module name `media_player`, but the tool is registered as `play_media`. So "play X on spotify" ran, and its fallback handed `spotify:search:X` to the Spotify app. The test had looped over my own list, so it could not catch a wrong name.
+
+Fixes:
+- The list is now built from registered tool names, including the email and browser tool families.
+- A new test fails if any listed name is not a registered tool.
+- Hand-offs now refuse every URI scheme except a short list of local Windows schemes (app links such as `spotify:` and `whatsapp://`), and local internet-shortcut files (`.url`).
+- Both fixes are mutation-checked.
+
+Recorded, not fixed (non-blocking):
+- `ui_task` can still type into a browser window.
+- An unreadable settings file fails closed for one session only, because `safe_store` moves it aside; the API keys are lost with it.
+- The loopback self-listen check depends on psutil, which is declared in requirements.
+
+**Settings.** A missing settings file means a fresh install, so `cloud`. An unreadable one, or any unknown value,
+means `local_only`.
+
+**Rejected:**
+
+- *Guarding each call site.* It misses future code.
+- *Monkeypatching `socket`.* Global mutable state.
+- *Windows Firewall rules.* That changes system security settings and needs the owner's explicit approval; offered
+  for later.
+- *"hybrid" now.* It needs the Phase 2 router.
+
+**Evidence.**
+
+- `tests/test_local_only_mode.py`: 88 tests.
+- The first version's tests were written first and failed for the right reasons. One exposed a real leak: the cloud
+  voice model answering a failed text request.
+- **Mutation check: 13 safeguards, each disabled alone, are each caught by at least one test.** Files were restored
+  byte-identical.
+- Re-review and full-suite results are recorded in `CURRENT_STATE.md`.
+
+**Known limits:**
+
+- On Windows, asyncio connections to IP literals skip audit events. No in-app caller exists today.
+- Other native networking code is outside the hook's sight unless guarded at the feature level.
+- Ollama "cloud" models are filtered by name and remote flags only.
+- No UI toggle yet.
+- A run-time switch does not close an open voice session; the change takes full effect at restart.
+- The `main.py` gating of the dashboard and Anywhere is code-reviewed, not unit-tested.
+- The `projects.py` backstop has no dedicated test.
+
+---
+
 ## ADR-008 · A test pattern of mine made a later Qt test abort; bisected and replaced (5 Dec 2026)
 
 **Symptom.** After the review fixes, two full runs died (exit 127, no summary) at exactly the same test, #896
