@@ -1,0 +1,415 @@
+{
+  "updated": "2026-12-05",
+  "id_note": "WP numbers are this project's own; council answers used other numbering.",
+  "tasks": [
+    {
+      "id": "WP-001",
+      "phase": 1,
+      "priority": "P0",
+      "status": "VERIFIED",
+      "description": "prime cli ask --local-model fails closed (no traceback) when the loopback Ollama service is absent or replies with something unusable.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/core/prime/cli.py",
+        "Jarvis_Upgraded/tests/test_prime_cli_local.py"
+      ],
+      "expected_outcome": "One stderr line, exit 2, no other provider tried; an installed model still works.",
+      "acceptance_tests": [
+        "tests/test_prime_cli_local.py (8 cases, including AttributeError added after review)",
+        "live: python -m core.prime.cli ask ... --local-model llama3 with Ollama absent -> exit 2"
+      ],
+      "risk": "low",
+      "rollback": "git revert the WP-001 commit (one hunk in cli.py)",
+      "evidence": "Before: 5/7 failed; live run printed a ConnectTimeout traceback, exit 1. After: 7/7 pass; 44/44 with test_prime + test_prime_repair; live exit 2 with one line. Independent review: APPROVE (AttributeError gap fixed)."
+    },
+    {
+      "id": "WP-002a",
+      "phase": 1,
+      "priority": "P0",
+      "status": "VERIFIED",
+      "description": "Dashboard: revoke ends every other bearer token, clears pending pairing codes and closes open /ws and /ws/phone-audio sockets whose token is gone; broadcast() skips revoked sockets; /uploads downloads confined to the uploads folder.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/dashboard/server.py",
+        "Jarvis_Upgraded/tests/test_dashboard_tokens.py"
+      ],
+      "expected_outcome": "No change to pairing or connecting; revoked tokens stop working; drive-relative names cannot escape.",
+      "acceptance_tests": [
+        "tests/test_dashboard_tokens.py (6)",
+        "tests/test_dashboard_network.py",
+        "tests/test_anywhere_private.py",
+        "tests/test_performance_and_connection.py"
+      ],
+      "risk": "low",
+      "rollback": "git revert the WP-002a commit",
+      "evidence": "Before: 3/4 failed (old token 200; revoked WebSocket queued a command; GET /uploads/D:secret.txt served an outside file). After: 32 passed in the four files. Full suite after WP-001+WP-002a: 1,316 passed, 1 skipped, 0 failed (engineering/evidence/checkpoint-1-desktop-suite.txt). Independent review: REJECT (revoked phone kept receiving broadcasts; the shipped page only receives on /ws), fixed with socket-token tracking + _close_revoked_sockets + broadcast filter; 2 new tests (mutation: both fail without the fix); re-review: APPROVE."
+    },
+    {
+      "id": "WP-002b",
+      "phase": 1,
+      "priority": "P0",
+      "status": "BLOCKED (owner decision on the default)",
+      "description": "Start the LAN listener only when Remote Control is pressed; stop it after idle or key expiry and clear tokens; refuse to start on a Public network profile (with a message) unless the owner overrides; flag dashboard.always_on restores today's behaviour.",
+      "dependencies": [
+        "WP-002a"
+      ],
+      "files": [
+        "Jarvis_Upgraded/main.py (3280-3288, ~934-942)",
+        "Jarvis_Upgraded/dashboard/server.py"
+      ],
+      "expected_outcome": "No listener on 8000/8001 by default; phone pairing works as before after pressing Remote Control on a Private network.",
+      "acceptance_tests": [
+        "T1 no listener after startup",
+        "T2 listener after pairing key is created",
+        "T3 idle timeout closes it and old tokens get 401 (fake clock)",
+        "T4 Public profile mocked -> refusal message, no socket",
+        "T7 QR pairing, typed login, encrypted command, /ws broadcast still work",
+        "T8 always_on=true restores old behaviour"
+      ],
+      "risk": "medium (user-visible: a phone cannot reach the PC until Remote Control is pressed)",
+      "rollback": "set dashboard.always_on=true, or revert",
+      "evidence": "Measured: Wi-Fi profile Public; six inbound Allow rules for Python on the Public profile; listener binds 0.0.0.0:8000 plain HTTP."
+    },
+    {
+      "id": "WP-002c",
+      "phase": 2,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "HTTPS by default via a self-signed certificate generated with the already-present cryptography package; retire the device-login key echo and the optional client-side AES once TLS is mandatory.",
+      "dependencies": [
+        "WP-002b"
+      ],
+      "files": [
+        "Jarvis_Upgraded/dashboard/server.py",
+        "dashboard/static/*.html"
+      ],
+      "expected_outcome": "No plain-HTTP listener; one certificate warning per device.",
+      "acceptance_tests": [
+        "T9 no plain-HTTP listener with the flag on",
+        "phone microphone works over HTTPS (manual, owner)"
+      ],
+      "risk": "medium",
+      "rollback": "flag off",
+      "evidence": ""
+    },
+    {
+      "id": "WP-003",
+      "phase": 1,
+      "priority": "P0",
+      "status": "BLOCKED (owner approval to re-approve the NEXUS digest)",
+      "description": "NEXUS CLI crashes with UnicodeEncodeError when stdout is redirected under default Windows cp1252.",
+      "dependencies": [],
+      "files": [
+        "Agents/NEXUS/nexus/__main__.py",
+        "Jarvis_Upgraded/core/prime/approved.py"
+      ],
+      "expected_outcome": "NEXUS suite 115/115 with no PYTHONIOENCODING; digest re-approved via tools/review_specialist.py after review.",
+      "acceptance_tests": [
+        "NEXUS unittest discovery in a clean environment: 0 failures, 0 errors",
+        "check_fingerprints: 10/10 after approval",
+        "test_prime passes"
+      ],
+      "risk": "low (code), integrity-sensitive (digest)",
+      "rollback": "restore the previous __main__.py and digest",
+      "evidence": "engineering/evidence/baseline/specialist-suites.json: NEXUS 4 failures, 3 errors; passes with PYTHONIOENCODING=utf-8."
+    },
+    {
+      "id": "WP-008",
+      "phase": 1,
+      "priority": "P0",
+      "status": "VERIFIED",
+      "description": "Lock the remote-command contract with tests: a 'yes' arriving from /api/command, /ws or phone audio never resolves a pending confirmation, on both the text-brain path (source=popup) and the live Gemini voice path.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/tests/test_remote_confirmation_contract.py"
+      ],
+      "expected_outcome": "Tests prove the existing rule; if the voice path can confirm, fix it at the confirmation boundary.",
+      "acceptance_tests": [
+        "tests/test_remote_confirmation_contract.py (10, including a structural guard: only ui.py and core/brain.py may call confirm.resolve)"
+      ],
+      "risk": "low (tests only; no production change)",
+      "rollback": "tests only, unless a fix is needed",
+      "evidence": "Contract already held in source: confirm.resolve() is called only by the desktop banner and Brain.handle(source='chat'); every source='chat' caller is a desktop widget; the phone relay uses source='popup' or the live voice session (no tool resolves confirmations); JARVIS Anywhere seals its own confirmations and waits on the laptop. Tests: 10/10 pass. Mutation check (let 'popup' confirm; relay sends 'chat'): 8/9 fail, files restored from git. Caveat: confirmations are OFF by default (core/confirm.py asks(), owner preference since 12 Nov), so by default irreversible phone requests run with no card at all — see RISKS R-12."
+    },
+    {
+      "id": "WP-004",
+      "phase": 1,
+      "priority": "P0",
+      "status": "PLANNED",
+      "description": "Provider API keys move from plaintext config/api_keys.json into the existing DPAPI vault, reading the vault first with a JSON fallback; one-time migration on a copy-tested path; escape hatch to keep the file backend.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/memory/config_manager.py",
+        "Jarvis_Upgraded/integrations/credential_vault.py"
+      ],
+      "expected_outcome": "No key material in the JSON after migration; every lookup unchanged (synthetic keys only).",
+      "acceptance_tests": [
+        "synthetic keys migrate and read back identically",
+        "corrupt vault -> clear message, no traceback",
+        "migration is idempotent and interruption-safe (copied config, never the live file)"
+      ],
+      "risk": "medium (touches credentials; must use copies)",
+      "rollback": "the file backend flag plus the untouched backup",
+      "evidence": ""
+    },
+    {
+      "id": "WP-005",
+      "phase": 1,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "Reproducible validation: requirements-dev.txt (pytest and plugins pinned), regenerate the lock from the tested environment, a declared validator command for Gravitas and CI, and a CI workflow file (pushing it needs approval).",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/requirements-*.txt",
+        "tools/validate.py (new)",
+        ".github/workflows (new)"
+      ],
+      "expected_outcome": "Clean venv from the lock runs the suite to the same result.",
+      "acceptance_tests": [
+        "fresh venv: 1,305+ passed, 0 failed (needs approval to download packages)"
+      ],
+      "risk": "low",
+      "rollback": "delete the new files",
+      "evidence": "Gravitas detect_project: validators [], ci []"
+    },
+    {
+      "id": "WP-006",
+      "phase": 1,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "Two repositories track the same desktop files; add tools/check_repo_drift.py comparing blob hashes, and ask the owner which repository is canonical.",
+      "dependencies": [],
+      "files": [
+        "tools/check_repo_drift.py (new)"
+      ],
+      "expected_outcome": "Drift check exits non-zero on any differing file.",
+      "acceptance_tests": [
+        "a deliberately changed file fails the check; in-sync trees pass"
+      ],
+      "risk": "low",
+      "rollback": "delete the script",
+      "evidence": "outer .git/info/exclude lists /Jarvis_Upgraded/; new files needed force-adding on 5 Dec"
+    },
+    {
+      "id": "WP-007",
+      "phase": 1,
+      "priority": "P0",
+      "status": "PLANNED",
+      "description": "Operating-mode contract: setting cloud (default, today's behaviour) / hybrid / local_only, with one egress guard at every provider and cloud-voice call site; local_only fails closed.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/core/llm_router.py",
+        "core/providers/*",
+        "core/omniroute.py",
+        "core/prime/gateway.py",
+        "main.py voice supervisor"
+      ],
+      "expected_outcome": "In local_only, zero connections to provider hosts; the user sees why voice and cloud answers are disabled.",
+      "acceptance_tests": [
+        "socket.create_connection/getaddrinfo patched to fail for non-loopback: startup plus one text command make no attempt",
+        "cloud mode unchanged (full suite)"
+      ],
+      "risk": "medium",
+      "rollback": "default stays cloud; revert",
+      "evidence": "grep: no local_only or equivalent anywhere"
+    },
+    {
+      "id": "WP-009",
+      "phase": 1,
+      "priority": "P2",
+      "status": "OPEN (reproduced)",
+      "description": "Intermittent 0xC0000409 at interpreter exit after tests/test_redesigned_ui.py passes.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/tests/test_redesigned_ui.py"
+      ],
+      "expected_outcome": "20 subprocess runs exit 0, or a documented root cause.",
+      "acceptance_tests": [
+        "20 runs in subprocesses"
+      ],
+      "risk": "low",
+      "rollback": "n/a",
+      "evidence": "Reproduced 5 Dec: 11 isolated runs of tools/run_tests.py tests/test_redesigned_ui.py -> 7 exit 0 with '9 passed'; 4 died after all 9 tests printed as passed and before pytest's summary line (bash reported exit 127, output stopped after the progress dots). Not seen in the 2 full-suite runs (exit 0). Consistent with the earlier report (4 in 5 once). Root cause not investigated yet; likely Qt object teardown at interpreter exit."
+    },
+    {
+      "id": "WP-010",
+      "phase": 0,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "Licence inventory, attribution inventory and SBOM; record the CC BY-NC 4.0 (desktop) and PyQt6 GPLv3 constraints and Apache-2.0 NOTICE duties if any OpenJarvis code is adapted.",
+      "dependencies": [],
+      "files": [
+        "engineering/LICENSE_AUDIT.md (new)"
+      ],
+      "expected_outcome": "Every shipped dependency has a licence and source; open legal questions listed for the owner.",
+      "acceptance_tests": [
+        "SBOM covers every package in the tested environment"
+      ],
+      "risk": "low",
+      "rollback": "n/a",
+      "evidence": ""
+    },
+    {
+      "id": "WP-011",
+      "phase": 1,
+      "priority": "P1",
+      "status": "VERIFIED (unit); not exercised in a full build",
+      "description": "Packaging byte-size gate (50,000,000 B maximum, 45,000,000 B target) in D:/JARVIS_RELEASE/package_release.py, plus re-measurement.",
+      "dependencies": [],
+      "files": [
+        "D:/JARVIS_RELEASE/package_release.py",
+        "D:/JARVIS_RELEASE/tests/test_size_gate.py"
+      ],
+      "expected_outcome": "An oversized archive fails the build.",
+      "acceptance_tests": [
+        "python D:/JARVIS_RELEASE/tests/test_size_gate.py (7 boundary cases)"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "The hackerrank profile already had a 50 MB limit; the lite (Claude-compatible) profile had none. Added size_check() with per-profile limit and target: lite 50,000,000 B max, 45,000,000 B target. 7/7 boundary cases pass, including today's archive (12,832,622 B: no problem, no warning). A full rebuild was not run (it would replace the current archives)."
+    },
+    {
+      "id": "WP-012",
+      "phase": 2,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "Hardware detection and presets (8/16/32 GB, GPU, offline) feeding the router; detected values only.",
+      "dependencies": [
+        "WP-007"
+      ],
+      "files": [
+        "core/hardware.py (new)"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [
+        "detected RAM/CPU/GPU match the OS"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": ""
+    },
+    {
+      "id": "WP-013",
+      "phase": 2,
+      "priority": "P1",
+      "status": "PLANNED",
+      "description": "One local OpenAI-compatible engine adapter (Ollama, llama.cpp, LM Studio, vLLM, SGLang via base URL) usable by the desktop router, loopback by default.",
+      "dependencies": [
+        "WP-007"
+      ],
+      "files": [
+        "core/providers/local_provider.py (new)",
+        "core/llm_router.py"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [
+        "contract tests against a stub OpenAI-compatible server"
+      ],
+      "risk": "medium",
+      "rollback": "revert",
+      "evidence": ""
+    },
+    {
+      "id": "WP-014",
+      "phase": 2,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "Capability registry: installed / configured / healthy / authorised for models, specialists, tools; measured catalog entries only.",
+      "dependencies": [
+        "WP-013"
+      ],
+      "files": [],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": ""
+    },
+    {
+      "id": "WP-015",
+      "phase": 3,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "Shared outcome-state enum (INTENDED…CANCELLED) mapped onto existing evidence types; zero false success in the deterministic verification set.",
+      "dependencies": [],
+      "files": [
+        "core/tool_result.py",
+        "core/process_result.py"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "medium",
+      "rollback": "revert",
+      "evidence": ""
+    },
+    {
+      "id": "WP-016",
+      "phase": 3,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "SQLite FTS5 retrieval beside the lexical retriever, with a retrieval benchmark (Recall@K, MRR, nDCG) on synthetic fixtures.",
+      "dependencies": [],
+      "files": [
+        "memory/retrieval.py"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "low",
+      "rollback": "flag",
+      "evidence": ""
+    },
+    {
+      "id": "WP-017",
+      "phase": 4,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "JARVIS evaluation suite, >=200 scenarios across levels 1-5, deterministic graders first.",
+      "dependencies": [],
+      "files": [
+        "evals/ (new)"
+      ],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "low",
+      "rollback": "n/a",
+      "evidence": ""
+    },
+    {
+      "id": "WP-018",
+      "phase": 5,
+      "priority": "P3",
+      "status": "PLANNED",
+      "description": "Opt-in redacted trace store; regression-gated improvement candidates.",
+      "dependencies": [
+        "WP-017"
+      ],
+      "files": [],
+      "expected_outcome": "",
+      "acceptance_tests": [],
+      "risk": "medium",
+      "rollback": "flag",
+      "evidence": ""
+    },
+    {
+      "id": "WP-019",
+      "phase": 1,
+      "priority": "P0",
+      "status": "BLOCKED (owner decision)",
+      "description": "Remote-origin policy: when a command comes from the phone dashboard (not JARVIS Anywhere, which already seals confirmations), should irreversible actions always ask on the desktop even though confirmations are off by default for local use?",
+      "dependencies": [
+        "WP-002b"
+      ],
+      "files": [
+        "Jarvis_Upgraded/main.py (_process_dashboard_commands)",
+        "core/confirm.py"
+      ],
+      "expected_outcome": "Owner chooses: (a) keep today's behaviour, (b) remote commands always ask on the PC for irreversible actions, (c) remote commands limited to a read-only/low-risk set.",
+      "acceptance_tests": [
+        "chosen policy enforced at the confirmation boundary for source tagged 'remote'"
+      ],
+      "risk": "medium (changes how the phone feature behaves)",
+      "rollback": "flag",
+      "evidence": "core/confirm.py:124-135, 154-161"
+    }
+  ]
+}

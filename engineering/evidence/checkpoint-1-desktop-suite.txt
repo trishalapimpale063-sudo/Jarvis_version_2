@@ -1,0 +1,67 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z
+........................................................................ [  5%]
+........................................................................ [ 10%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 27%]
+........................................................................ [ 32%]
+........................................................................ [ 38%]
+........................................................................ [ 43%]
+........................................................................ [ 49%]
+........................................................................ [ 54%]
+........................................................................ [ 60%]
+........................................................................ [ 65%]
+........................................................................ [ 71%]
+........................................................................ [ 76%]
+........................................................................ [ 82%]
+......................................................s................. [ 87%]
+................................................................................................................................ [ 97%]
+.....................................                                  [100%]
+============================== warnings summary ===============================
+tests/test_answer_box.py::test_a_question_on_screen_is_found_and_solved_in_one_call
+tests/test_answer_box.py::test_with_no_written_model_the_voice_model_gets_the_screen_text
+tests/test_screen_and_tasks_upgrade.py::test_screen_reading_returns_ocr_while_accessibility_lookup_is_still_busy
+tests/test_straight_quick_screen.py::test_screen_reading_sends_a_lossless_picture_and_the_ocr_text
+tests/test_straight_quick_screen.py::test_screen_reading_sends_a_lossless_picture_and_the_ocr_text
+tests/test_upgrade_features.py::TestMediaPlayer::test_media_key_rescues_a_uri_that_did_not_autoplay
+tests/test_upgrade_features.py::TestMediaPlayer::test_media_key_rescues_a_uri_that_did_not_autoplay
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z\core\vision.py:96: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    px = list(small.getdata())
+
+tests/test_anywhere_private.py::test_config_advertises_private_mode_and_session_needs_the_tailscale_identity
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\.test-deps\httpx2\_models.py:437: DeprecationWarning: Use 'content=<...>' to upload raw bytes/text content.
+    headers, stream = encode_request(
+
+tests/test_final_master_reliability.py::TestFinalMasterReliability::test_06_microphone_device_fallback
+tests/test_final_master_reliability.py::TestFinalMasterReliability::test_06_microphone_device_fallback
+tests/test_final_master_reliability.py::TestFinalMasterReliability::test_06_microphone_device_fallback
+tests/test_final_master_reliability.py::TestFinalMasterReliability::test_06_microphone_device_fallback
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\.test-deps\sounddevice.py:2795: DeprecationWarning: Setting the shape on a NumPy array has been deprecated in NumPy 2.5.
+  As an alternative, you can create a new view using np.reshape (with copy=False if needed).
+    data.shape = -1, channels
+
+tests/test_screen_and_tasks_upgrade.py::test_screen_reading_returns_ocr_while_accessibility_lookup_is_still_busy
+tests/test_upgrade_features.py::TestVisionAndAgent::test_agent_only_reports_success_after_the_screen_confirms
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z\core\screen_reader.py:271: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    px = list(small.getdata())
+
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+tests/test_straight_quick_screen.py::test_accurate_mode_enlarges_more_but_stays_inside_the_ocr_limit
+tests/test_upgrade_features.py::TestVisionAndAgent::test_agent_only_reports_success_after_the_screen_confirms
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z\core\screen_reader.py:305: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+    if sum(grey.resize((64, 36)).getdata()) / (64 * 36) < 110:
+
+tests/test_upgrade_features.py::TestMediaPlayer::test_media_key_rescues_a_uri_that_did_not_autoplay
+tests/test_upgrade_features.py::TestMediaPlayer::test_media_key_rescues_a_uri_that_did_not_autoplay
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z\core\vision.py:174: DeprecationWarning: mss.mss is deprecated and will be removed in a future release; use mss.MSS instead
+    with mss.mss() as sct:
+
+tests/test_upgrade_features.py::TestVisionAndAgent::test_agent_only_reports_success_after_the_screen_confirms
+  D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z\core\screen_reader.py:284: DeprecationWarning: mss.mss is deprecated and will be removed in a future release; use mss.MSS instead
+    with mss.mss() as sct:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+1316 passed, 1 skipped, 21 warnings, 18 subtests passed in 200.14s (0:03:20)
+Could not fully remove test workspace (a file is still in use): D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-olajhk6z
+exit=0

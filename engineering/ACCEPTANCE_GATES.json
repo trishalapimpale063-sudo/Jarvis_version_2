@@ -1,0 +1,170 @@
+{
+  "updated": "2026-12-05",
+  "gates": [
+    {
+      "phase": 0,
+      "name": "Audit and baseline",
+      "status": "PASSED",
+      "criteria": [
+        {
+          "criterion": "Commit hashes of both repositories recorded",
+          "status": "met",
+          "evidence": "BASELINE_RESULTS.json"
+        },
+        {
+          "criterion": "Evidence-backed gap analysis exists",
+          "status": "met",
+          "evidence": "FEATURE_PARITY_MATRIX.md"
+        },
+        {
+          "criterion": "Current failures documented",
+          "status": "met",
+          "evidence": "BASELINE_RESULTS.json (NEXUS 4F/3E; desktop 0 failures); FEATURE_PARITY_MATRIX.md section J"
+        },
+        {
+          "criterion": "Previously reported desktop regressions re-checked",
+          "status": "met",
+          "evidence": "13 failures in engineering-evidence/desktop-after.txt are resolved; 1,305 passed today"
+        },
+        {
+          "criterion": "OpenJarvis runtime baseline",
+          "status": "blocked",
+          "evidence": "dependency installation not authorised (ADR-001)"
+        }
+      ]
+    },
+    {
+      "phase": 1,
+      "name": "Correctness and security",
+      "status": "OPEN",
+      "criteria": [
+        {
+          "criterion": "WP-001 CLI fails closed",
+          "status": "met",
+          "evidence": "tests/test_prime_cli_local.py 7/7; live exit 2"
+        },
+        {
+          "criterion": "WP-002a token revocation and download containment",
+          "status": "met",
+          "evidence": "tests/test_dashboard_tokens.py 4/4"
+        },
+        {
+          "criterion": "WP-002b no default network listener; refusal on Public networks",
+          "status": "blocked",
+          "evidence": "owner decision"
+        },
+        {
+          "criterion": "WP-003 NEXUS suite passes without PYTHONIOENCODING",
+          "status": "blocked",
+          "evidence": "owner approval for the digest"
+        },
+        {
+          "criterion": "WP-004 no plaintext provider keys",
+          "status": "open"
+        },
+        {
+          "criterion": "WP-007 local_only makes zero provider connections",
+          "status": "open"
+        },
+        {
+          "criterion": "WP-008 remote input cannot confirm actions (text and voice paths)",
+          "status": "met",
+          "evidence": "tests/test_remote_confirmation_contract.py 10/10; mutation check 8/9 behavioural tests fail; voice path covered by a structural guard (no tool may call confirm.resolve)"
+        },
+        {
+          "criterion": "Desktop suite: 0 failures; all previously passing tests still pass",
+          "status": "met at checkpoint 1",
+          "evidence": "evidence/checkpoint-1-desktop-suite.txt: 1,316 passed, 1 skipped, 0 failed"
+        },
+        {
+          "criterion": "Specialist suites: 0 failures in a default Windows environment",
+          "status": "open (blocked on WP-003)"
+        },
+        {
+          "criterion": "WP-019 remote-origin policy for irreversible actions",
+          "status": "blocked",
+          "evidence": "owner decision"
+        }
+      ]
+    },
+    {
+      "phase": 2,
+      "name": "Universal intelligence core",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Provider contract tests pass for every adapter (stub servers for local engines)"
+        },
+        {
+          "criterion": "local_only network-isolation test passes"
+        },
+        {
+          "criterion": "Hybrid routing respects privacy classification"
+        }
+      ]
+    },
+    {
+      "phase": 3,
+      "name": "Advanced agent execution",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Specialist integration, workflow recovery and regression tests pass"
+        }
+      ]
+    },
+    {
+      "phase": 4,
+      "name": "Observability and performance",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Baseline and upgraded measurements reproducible across 3 runs"
+        }
+      ]
+    },
+    {
+      "phase": 5,
+      "name": "Controlled learning",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Candidates beat held-out baselines without regressions"
+        }
+      ]
+    },
+    {
+      "phase": 6,
+      "name": "Innovation",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Each innovation has measurable acceptance evidence and a rollback"
+        }
+      ]
+    },
+    {
+      "phase": 7,
+      "name": "Platform and developer ecosystem",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Supported platform and integration contracts verified"
+        }
+      ]
+    },
+    {
+      "phase": 8,
+      "name": "Release verification",
+      "status": "NOT STARTED",
+      "criteria": [
+        {
+          "criterion": "Directive section 34 criteria all pass, or release is marked FAILED/BLOCKED"
+        },
+        {
+          "criterion": "Claude-compatible source ZIP <= 50,000,000 bytes (target <= 45,000,000), extracted and verified"
+        }
+      ]
+    }
+  ]
+}

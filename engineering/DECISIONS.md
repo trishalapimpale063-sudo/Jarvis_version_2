@@ -1,0 +1,211 @@
+# Architecture and engineering decisions
+
+Each record states the decision, the alternatives considered and the evidence it rests on. Newest first.
+
+---
+
+## ADR-008 · A test pattern of mine made a later Qt test abort; bisected and replaced (5 Dec 2026)
+
+**Symptom.** After the review fixes, two full runs died (exit 127, no summary) at exactly the same test, #896
+`test_realtime_reminders.py::test_minimized_deadline_alert_waits_for_explicit_acknowledgement`. The Windows Application
+log shows `Qt6Core.dll` exception `0xc0000409` for this family of aborts.
+
+**Evidence, not assumption:**
+
+| Run | Result |
+|---|---|
+| That file alone | 4/4 pass |
+| With the new tests in one process | 4/4 pass |
+| Full suite with output capture off (`-s`) | 1,329 passed |
+| Committed baseline `9095622` exported to a separate folder, full suite, capture on | 1,305 passed |
+| E1: current tree without `test_dashboard_tokens.py` | passes |
+| E2: current tree with only the two newest tests deselected | passes, 1,327 |
+
+**First hypothesis (from single runs): not confirmed.** E1 and E2 each passed once, pointing at the two tests that used
+`with TestClient(app) as client`. Both were rewritten to run on the WebSocket's own event loop (`ws.portal.call(...)`
+with an in-loop `httpx.ASGITransport` POST). That is closer to production anyway, and both still fail when the fix is
+disabled. **But checkpoint-3 run 1 aborted again at the same test #896, while run 2 passed (1,329).** So single
+passing runs were not enough evidence, and the cause is not established.
+
+**Update.** Full runs with output capture on aborted at #896 in 4 of 5 runs while the two live-socket revoke tests were present, and in 0 of 6 runs without them. Those tests were replaced with stand-in-socket tests (7 tests in the file; each part of the fix, disabled on its own, fails exactly one test). **A full-suite confirmation run with the replacement tests has NOT been done yet.** That is the first step next session.
+
+**Status.** Mitigated, not yet confirmed. The abort is a native Qt fail-fast inside a test
+that pumps the Qt event loop (`QTest.qWait`) while earlier tests' windows still exist. It is recorded as an open
+item, not explained away.
+
+---
+
+## ADR-007 · Independent review of WP-001 and WP-002a: rejected, fixed, approved (5 Dec 2026)
+
+**Process (directive §25).** A separate reviewer agent (Claude opus, read-only, told to look for reasons to reject)
+reviewed the diffs. **This is a separate agent, not a separate vendor.**
+
+**First verdict: REJECT.**
+
+- **Blocking.** The shipped phone page only *receives* on `/ws`; commands go by POST. So the post-revoke check, which
+  ran after `receive_json()`, never fired. A revoked phone kept receiving every broadcast: the owner's spoken words and
+  JARVIS's replies. My test covered only the sending path, which the real client never uses.
+- **Non-blocking.**
+  - WP-001 missed `AttributeError`.
+  - Revoke kept pending pairing codes valid.
+  - The test wrote a file into the working folder.
+  - Accepted limitations: any token holder can revoke, and the caller keeps its token; in-flight requests complete;
+    hand-placed dot-files cannot be downloaded.
+
+**Fix.**
+
+- Sockets record their token.
+- Revoke closes every socket whose token is gone (`_close_revoked_sockets`) and clears pending codes.
+- `broadcast()` skips revoked sockets, as defence in depth.
+- WP-001 catches `AttributeError`.
+- Two new tests cover the receive path and the microphone socket, run through `client.portal.call` on the server's
+  event loop. A mutation check (close call and filter disabled) made both fail without hanging. The file was restored
+  byte-identical.
+
+**Second verdict: APPROVE.** Remaining non-blocking notes:
+
+1. There is a single-`await` window between the token check and `accept()`. A socket revoked inside it gets the
+   history replay its token could already read, then nothing more.
+2. Revoke closes sockets one at a time, so with uvicorn's legacy websockets backend a non-responding client could slow
+   the revoke response. Privacy is unaffected, thanks to the broadcast filter.
+3. A test hangs rather than fails if only the close call is removed and the filter kept.
+4. `except RuntimeError` in the socket handlers is broad.
+
+These are recorded, not changed now, so that the full-suite evidence matches the committed code. They are candidates
+for WP-002b, which reworks this code anyway.
+
+---
+
+## ADR-006 · Dashboard work is split; first slice changes no user-visible behaviour (5 Dec 2026)
+
+**Decision.** WP-002 is split.
+
+- **WP-002a (done)** fixes three defects without changing how a phone pairs or connects:
+  - revoking devices now also ends every other bearer token;
+  - an open `/ws` or `/ws/phone-audio` socket whose token was revoked is closed;
+  - downloads are confined to the uploads folder.
+- **WP-002b**, on-demand listener with Public-network refusal, changes behaviour. It waits for the owner's choice of
+  default.
+- **WP-002c**, HTTPS by default, follows that.
+
+**Kept on purpose.** `/api/device-login` still returns the session key. `dashboard/static/login.html:158-176` uses it to
+restore client-side AES after a reconnect. Removing it, as one council member proposed, would silently downgrade
+reconnected phones to plaintext commands. It is retired together with WP-002c, when TLS makes the AES layer
+unnecessary.
+
+**Evidence.** `tests/test_dashboard_tokens.py`: 3 cases failed before the change (the revoked token still got 200; a
+revoked WebSocket queued "delete everything"; `GET /uploads/D:secret.txt` returned a file from outside the folder), and
+4/4 pass after it.
+
+---
+
+## ADR-005 · LLM Council outcome: Phase 1 order and dashboard hardening (5 Dec 2026)
+
+**Method.** The `llm-council` skill: three Claude members (opus, sonnet, haiku) answered independently, three fresh
+reviewers ranked the anonymised answers, and this session acted as chairman. **This is Claude reviewing Claude, not an
+independent multi-vendor review.** No other model providers were used (privacy and budget).
+
+| Member | Average rank (3 reviewers, lower is better) |
+|---|---|
+| opus | 1.00 |
+| sonnet | 2.00 |
+| haiku | 3.00 |
+
+**Where they agreed:**
+
+- The dashboard is the top Phase 1 item: the only network-reachable path to desktop automation, and on by default.
+- Revocation does not end issued tokens.
+- An on-demand listener, behind a flag, is the right first hardening.
+- Memory retrieval, traces and learning belong to later phases.
+
+**Facts surfaced by the council and then verified by the chairman in source or on the machine:**
+
+- `GET /uploads/D:main.py` resolves outside the uploads folder. Verified with the exact sanitiser, then reproduced
+  through the app.
+- The current Wi-Fi is categorised **Public**, and six enabled inbound Allow rules for Python cover the Public
+  profile. Checked read-only with `Get-NetConnectionProfile` and `Get-NetFirewallRule`. So the LAN listener is
+  reachable by anyone on that network.
+- `config/certs` does not exist, so today the dashboard is plain HTTP on 8000 only. Port 8001 runs only with
+  certificates, and then both ports use TLS.
+- The pairing key is 6 characters from 31 symbols (≈8.9 × 10⁸ combinations). The AES key is
+  SHA-256(pairing key + fixed salt), so the AES layer is obfuscation, not a secret independent of the pairing key.
+- Phone commands reach the text brain as `source="popup"` (`main.py:3018-3020`), so a phone "yes" cannot confirm a
+  pending action on that path. **Not yet verified:** the path while the Gemini voice session is live, which is WP-008.
+
+**Where they disagreed (kept, not averaged):**
+
+1. *Provider keys vs the remote-command contract.* Sonnet ranked the plaintext-key migration second. Opus ranked it
+   fourth, because `config/api_keys.json` is git-ignored with no history, and DPAPI does not stop malware running as
+   the same user. **Chairman:** the keys stay P0 but come after the dashboard and the remote contract. The file is
+   outside git, and the exposure is local.
+2. *Interface binding vs source-IP filtering.* Sonnet preferred a source-IP middleware, because binding breaks on DHCP
+   changes. Opus pointed out that neither helps on a Public Wi-Fi, where attackers have private addresses too.
+   **Chairman:** the Public-profile refusal is the control that matters. Binding and filtering are defence in depth.
+3. *Removing the device-login key echo* (haiku). Rejected for now; see ADR-006.
+
+**Rejected claims after checking:**
+
+- "CryptoJS is downloaded at import." The file is committed (`dashboard/static/crypto-js.min.js`, sha256
+  `769a555d…`), so no download happens. The download path without an integrity check remains as a low-priority item.
+- "No path traversal in uploads." False; see above.
+
+---
+
+## ADR-004 · NEXUS CLI encoding defect needs the owner's digest approval (5 Dec 2026)
+
+**Context.** The NEXUS CLI writes `→` to stdout. With a redirected stdout under Windows' default cp1252 it raises
+`UnicodeEncodeError`: 4 failures and 3 errors in its own suite. The earlier package verification set
+`PYTHONIOENCODING=utf-8` and hid this.
+
+**Decision.** The fix belongs in `Agents/NEXUS/nexus/__main__.py`: reconfigure stdout to UTF-8, or use
+`errors="backslashreplace"` the way `core/prime/cli.py` already does. Any change to a specialist package changes its
+SHA-256. `SECURITY_REVIEW.md` requires a human review before `core/prime/approved.py` is updated. **No change has been
+made.** It waits for the owner to approve re-approving the NEXUS digest after reviewing the diff.
+
+**Rejected:**
+
+- Setting `PYTHONIOENCODING` in the tests. That weakens a valid test.
+- Updating the digest without review. That bypasses an integrity control.
+
+---
+
+## ADR-003 · WP-001 fixed at the CLI, not in the gateway (5 Dec 2026)
+
+**Context.** `LocalGateway.installed()` raises `requests` exceptions by design. The desktop callers
+(`ultimate/agents.py:312`, `LocalGateway.complete`, `AutoLocalGateway.complete`) already catch them. Only
+`core/prime/cli.py:74` did not.
+
+**Decision.** Catch `requests.RequestException`, `KeyError`, `TypeError` and `ValueError` at that call. Print one line
+to stderr and return exit code 2, the code the CLI already uses for a run that cannot complete. `requests` is imported
+inside the branch, so `cli list` and `cli health` gain no new import.
+
+**Rejected:**
+
+- Making `installed()` swallow errors. Other callers rely on the exception to say "service unavailable", not "zero
+  models".
+- `parser.error`. This is not a usage error.
+
+**Gravitas policy record:**
+
+```json
+{"planning": "direct", "context_depth": "dependency", "verification_depth": "impact", "delegation": "none",
+ "reason_codes": ["single-call-site", "callers-already-guarded"]}
+```
+
+---
+
+## ADR-002 · Persistent state lives in `engineering/` in the outer repository (5 Dec 2026)
+
+The outer repo (`Jarvis_version_2`) is the primary product named by the directive. Raw evidence logs stay under
+`engineering/evidence/`. Large generated artifacts (Graphify output, the OpenJarvis clone) stay outside the
+repositories and are regenerated by the commands in `SESSION_HANDOFF.md`. This keeps the source archive small
+(directive §37.1).
+
+---
+
+## ADR-001 · OpenJarvis is read, not run, in Phase 0 (5 Dec 2026)
+
+Running its tests needs its dependency set installed (about 25 runtime packages including `datasets`, `posthog` and
+`python-telegram-bot`, plus dev extras). Dependency installation was not authorised. The comparison is therefore
+**source-level only**. No runtime superiority or inferiority is claimed. A three-way runtime comparison (directive
+§24) needs the owner's approval to create an isolated environment for OpenJarvis.

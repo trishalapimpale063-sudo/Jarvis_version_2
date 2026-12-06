@@ -1,0 +1,36 @@
+# Engineering changelog
+
+## 5 Dec 2026 · Phase 0 complete, Phase 1 started (branch `v3/phase0-audit` in both repositories)
+
+**Added**
+
+- `engineering/`: persistent state (this folder), baseline evidence, parity matrix, council record.
+- `Jarvis_Upgraded/tests/test_prime_cli_local.py`: WP-001 acceptance tests (8).
+- `Jarvis_Upgraded/tests/test_dashboard_tokens.py`: WP-002a acceptance tests (6).
+- `Jarvis_Upgraded/tests/test_remote_confirmation_contract.py`: WP-008, which locks the rule that phone input can never
+  answer a confirmation waiting on the PC (10 tests: 9 mutation-checked, plus a structural guard).
+
+**Fixed**
+
+- **WP-001.** `python -m core.prime.cli ask --local-model` no longer prints a traceback when the local model service
+  is absent or malformed. It prints one line and exits 2 (`core/prime/cli.py`).
+- **WP-002a.** Phone dashboard (`dashboard/server.py`):
+  - `POST /api/revoke-devices` now also ends every other bearer token;
+  - open `/ws` and `/ws/phone-audio` sockets with a revoked token are closed at once, and broadcasts skip them (independent
+    review found the first version only checked the sending path);
+  - pending pairing codes are cleared;
+  - `GET /uploads/{name}` can no longer serve files outside the uploads folder (drive-relative names such as
+    `D:main.py` used to escape).
+
+- **WP-011.** `D:\JARVIS_RELEASE\package_release.py`: the default `lite` archive now fails over 50,000,000 B and
+  warns over 45,000,000 B (previously only the `hackerrank` profile had a limit).
+
+**Corrected**
+
+- `D:\JARVIS_RELEASE\VERIFICATION_REPORT.md`: the specialist pass rate held only with `PYTHONIOENCODING=utf-8`; NEXUS
+  fails under default Windows settings (WP-003).
+
+**Unchanged on purpose**
+
+- Phone pairing, QR login and the device-login key echo, which encrypted reconnects need (ADR-006).
+- All ten specialist packages and their approved digests.

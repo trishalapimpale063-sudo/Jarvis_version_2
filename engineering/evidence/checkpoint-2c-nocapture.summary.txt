@@ -1,0 +1,4 @@
+[trimmed: summary of a full run with capture off (450,440 B of -s output); regenerate with: python tools/run_tests.py tests -v -s -p no:randomly -p no:cacheprovider]
+[JARVIS Mic] ⚠️ System default mic failed: device None unavailable — scanning for hardware fallback...
+= 1329 passed, 1 skipped, 22 warnings, 18 subtests passed in 212.25s (0:03:32) =
+exit=0

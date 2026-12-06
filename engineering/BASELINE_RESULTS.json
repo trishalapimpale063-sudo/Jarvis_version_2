@@ -1,0 +1,191 @@
+{
+  "recorded": "2026-12-05",
+  "repositories": {
+    "jarvis_outer": {
+      "remote": "github.com/trishalapimpale063-sudo/Jarvis_version_2",
+      "commit": "23594f8bd50b41f789dd6d875952e997bf8ef6ce",
+      "branch_at_baseline": "main"
+    },
+    "jarvis_desktop": {
+      "remote": "github.com/trishalapimpale063-sudo/Jarvis_version_01",
+      "commit": "90956224fb77fcdd9c95449154de2d93c3feb56a",
+      "note": "Same files are also tracked by the outer repo (see RISKS.md R-05)"
+    },
+    "nested_agent_repos": {
+      "Agents/NEXUS": "acb4f2a (working tree modified: nexus/agent.py, nexus/schemas.py; untracked LICENSE)",
+      "Agents/QUANTUM": "453007f"
+    },
+    "openjarvis_reference": {
+      "remote": "github.com/open-jarvis/OpenJarvis",
+      "commit": "bffb8bbc1cfc7496887df7485c36c2f089e22411",
+      "path": "D:/JARVIS_REFERENCE/OpenJarvis",
+      "clone": "depth 1",
+      "licence": "Apache-2.0",
+      "executed": false
+    }
+  },
+  "environment": {
+    "os": "Windows 11 Home Single Language 10.0.26200",
+    "cpu": "Intel Core Ultra 5 225H",
+    "ram_gb": 15.5,
+    "gpu": "Intel Graphics (integrated, adapter RAM reported 4 GB); no CUDA",
+    "python": "3.13.14 (Microsoft Store)",
+    "stdout_encoding_default": "cp1252",
+    "absent_tools": [
+      "docker",
+      "podman",
+      "ollama",
+      "node",
+      "uv",
+      "pipx"
+    ],
+    "free_disk_gb": {
+      "C": 126.9,
+      "D": 210.3
+    }
+  },
+  "results": {
+    "desktop_suite": {
+      "command": "cd Jarvis_Upgraded && python tools/run_tests.py tests -q -p no:randomly",
+      "passed": 1305,
+      "failed": 0,
+      "skipped": 1,
+      "subtests_passed": 18,
+      "seconds": 256.9,
+      "exit": 0,
+      "isolation": "tools/run_tests.py copies the tree to reports/artifacts/test-workspace-* and uses .test-deps",
+      "evidence": "engineering/evidence/baseline/desktop-suite.txt"
+    },
+    "specialist_suites": {
+      "command": "python <scratch>/agent_suite.py  (each agent's unittest discovery, own .venv, -I -S or -E, PYTHON* variables removed)",
+      "evidence": "engineering/evidence/baseline/specialist-suites.json",
+      "per_agent": {
+        "ATLAS (folder ALTAS)": {
+          "ran": 34,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "ATHENA": {
+          "ran": 41,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "CHRONOS": {
+          "ran": 43,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "FORGE": {
+          "ran": 32,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 4
+        },
+        "MUSE": {
+          "ran": 34,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 1
+        },
+        "NEXUS": {
+          "ran": 115,
+          "failures": 4,
+          "errors": 3,
+          "skipped": 0,
+          "cause": "UnicodeEncodeError writing U+2192 to a redirected cp1252 stdout (CLI subprocess tests); passes with PYTHONIOENCODING=utf-8"
+        },
+        "ORACLE": {
+          "ran": 47,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 3
+        },
+        "QUANTUM": {
+          "ran": 179,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "SENTINEL": {
+          "ran": 38,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 2
+        },
+        "TITAN": {
+          "ran": 104,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        }
+      },
+      "total": {
+        "ran": 667,
+        "failures": 4,
+        "errors": 3,
+        "skipped": 11
+      },
+      "correction_to_earlier_report": "D:/JARVIS_RELEASE/VERIFICATION_REPORT.md reported 667/667 passing. That run set PYTHONIOENCODING=utf-8 (verify_release.py:39), which hid the NEXUS defect. Its numbers are correct for that environment only."
+    },
+    "specialist_discovery": {
+      "command": "python -m core.prime.cli list",
+      "result": "10/10 listed (UNCHECKED before health)",
+      "evidence": "engineering/evidence/baseline/prime-list.txt"
+    },
+    "specialist_health": {
+      "command": "python -m core.prime.cli health all",
+      "result": "10/10 AVAILABLE",
+      "evidence": "engineering/evidence/baseline/prime-health.json"
+    },
+    "fingerprints": {
+      "command": "python D:/JARVIS_RELEASE/tools/check_fingerprints.py .",
+      "result": "10/10 match core/prime/approved.py",
+      "evidence": "engineering/evidence/baseline/fingerprints.txt"
+    },
+    "previously_reported_desktop_regressions": {
+      "source": "engineering-evidence/desktop-after.txt (13 failures in test_agent_core, test_prime, test_straight_quick_screen)",
+      "current_status": "Resolved. engineering-evidence/desktop-final.txt recorded 1,285 passed; today's baseline has 1,305 passed and 0 failed."
+    },
+    "known_intermittent": {
+      "test": "tests/test_redesigned_ui.py",
+      "symptom": "0xC0000409 at interpreter exit after its tests pass",
+      "observed_today": true,
+      "runs": "11 isolated runs: 7 clean, 4 died at exit after 9/9 passed"
+    }
+  },
+  "openjarvis_runtime": {
+    "status": "BLOCKED",
+    "reason": "Running its suite requires installing its dependencies (pyproject: ~25 runtime packages plus dev extras); dependency installation was not authorised."
+  },
+  "graphs": {
+    "jarvis_desktop": {
+      "tool": "graphify update (AST only, no model calls)",
+      "nodes": 6499,
+      "edges": 17100,
+      "communities": 197,
+      "top_hubs": [
+        "JarvisLive (108)",
+        "MainWindow (93)",
+        "GestureEngine (68)",
+        "TaskExecutionEngine (56)",
+        "Brain (51)"
+      ]
+    },
+    "openjarvis_src": {
+      "tool": "graphify update (AST only)",
+      "nodes": 12949,
+      "edges": 31306,
+      "communities": 462,
+      "top_hubs": [
+        "EvalRecord (386)",
+        "ToolResult (260)",
+        "ToolSpec (243)",
+        "EventBus (242)",
+        "Message (229)"
+      ]
+    }
+  }
+}
