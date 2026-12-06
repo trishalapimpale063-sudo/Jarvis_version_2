@@ -1,0 +1,45 @@
+STAGE 1 BASELINE (6 Dec 2026, branch stage1/specialist-integrity-ci at 14d44a0, before any change)
+Machine: Windows 11, Python 3.13.14; git core.autocrlf=true.
+
+1. Desktop suite: cd Jarvis_Upgraded && python tools/run_tests.py
+   1418 passed, 1 skipped, 0 failed (exit 0)  -> stage1/baseline-desktop.txt
+   tests/test_prime.py and tests/test_prime_repair.py pass in this working folder (its files match the digests).
+
+2. Each agent's pytest, in its own environment (its .venv if present, else the system Python; pytest from
+   Jarvis_Upgraded/.test-deps)  -> stage1/baseline-agents-pytest.json
+   ATLAS     34 passed
+   ATHENA    41 passed
+   CHRONOS   42 passed, 1 skipped
+   FORGE     28 passed, 4 skipped, 2 FAILED
+             - examples/calculator/test_prices.py::test_subtotal (the deliberately broken example; task 5)
+             - tests/test_engineering.py::Project::test_native_python_fixture
+               cause: collecting examples/calculator compiled the broken prices.py into examples/calculator/__pycache__;
+               the test copies that folder, FORGE's patch keeps size and timestamp (forge/patching.py:95 shutil.copystat),
+               so Python reuses the stale bytecode. Passes once that cache is removed (verified). Task 5 stops the
+               collection that creates the cache. The stale-bytecode behaviour itself is a FORGE defect outside this stage.
+   MUSE      33 passed, 1 skipped
+   NEXUS     114 passed, 7 FAILED (tests/integration/test_cli.py): the CLI prints "->" (U+2192) and crashes with
+             UnicodeEncodeError when its output is redirected under Windows' default cp1252 encoding (known as WP-003).
+   ORACLE    45 passed, 2 skipped, 1 FAILED tests/test_boundaries.py::Documents::test_pdf_unreadable_page_keeps_other_evidence
+             cause: pypdf is installed only in this PC's user site-packages; the test process sees it, the PDF worker is
+             started with "python -I" and does not. Environment artefact, not a product defect.
+   QUANTUM   179 passed
+   SENTINEL  36 passed, 2 skipped
+   TITAN     104 passed
+
+3. Reported problem reproduced (fresh, offline local clones of this repository):
+   - CRLF checkout (autocrlf=true, as on this Windows PC): Package.verify() passes 0 of 10  -> stage1/repro-fresh-clone-verify.txt
+   - LF checkout (as on Linux):                            Package.verify() passes 1 of 10 (only NEXUS), exactly as reported
+                                                            -> stage1/repro-fresh-clone-lf-verify.txt
+   - On the LF clone: tests/test_prime.py + tests/test_prime_repair.py: 31 failed, 6 passed  -> stage1/repro-fresh-clone-test-prime.txt
+     (20 failure messages are "Specialist package differs from the reviewed source"; others follow from it or from the
+     clone having no per-agent .venv: 2 x DEPENDENCY_MISSING).
+
+4. Root cause (measured, differs from the stage's "likely cause"):
+   - There are NO untracked files inside any package folder (Agents/<X>/<agent_id>/); the untracked files sit beside
+     the packages and are not hashed.
+   - The working copy's package files have mixed line endings per file (e.g. ATHENA 13 CRLF + 16 LF, QUANTUM 23 + 39);
+     git normalises them, so a clone has one convention throughout. Fingerprint hashes raw bytes, so every file whose
+     ending differs from the clone's convention changes the digest. For all 10 agents the number of differing files
+     equals the number of files with the other ending exactly; NEXUS's 40 files are all LF, hence it alone matches on
+     Linux. Normalising CRLF to LF before hashing (task 1) fixes this.
