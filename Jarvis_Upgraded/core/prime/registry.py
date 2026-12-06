@@ -79,8 +79,9 @@ class Package:
         """The folder must hold exactly the reviewed, git-tracked files (an extra or missing file is refused, as before),
         and their content must match the reviewed digest."""
         agent = self.manifest.agent_id
-        present = self.files()
-        if tuple(present) != FILES.get(agent) or self.fingerprint(present) != DIGESTS[agent]:
+        approved = FILES.get(agent)
+        # The digest covers only the approved (git-tracked) files, so this equality check is what refuses extras.
+        if approved is None or tuple(self.files()) != approved or self.fingerprint(list(approved)) != DIGESTS[agent]:
             raise ValueError("Specialist package differs from the reviewed source")
 
 
