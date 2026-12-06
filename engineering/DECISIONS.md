@@ -29,7 +29,7 @@ passing runs were not enough evidence, and the cause is not established.
 
 **Update.** Full runs with output capture on aborted at #896 in 4 of 5 runs while the two live-socket revoke tests were present, and in 0 of 6 runs without them. Those tests were replaced with stand-in-socket tests (7 tests in the file; each part of the fix, disabled on its own, fails exactly one test). **A full-suite confirmation run with the replacement tests has NOT been done yet.** That is the first step next session.
 
-**Status.** Mitigated, not yet confirmed. The abort is a native Qt fail-fast inside a test
+**Status.** Confirmed on 6 Dec 2026: with the replacement tests, 3 of 3 full runs with capture on passed (1,330 passed, 1 skipped, 0 failed each). The native Qt mechanism is still unexplained, so the lesson stands: do not hold a live test-server WebSocket open while the server closes it. The abort is a native Qt fail-fast inside a test
 that pumps the Qt event loop (`QTest.qWait`) while earlier tests' windows still exist. It is recorded as an open
 item, not explained away.
 

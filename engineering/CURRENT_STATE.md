@@ -69,7 +69,8 @@ Command, run from `Jarvis_Upgraded`: `python tools/run_tests.py tests -q -p no:r
 - **Checkpoint-4 run 1, on the committed code: 1,330 passed, 1 skipped, 0 failed, exit 0**
   (`evidence/checkpoint-4-run1.txt`). It ran past test #896, which aborted in 4 of 5 runs before the two dashboard
   tests were replaced (ADR-008).
-- Runs 2 and 3 were still running when this checkpoint was pushed; their results follow in a separate commit. A first
+- **Runs 2 and 3 (finished after the push): 1,330 passed, 1 skipped, 0 failed, exit 0, each.** That makes 3 clean
+  full runs out of 3 on the pushed code (`evidence/checkpoint-4-run2.txt`, `checkpoint-4-run3.txt`). A first
   attempt at run 2 was cut off at 54% when the background job was stopped overnight. That was not a test failure: the
   process ended without a crash marker.
 
