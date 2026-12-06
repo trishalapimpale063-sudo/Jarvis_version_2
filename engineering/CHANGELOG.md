@@ -1,5 +1,27 @@
 # Engineering changelog
 
+## 6 Dec 2026 · Stage 1: specialist integrity check and basic CI (branch `stage1/specialist-integrity-ci`)
+
+**Fixed**
+
+- **Specialist digests work on fresh clones** (Windows and Linux). The fingerprint covers the approved, git-tracked
+  file list with text normalised to LF; an extra or missing file is still refused. `approved.py` regenerated with the
+  new `Jarvis_Upgraded/tools/update_digests.py`. See ADR-010.
+- **NEXUS CLI** reads and writes UTF-8, so redirected output no longer crashes on Windows (7 test failures).
+- **FORGE:** pytest collects `tests/` only, never the deliberately broken `examples/calculator`.
+- **MUSE / QUANTUM:** tests that need Pillow or openpyxl skip with a reason when missing. Each package gains a `test`
+  extra.
+- **ORACLE:** the PDF test checks the worker's isolated interpreter before running.
+
+**Added**
+
+- `tests/test_specialist_digests.py`: all 10 verify on a fresh copy of tracked files; the safety properties are
+  mutation-checked.
+- `.github/workflows/ci.yml`: the 10 specialist suites plus the digest check and `ruff` syntax lint, on ubuntu-latest
+  and windows-latest, Python 3.13.
+
+**Recorded for later:** FORGE stale-bytecode bug after same-length patches; MUSE contract test with a wrong peer path.
+
 ## 6 Dec 2026 · WP-007: local-only mode
 
 **Added**

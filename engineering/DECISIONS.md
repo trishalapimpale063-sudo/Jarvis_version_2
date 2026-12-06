@@ -4,6 +4,57 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-010 · Stage 1: specialist fingerprint over the git-tracked list, LF-normalised (6 Dec 2026)
+
+**Problem (reproduced).** On fresh clones, `Package.verify()` passed 0 of 10 specialists (CRLF checkout) and 1 of 10
+(LF checkout, only NEXUS).
+
+**Measured cause.** The stage's "likely cause" was untracked files, but **no package folder held any**. The cause was
+line endings:
+- The working copy's package files had mixed endings per file (for example ATHENA 13 CRLF + 16 LF).
+- Git normalises them on checkout, and the old fingerprint hashed raw bytes.
+- For all ten agents, the number of differing files equalled the number of files with the "other" ending.
+- NEXUS's files were all LF, which is why it alone matched on Linux.
+
+**Decision.**
+
+- **Text vs binary.** Text is hashed with CRLF→LF; binary byte for byte, using git's own test (a NUL byte in the first
+  8000 bytes). `__pycache__` stays excluded.
+- **OS-independent order.** Paths are sorted as POSIX strings, because `WindowsPath` sorts case-insensitively.
+- **What is approved.** `approved.py` now holds `FILES` (each package's `git ls-files` list) next to `DIGESTS`, and the
+  digest covers exactly those files.
+- **Strictness kept.** `verify()` refuses when the folder's file set differs from `FILES`, so an extra or missing file
+  is still refused, as before. Covering only tracked files without this check would have let an injected untracked
+  file go unnoticed, loosening a safety check (rule 5).
+- **The tool.** `tools/update_digests.py` regenerates both from git-tracked files only. It refuses to write when a
+  package folder holds untracked files, and always asks the product repository (`git -C <repo root>`), because NEXUS,
+  QUANTUM and `Jarvis_Upgraded` can hold nested `.git` folders locally.
+- **Fail closed.** If `FILES` is missing (an older `approved.py`), every specialist is refused.
+
+**Evidence.**
+- Fresh clones: 10/10 on both line-ending conventions.
+- `tests/test_specialist_digests.py` (6 tests: fresh copy; CRLF/LF; extra, missing and changed files; sort order)
+  catches each of 3 mutations: no normalisation, no file-set check, case-insensitive sort.
+- NEXUS's digest was unchanged by the new algorithm until its own fix (its files were already LF).
+
+**Digests re-approved in this stage, by owner decision:**
+- all ten (new algorithm);
+- NEXUS (UTF-8 CLI fix);
+- FORGE (`testpaths`);
+- MUSE and QUANTUM (`test` extras).
+
+**Recorded, not fixed (outside Stage 1):**
+
+- **FORGE stale bytecode (owner: fix later).** `forge/patching.py:95` copies the original file's timestamp onto the
+  patched file (`shutil.copystat`). After a same-length fix (for example `+` → `*`), size and timestamp match the
+  cached `.pyc`, so Python can keep running the old code. It showed up as `test_native_python_fixture` failing after
+  pytest had collected `examples/calculator`, and passing once that cache was removed. `testpaths` stops the
+  collection; the product bug remains.
+- **MUSE contract test never runs.** `tests/test_contract.py` looks for its peer file at
+  `Agents\Jarvis_Upgraded\ultimate\visual_spec.py`, a wrong path, so it always skips with that reason.
+
+---
+
 ## ADR-009 · WP-007: local-only mode, redesigned after an independent REJECT (6 Dec 2026)
 
 **Context.** Cloud model calls are spread over about 30 call sites, each with its own client library: requests,

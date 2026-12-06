@@ -96,7 +96,7 @@
       "id": "WP-003",
       "phase": 1,
       "priority": "P0",
-      "status": "BLOCKED (owner approval to re-approve the NEXUS digest)",
+      "status": "VERIFIED (Stage 1)",
       "description": "NEXUS CLI crashes with UnicodeEncodeError when stdout is redirected under default Windows cp1252.",
       "dependencies": [],
       "files": [
@@ -111,7 +111,7 @@
       ],
       "risk": "low (code), integrity-sensitive (digest)",
       "rollback": "restore the previous __main__.py and digest",
-      "evidence": "engineering/evidence/baseline/specialist-suites.json: NEXUS 4 failures, 3 errors; passes with PYTHONIOENCODING=utf-8."
+      "evidence": "engineering/evidence/baseline/specialist-suites.json: NEXUS 4 failures, 3 errors; passes with PYTHONIOENCODING=utf-8. Fixed in Stage 1 by owner decision: nexus/__main__.py reconfigures stdio to UTF-8; NEXUS pytest 115 passed with default Windows encoding; digest re-approved via tools/update_digests.py."
     },
     {
       "id": "WP-008",
@@ -437,6 +437,42 @@
       "risk": "low",
       "rollback": "revert",
       "evidence": "engineering/DECISIONS.md ADR-009"
+    },
+    {
+      "id": "WP-020",
+      "phase": 1,
+      "priority": "P1",
+      "status": "PLANNED (owner: fix later)",
+      "description": "FORGE patching copies the original file's timestamp (forge/patching.py:95, shutil.copystat); after a same-length fix Python can reuse the stale __pycache__ bytecode and keep running the old code.",
+      "dependencies": [],
+      "files": [
+        "Agents/FORGE/forge/patching.py"
+      ],
+      "expected_outcome": "A patched file never runs stale bytecode (new mtime, or invalidate the cache).",
+      "acceptance_tests": [
+        "copy a project with a __pycache__ of the broken file, apply a same-length patch, run it isolated: the fixed behaviour runs"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "engineering/evidence/stage1-baseline.txt section 2; DECISIONS.md ADR-010"
+    },
+    {
+      "id": "WP-021",
+      "phase": 1,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "MUSE tests/test_contract.py looks for its peer at Agents/Jarvis_Upgraded/ultimate/visual_spec.py (wrong path), so the contract test always skips and never runs.",
+      "dependencies": [],
+      "files": [
+        "Agents/MUSE/tests/test_contract.py"
+      ],
+      "expected_outcome": "The contract test finds Jarvis_Upgraded/ultimate/visual_spec.py when present and runs.",
+      "acceptance_tests": [
+        "MUSE suite: the contract test runs in a full checkout"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "pytest -rs skip reason"
     }
   ]
 }
