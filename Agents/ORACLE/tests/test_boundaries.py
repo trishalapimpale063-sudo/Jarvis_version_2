@@ -8,6 +8,14 @@ from pathlib import Path
 from unittest.mock import AsyncMock, patch
 
 from helpers import host, request, run
+
+
+def _isolated_can_import(module):
+    """oracle.reader_worker parses PDFs in 'sys.executable -I', which ignores the user site-packages, so a package the
+    test process can import may still be missing for the worker. Ask that same interpreter."""
+    import subprocess
+    import sys
+    return subprocess.run([sys.executable, "-I", "-c", f"import {module}"], capture_output=True).returncode == 0
 from oracle.documents import parse, snapshots
 from oracle.network import (
     destination,
@@ -87,6 +95,9 @@ class Documents(unittest.TestCase):
             from pypdf.generic import DecodedStreamObject, DictionaryObject, NameObject
         except ImportError:
             self.skipTest("Optional pypdf unavailable.")
+        if not _isolated_can_import("pypdf"):
+            self.skipTest("pypdf is not visible to the PDF worker, which runs 'python -I' (no user site-packages); "
+                          "install it into this environment: pip install -e .[pdf]")
         w = PdfWriter()
         p = w.add_blank_page(300, 400)
         font = DictionaryObject(
