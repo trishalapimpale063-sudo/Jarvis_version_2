@@ -1,5 +1,29 @@
 # Engineering changelog
 
+## 9 Dec 2026 · LLM Council in JARVIS; HackerRank Orchestrate preparation (branch `feature/llm-council`)
+
+**Added (LLM Council, ADR-013)**
+
+- **How it works:** several AI models answer your question on their own, rank each other's anonymous answers, and a chairman writes one answer that keeps the disagreements visible.
+- **Members:**
+  - cloud: each provider you have a key for (today OpenAI, Gemini and DeepSeek), each pinned to itself;
+  - local-only mode: Ollama models only.
+- **What is sent:** only the question.
+- **Ways in:**
+  - type **"ask the council: …"** (add "quick" to skip the review);
+  - say it to voice;
+  - open **Ultimate → LLM Council**, which shows who receives the question and how many model calls it makes before you ask.
+- `llm_router.chat(only=…)` keeps a turn on one provider. Existing callers are unchanged.
+
+**Added (competition preparation, ADR-014)**
+
+- `engineering/ORCHESTRATE.md` and `orchestrate_ledger.json`: the official sources read on 9 Dec, the rules, the unknowns, gates G0–G9 and the event-day runbook.
+- `competition/orchestrate_check.py`: pre-upload checks for the code ZIP, the output and the transcript. Preparation tooling, never part of a submission.
+
+**Tests:** `tests/test_council.py` (66), `tests/test_council_hardening.py` (26) and `competition/tests/test_orchestrate_check.py` (39), with no network, keys or models. 44 + 15 mutants were checked. Full desktop suite: 1,601 passed, 1 skipped, 0 failed.
+
+**Review.** An independent review of the council found 4 must-fix and 10 should-fix defects. All are fixed, and none reached a commit. See ADR-013.
+
 ## 9 Dec 2026 · Ultimate made useful, specialist routing measured (branch `feature/ultimate-real-use`)
 
 **Changed (Ultimate)**

@@ -38,7 +38,7 @@ _TIMEOUTS = {
     "task_executor": 600.0, "dev_agent": 600.0, "code_helper": 300.0, "code_workspace": 300.0, "file_processor": 300.0,
     "flight_finder": 240.0, "game_updater": 600.0, "screen_process": 90.0, "system_status": 30.0, "ui_task": 300.0,
     "play_media": 150.0, "search_files": 150.0, "open_found_file": 40.0, "answer_question": 240.0, "browser_control": 180.0,
-    "desktop_skill": 300.0,
+    "desktop_skill": 300.0, "llm_council": 240.0,
 }
 DEFAULT_TIMEOUT = 120.0
 

@@ -779,9 +779,12 @@ def _call(provider, model, messages, tools, stream_cb, tier, hard, cancel, timeo
 @_within_budget
 def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "fast",
          hard: bool = False, need_vision: bool = False, stream_cb: Optional[Callable[[str], None]] = None,
-         prefer=None, cancel: threading.Event | None = None, timeout: float = 90.0, task: str | None = None) -> LLMResult:
+         prefer=None, cancel: threading.Event | None = None, timeout: float = 90.0, task: str | None = None,
+         only: str | None = None) -> LLMResult:
     """Run one model turn. `tools` are Gemini-style declarations (uppercase types); they are
-    converted per provider. `task` names the kind of job (see TASK_PROFILES). Raises LLMError when every provider failed."""
+    converted per provider. `task` names the kind of job (see TASK_PROFILES). Raises LLMError when every provider failed.
+    `only` keeps the turn on that one provider, with no fallback to another and no effect on which provider normal
+    turns stick to (an LLM Council member must be the model it claims to be)."""
     from core import egress
     if egress.blocks_cloud():          # refused before any provider is tried; the audit hook backs this up
         raise LocalOnlyError("Local-only mode is on, so cloud AI providers are switched off. Local tools still work; "
@@ -797,10 +800,14 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
     if pinned_provider:
         prefer = [pinned_provider] + [p for p in (prefer or []) if p != pinned_provider]
     order = provider_order(hard, need_vision, prefer)
+    if only:
+        order = [p for p in order if p == only]
+        if not order:
+            raise NoProviderError(f"{only} has no usable key right now.", "auth", provider=only)
     # Stay with the provider that just worked instead of starting from the top of the list on every turn.
     sticky_key = (hard, need_vision)
     held = _sticky.get(sticky_key)
-    if held and not prefer and not cfg.get_brain_priority() and held[0] in order and time.monotonic() - held[1] < STICKY_SECONDS:
+    if held and not prefer and not only and not cfg.get_brain_priority() and held[0] in order and time.monotonic() - held[1] < STICKY_SECONDS:
         order = [held[0]] + [p for p in order if p != held[0]]
     if not order:
         if need_vision:
@@ -848,7 +855,8 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                     raise LLMError("cancelled", "cancelled")
                 if not res.text and not res.tool_calls:
                     raise LLMError(f"{prov}/{model} returned an empty answer", "server", provider=prov)
-                _sticky[sticky_key] = (prov, time.monotonic())
+                if not only:
+                    _sticky[sticky_key] = (prov, time.monotonic())
                 return res
             except LLMError as e:
                 if e.kind in {"cancelled","deadline"}:
@@ -857,6 +865,12 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                     stream_cb(RESET)
                 problems.append(f"{prov}/{model}: {e.kind} — {str(e)[:140]}")
                 print(f"[LLM] {problems[-1]}")
+                if only and e.kind not in ("auth", "model", "quota"):
+                    # A council turn's tight time limit must not put normal chat's models in cooldown: try the same
+                    # provider's next Gemini model (limits are per model there), record nothing.
+                    if prov == "gemini":
+                        continue
+                    break
                 if e.kind == "model":
                     _model_cooldown(prov, model, 24 * 3600)
                     continue                                  # try the next model of the same provider

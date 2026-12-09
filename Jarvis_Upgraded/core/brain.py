@@ -384,6 +384,9 @@ class Brain:
                 from core.prime.router import discussing_project
                 discussion = discussing_project(text)
                 routed = None if quick or specialist or discussion else (route_command(text) if source == "chat" else None)
+                if discussion and not (quick or specialist) and source == "chat":
+                    from core.command_router import council_match
+                    routed = council_match(text)       # "ask the AI council whether to build a dashboard" asks the council
                 if routed and source == "chat":
                     from core.prime.router import RUN_ANALYSIS
                     if RUN_ANALYSIS.match(text):

@@ -131,6 +131,7 @@ class Panel(QObject):
         menu = QMenu(button)
         for title, callback in (
             ("Experience settings", self.settings), ("Visual Intelligence Hub", self.visuals),
+            ("LLM Council", self.council),
             ("Agents", self.agents),
             ("Your World", self.world), ("Notes & reminders", self.notes),
             ("Desktop Copilot & documents", self.copilot), ("Anywhere setup & status", self.anywhere),
@@ -542,6 +543,10 @@ class Panel(QObject):
         dialog.raise_()
         dialog.activateWindow()
         return dialog
+
+    def council(self):
+        from .council_window import CouncilWindow
+        self.dialog("council", CouncilWindow).refresh()
 
     def visuals(self):
         from .visuals import VisualHub
