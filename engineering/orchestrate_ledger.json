@@ -235,7 +235,7 @@
    "jarvis": "D:/JARVIS_RELEASE/package_release.py --profile lite",
    "gap": "none",
    "task": "",
-   "acceptance": "Measured 13,013,392 B, all checks pass",
+   "acceptance": "Measured 13,058,789 B at 35e7f8d (9 Dec 2026), all checks pass",
    "evidence": "ORCHESTRATE.md §7",
    "status": "VERIFIED",
    "owner": "agent"

@@ -96,6 +96,7 @@ These are recommendations for the participant, who decides.
 - **Owner's report:** about 32 MB. **Measured on 9 Dec 2026:**
   - The full source archive (`package_release.py --profile lite`, built outside `D:\JARVIS_RELEASE`) is **13,013,392 B compressed**, 32,495,356 B uncompressed, 1,084 files. The "32 MB" most likely refers to the uncompressed size.
   - All checks pass, including the 10 specialist fingerprints on the staged copy.
+- **Re-measured after the LLM Council and this tooling** (`35e7f8d`): **13,058,789 B**, 1,094 files, all checks passed.
 - **Full source limits:** maximum 50,000,000 B; target ≤ 45,000,000 B.
 - **Submission limits:** official limit 50 MB per file; target ≤ 40,000,000 B.
 

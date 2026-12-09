@@ -33,7 +33,7 @@ The nested desktop repository (`Jarvis_Upgraded/.git`, `Jarvis_version_01`) has 
 | `tests/test_council.py` and `tests/test_council_hardening.py` | 92 passed; 44 mutants checked |
 | `competition/tests` (`PYTHONPATH=Jarvis_Upgraded/.test-deps python -m pytest competition/tests`) | 39 passed; 15 gates mutation-checked |
 | `tools/ultimate_ui_check.py` | 19/19 |
-| Full source archive (`package_release.py --profile lite`, built in a scratch folder) | 13,013,392 B on `feature/ultimate-real-use`; re-measured at each commit |
+| Full source archive (`package_release.py --profile lite`, built in a scratch folder) | **13,058,789 B**, 1,094 files, all checks passed, on `feature/llm-council` at `35e7f8d` (SHA-256 `f874d59e…bdadd`) |
 
 ## Known issues
 
