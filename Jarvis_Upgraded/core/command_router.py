@@ -13,6 +13,29 @@ from __future__ import annotations
 import re
 
 _PRE = r"^(?:(?:hey|ok|okay)\s+)?(?:jarvis[,.\s]+)?(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?"
+# The LLM Council (core/council.py, ADR-013) only when it is clearly meant: "ask the LLM (or AI) council …",
+# "ask the quick council …", or "ask the council: …" with a colon. "Ask the council for planning permission",
+# "ask my council about the bins" and "council-tax" are local government, not this.
+_COUNCIL = re.compile(
+    _PRE + r"(?:ask|consult|convene)\s+(?:the\s+|an?\s+)?"
+    r"(?:(?P<quick>quick\s+)?(?:llm|ai|model)\s+council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
+    r"|(?P<quick2>quick\s+)council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
+    r"|council\s*:\s*)(?P<q>\S.*)$", re.I | re.S)
+
+
+def council_match(text: str):
+    """("llm_council", args) when the text asks the LLM Council, with the question exactly as typed (line breaks and
+    indentation kept); otherwise None."""
+    match = _COUNCIL.match((text or "").strip())
+    if not match:
+        return None
+    question = match.group("q").strip()
+    if len(question.split()) < 2 and "?" not in question:        # "ask the council about" is not a question
+        return None
+    args = {"question": question}
+    if match.group("quick") or match.group("quick2"):
+        args["quick"] = True
+    return "llm_council", args
 _FILLER_TAIL = re.compile(r"\s+(?:song|songs|music|track|video|videos)$", re.I)
 
 _WHERE = {"chrome": "chrome", "google chrome": "chrome", "edge": "edge", "microsoft edge": "edge",
@@ -519,6 +542,9 @@ def _route_learned(t: str):
 
 
 def route(text: str):
+    council = council_match(text)                # before the length limit: a council question may be long
+    if council:
+        return council
     t = _norm(text)
     if not t or len(t) > 300:
         return None

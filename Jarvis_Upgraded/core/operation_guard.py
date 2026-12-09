@@ -12,6 +12,11 @@ def cancelled():
     return bool(event and event.is_set())
 
 
+def stop_event():
+    """The Stop event of the tool run on this thread (None outside one), for tools that wait on long work."""
+    return _stop.get()
+
+
 @contextmanager
 def interruptible(event):
     marker = _stop.set(event)

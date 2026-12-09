@@ -4,6 +4,99 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-014 · HackerRank Orchestrate: JARVIS is the workbench, not the submission (9 Dec 2026)
+
+**Evidence.** The official sources were read on 9 Dec 2026 (`ORCHESTRATE.md` §1). The December page's FAQ says:
+
+- the problem "needs an agent built from scratch";
+- the submission "must be your own work";
+- two substantially similar ZIPs are **both** disqualified.
+
+No source states whether personal pre-existing code may be reused.
+
+**Decisions:**
+
+- **D1.** The submission is written during the event, in its own folder, and contains no copied JARVIS code unless HackerRank confirms otherwise.
+  - JARVIS serves as the workbench: the coding conversation with its skills, a pre-upload checker, practice and interview preparation.
+  - A draft clarification question is in `ORCHESTRATE.md` §4 for the participant to send if they wish. Nothing has been sent.
+- **D2.** The example spec in `D:\JARVIS_RELEASE\challenge.example.json` copies `Agents/NEXUS/*` into the submission. It conflicts with D1 and must not be used.
+- **D3.** The first reusable capability is `competition/orchestrate_check.py`. It checks the three upload files against the published rules and the problem's own output contract, and is **outside** every submission.
+  - It refuses virtual environments, caches, build output, `.env` files, secret-looking values (reported by kind and line, never the value) and provided data files. Data files are found by content, with line endings normalised, so a re-saved copy is still found.
+  - It reconciles output IDs against the input, and checks the allowed values and required fields.
+
+**Rejected:**
+
+- Pre-building a challenge pipeline (ingestion, agent loop, prompt templates) for reuse in the submission. That conflicts with "built from scratch" and raises the similarity risk.
+- Eleven separate `ORCHESTRATE_*.md` files. The directive (§39.3) asks for one canonical ledger: `ORCHESTRATE.md` plus `orchestrate_ledger.json`.
+
+**Verification:** 39 tests on synthetic files. All 15 gates were mutation-checked: each one disabled makes a test fail. The checker has not been independently reviewed yet.
+
+---
+
+## ADR-013 · LLM Council inside JARVIS (9 Dec 2026)
+
+**Request.** The owner asked to "integrate the LLM council in my project" (9 Dec 2026). The method is karpathy/llm-council: first answers, then anonymous peer review, then a chairman. It is re-implemented in `core/council.py`; no code was copied. The developer skill (Claude subagents) is unchanged and separate.
+
+**Decisions:**
+
+- **Members**
+  - **Cloud:** one seat per provider with a usable key, in the owner's order for hard questions, at most 4. Today that is OpenAI, Gemini and DeepSeek.
+  - Each member is pinned with the new `llm_router.chat(only=…)`. There is no fallback to another provider, so a member is always the model it claims to be, and the provider normal chat sticks to is not affected.
+  - **Local:** Ollama models on loopback fill seats when there are fewer than two cloud members. They are the only members in local-only mode.
+- **What is sent:** only the question. No memory, files or chat history.
+- **Anonymity:**
+  - Labels are shuffled, so no label means a fixed provider.
+  - Reviewers never see member names or model names.
+  - Frame lines an answer tries to forge are removed.
+  - Answers and reviews are presented as material, not instructions.
+- **Rankings:** only complete rankings count, and the last `FINAL RANKING` wins.
+- **Chairman:** the owner's first-choice member chairs, with the others standing in if it fails. If nobody can chair, the best-ranked answer stands, with a note saying so.
+- **Budget:** 200 s overall. Peer review is skipped with a note when time is short. The tool time limit is 240 s for voice and chat.
+- **Ways in:**
+  - typed "ask the council: …" (`core/command_router.py`; it ignores council tax, city councils and council meetings);
+  - voice, through the `llm_council` tool (level 1: it only answers);
+  - the Ultimate **LLM Council** window. It shows which providers receive the question and how many model calls it makes before you ask, and a one-member "council" is labelled as a single answer.
+
+**Rejected:**
+
+- Using `prefer=`: it falls back silently, so two seats could be the same model.
+- Sending JARVIS's memory for better answers: that is a privacy cost the owner didn't ask for.
+- Letting the best-ranked member chair: predictability, and the owner's chosen model, come first.
+
+**Independent review** (read-only reviewer agent) found 4 must-fix and 10 should-fix defects. All are fixed and tested.
+
+**Must fix:**
+
+- A stopped council could still show its answer. My own test asserted this.
+- Stop in chat or voice did not reach the council.
+- Rankings were misread after characters such as "ß", which grow when uppercased.
+- The typed rule flattened multi-line questions.
+
+**Should fix:**
+
+- Frames could be forged. They now carry a random marker per stage.
+- Answers could name their author. They are now anonymised and members are told not to.
+- The typed rule caught local-government phrases. It now needs "LLM/AI council", "quick council" or "council:".
+- Council timeouts put normal chat's models into cooldown. Pinned turns now record only key, model and quota facts.
+- A slow member could starve the chairman. Stage 1 is capped at 75 s, with a 20 s grace once two members have answered.
+- Stop now takes effect within about 0.2 s.
+- Local seats exclude embedding models, run one at a time, and get shortened prompts.
+- Voice:
+  - it now sends the owner's own words;
+  - it is no longer refused when a question mentions building;
+  - it has a Stop event.
+- The window no longer shows an old answer under a new question, and it loads no resources.
+- Self-healing never repeats a council run.
+
+**Verification:**
+
+- `tests/test_council.py` (66 tests) and `tests/test_council_hardening.py` (26) use stand-in members and providers only.
+- **Mutation checks:** 44 mutants; every safeguard fails a test when disabled. Two are deliberate double layers, caught when removed together: the Stop check after the chairman's reply alongside the final one, and the `(?!-)` guard alongside the separator set.
+- Full desktop suite: **1,601 passed, 1 skipped, 0 failed**. `ultimate_ui_check` passes 19 of 19.
+- **Not run:** a real council question against the paid providers. That needs the owner's OK, since it makes at least 7 model calls.
+
+---
+
 ## ADR-012 · Ultimate made useful day to day (9 Dec 2026)
 
 **Owner's choices** (asked 9 Dec 2026):

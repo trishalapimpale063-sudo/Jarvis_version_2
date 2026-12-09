@@ -537,6 +537,67 @@
       "risk": "medium",
       "rollback": "revert",
       "evidence": "engineering/evidence/routing/after.json"
+    },
+    {
+      "id": "WP-025",
+      "phase": 2,
+      "priority": "P2",
+      "status": "DONE",
+      "description": "LLM Council inside JARVIS: members answer on their own, review anonymously, a chairman writes the answer. Cloud members pinned per provider (chat(only=)); local-only uses Ollama only; only the question is sent. Typed, voice and Ultimate window entry points.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/core/council.py",
+        "Jarvis_Upgraded/actions/llm_council.py",
+        "Jarvis_Upgraded/ultimate/council_window.py",
+        "Jarvis_Upgraded/core/llm_router.py",
+        "Jarvis_Upgraded/core/command_router.py"
+      ],
+      "expected_outcome": "A cross-checked answer from several models, with no cloud call in local-only mode and no de-anonymisation.",
+      "acceptance_tests": [
+        "Jarvis_Upgraded/tests/test_council.py",
+        "tools/ultimate_ui_check.py 19/19"
+      ],
+      "risk": "medium",
+      "rollback": "revert the branch; chat(only=) defaults to None",
+      "evidence": "ADR-013"
+    },
+    {
+      "id": "WP-026",
+      "phase": 2,
+      "priority": "P3",
+      "status": "PLANNED",
+      "description": "One live LLM Council run on a real question with the owner's providers (7 model calls), to measure latency and check the chairman's output format on real models.",
+      "dependencies": [
+        "WP-025"
+      ],
+      "files": [],
+      "expected_outcome": "Recorded latency, calls and a readable answer; any parsing problem fixed.",
+      "acceptance_tests": [
+        "Manual run from Ultimate → LLM Council, result saved to engineering/evidence/"
+      ],
+      "risk": "low",
+      "rollback": "n/a",
+      "evidence": "Needs the owner's approval (paid calls)."
+    },
+    {
+      "id": "WP-027",
+      "phase": 2,
+      "priority": "P1",
+      "status": "IMPLEMENTED",
+      "description": "HackerRank Orchestrate preparation: official sources read, canonical ledger, pre-upload checker for the three files (outside any submission).",
+      "dependencies": [],
+      "files": [
+        "engineering/ORCHESTRATE.md",
+        "engineering/orchestrate_ledger.json",
+        "competition/orchestrate_check.py"
+      ],
+      "expected_outcome": "Rules and unknowns recorded; the three files can be checked before upload.",
+      "acceptance_tests": [
+        "competition/tests/test_orchestrate_check.py"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "ADR-014; not independently reviewed yet"
     }
   ]
 }

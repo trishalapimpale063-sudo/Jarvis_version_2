@@ -164,7 +164,7 @@ _TOOL_TIMEOUTS = {
     "task_executor": 600.0, "dev_agent": 600.0, "code_helper": 300.0, "file_processor": 300.0,
     "flight_finder": 240.0, "game_updater": 600.0, "screen_process": 90.0, "system_status": 30.0,
     "ui_task": 300.0, "play_media": 150.0, "search_files": 150.0, "open_found_file": 40.0, "answer_question": 240.0,
-    "desktop_skill": 300.0,
+    "desktop_skill": 300.0, "llm_council": 240.0,
 }
 
 
@@ -1496,7 +1496,7 @@ class JarvisLive:
             if error:
                 return types.FunctionResponse(id=fc.id, name=name, response={"result": "Invalid tool call. " + error, "status": "failed"})
         question = getattr(self, "_prime_voice_question", "")
-        if question and discussing_project(question) and name != "consult_specialists":
+        if question and discussing_project(question) and name not in ("consult_specialists", "llm_council"):
             return types.FunctionResponse(id=fc.id, name=name, response={"result": "Answer the project question in words.", "status": "needs_input"})
 
         print(f"[JARVIS] 🔧 {name}")
@@ -1650,6 +1650,26 @@ class JarvisLive:
                     _os._exit(0)
                 asyncio.create_task(_do_shutdown())
 
+            elif name == "llm_council" and self._action_registry.has(name):
+                # The owner's own words, not the voice model's paraphrase; Stop and barge-in end the council.
+                from core.council import spoken_question
+                from core.operation_guard import interruptible
+                own = spoken_question(getattr(self, "_prime_voice_question", ""))
+                if own:
+                    args = {**args, "question": own}
+                cancel = threading.Event()
+                self._prime_voice_cancel = cancel
+                _ctx = {"player": self.ui, "speak": self.speak, "response": None, "session_memory": None}
+
+                def _council():
+                    with interruptible(cancel):
+                        return self._action_registry.run(name, args, _ctx)
+                try:
+                    r = await loop.run_in_executor(None, _council)
+                finally:
+                    cancel.set()
+                    self._prime_voice_cancel = None
+                result = r or "Done."
             elif self._action_registry.has(name):
                 # file_processor: fall back to the currently-uploaded file when none is given
                 if name == "file_processor" and not args.get("file_path") and self.ui.current_file:
