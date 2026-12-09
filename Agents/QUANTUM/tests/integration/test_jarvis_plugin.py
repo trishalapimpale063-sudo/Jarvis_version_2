@@ -12,6 +12,8 @@ from pathlib import Path
 from ..helpers import EXAMPLES, ROOT
 
 PLUGIN = ROOT / "integrations" / "jarvis" / "quantum_analysis.py"
+# The JARVIS desktop plugin runs QUANTUM from its own Windows virtual environment, which its installer creates.
+VENV_PYTHON = ROOT / ".venv" / "Scripts" / "python.exe"
 INSTALLED = ROOT.parents[1] / "Jarvis_Upgraded" / "plugins" / "quantum_analysis.py"   # <ecosystem>\Agents\QUANTUM -> <ecosystem>
 
 
@@ -61,15 +63,30 @@ class JarvisPluginTests(unittest.TestCase):
         self.assertEqual((parsed.agent_id, parsed.context["dataset"], parsed.context["mode"], parsed.max_model_calls), ("quantum", "x.csv", "train", 0))
         self.assertNotIn("mode", self.mod.build_request("q", None, "", "delete_everything", 100)["context"])
 
+    def needs_installed_quantum(self):
+        if not VENV_PYTHON.is_file():
+            self.skipTest("needs QUANTUM's virtual environment (.venv\\Scripts\\python.exe), which the installer "
+                          "creates; a fresh checkout or CI has none")
+
     def test_live_round_trip_and_rendering(self):
+        self.needs_installed_quantum()
         ui = UI()
         out = self.mod.run({"question": "What is the median revenue?", "file_path": str(EXAMPLES / "sales_synthetic.csv")}, player=ui)
         self.assertIn("median 965.685", out)
         self.assertTrue(ui.panels and ui.panels[0][1].startswith("Status: completed"))
         self.assertTrue(list(self.reports.glob("*.md")))
 
-    def test_spoken_errors(self):
+    def test_a_missing_data_file_is_spoken(self):
+        self.needs_installed_quantum()
         self.assertIn("could not find", self.mod.run({"question": "x", "file_path": r"C:\nope\none.csv"}))
+
+    def test_a_missing_installation_is_spoken(self):
+        mod = load()
+        mod._settings = lambda: {"quantum_dir": str(self.reports / "nowhere"), "allow_training": True,
+                                 "report_dir": str(self.reports), "max_seconds": "110"}
+        self.assertIn("QUANTUM is not installed at", mod.run({"question": "x"}))
+
+    def test_spoken_errors(self):
         self.assertIn("what would you like", self.mod.run({"question": " "}).lower())
         blocked = {"status": "blocked", "summary": "Blocked: x", "errors": [{"code": "permission_denied", "message": "model_trainer: The host permission model_training required by model_trainer is missing."}],
                    "findings": [], "calculations": [], "suggested_next_steps": []}
