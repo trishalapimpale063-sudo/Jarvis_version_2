@@ -12,7 +12,7 @@ from PyQt6.QtWidgets import (QDialog, QFileDialog, QGraphicsScene, QGraphicsView
                              QLineEdit, QPlainTextEdit, QPushButton, QSplitter, QVBoxLayout)
 from core.presentation import task_snapshot
 from .panel import STYLE, plain
-from .visual_spec import EXAMPLE, Visual
+from .visual_spec import EXAMPLE, Visual, from_text
 
 
 class GraphView(QGraphicsView):
@@ -24,7 +24,7 @@ class GraphView(QGraphicsView):
 
 
 class VisualHub(QDialog):
-    generated = pyqtSignal(str, str)
+    generated = pyqtSignal(str, str, int)
 
     def __init__(self, parent=None):
         super().__init__(parent)
@@ -35,13 +35,18 @@ class VisualHub(QDialog):
         row = QHBoxLayout()
         self.ask = QLineEdit()
         self.ask.setMaxLength(1500)
-        self.ask.setPlaceholderText("Describe a diagram or chart to generate")
+        self.ask.setPlaceholderText("Plan -> Build -> Ship   ·   Jan: 4, Feb: 7   ·   or describe a visual for AI")
+        self.ask.returnPressed.connect(self.draw_local)
         row.addWidget(self.ask, 1)
+        self.local_button = QPushButton("Draw locally")
+        self.local_button.clicked.connect(self.draw_local)
+        row.addWidget(self.local_button)
         self.generate_button = QPushButton("Generate with AI")
         self.generate_button.clicked.connect(self.generate)
         row.addWidget(self.generate_button)
         lay.addLayout(row)
-        lay.addWidget(plain("Generating sends this prompt to your configured model. Edit the JSON to make changes locally."))
+        lay.addWidget(plain("Draw locally works offline and sends nothing. Generate with AI sends this prompt to your "
+                            "configured model. Edit the JSON to make changes locally."))
         split = QSplitter()
         self.editor = QPlainTextEdit(json.dumps(EXAMPLE, indent=2))
         split.addWidget(self.editor)
@@ -64,6 +69,7 @@ class VisualHub(QDialog):
         self.status = plain()
         self.status.setWordWrap(True)
         lay.addWidget(self.status)
+        self.request = 0          # a newer local drawing makes a slower AI or folder-map result stale
         self.generated.connect(self.generated_result)
         self.render_edit()
 
@@ -137,6 +143,16 @@ class VisualHub(QDialog):
             title = self._item(label, x - 68, y - 19, width=137, size=10)
             title.setY(y - title.boundingRect().height() / 2)
 
+    def draw_local(self):
+        self.request += 1
+        try:
+            data = from_text(self.ask.text())
+        except ValueError as exc:
+            self.status.setText(str(exc))
+            return
+        self.editor.setPlainText(json.dumps(data, indent=2))
+        self.render_edit()
+
     def generate(self):
         prompt = self.ask.text().strip()
         if not prompt:
@@ -144,6 +160,8 @@ class VisualHub(QDialog):
             return
         self.generate_button.setEnabled(False)
         self.status.setText("Generating a visual with your configured model…")
+        self.request += 1
+        token = self.request
 
         def run():
             try:
@@ -154,13 +172,16 @@ class VisualHub(QDialog):
                 result = llm_router.chat([{"role": "system", "content": system}, {"role": "user", "content": prompt}])
                 raw = (result.text or "").strip().removeprefix("```json").removesuffix("```").strip()
                 Visual.parse(raw)
-                self.generated.emit(raw, "")
+                self.generated.emit(raw, "", token)
             except Exception:
-                self.generated.emit("", "No valid visual returned. Try a shorter prompt or check your model connection.")
+                self.generated.emit("", "No valid visual returned. Try a shorter prompt or check your model connection, "
+                                        "or press Draw locally for steps, lists and simple charts without AI.", token)
         Thread(target=run, daemon=True, name="ultimate-visual").start()
 
-    def generated_result(self, raw, error):
+    def generated_result(self, raw, error, token):
         self.generate_button.setEnabled(True)
+        if token != self.request:
+            return
         if error and error != "local":
             self.status.setText(error)
             return
@@ -174,6 +195,7 @@ class VisualHub(QDialog):
         if not task:
             self.status.setText("No task workflow has run in this session yet.")
             return
+        self.request += 1
         data = {"kind": "chart", "title": task.goal[:100] or "Workflow progress",
                 "labels": ["Succeeded", "Other steps"], "values": [task.finished, task.total - task.finished],
                 "explanation": f"Task state: {task.status.replace('_', ' ').lower()}. Other steps may be pending, skipped or failed."}
@@ -187,12 +209,14 @@ class VisualHub(QDialog):
         if not self.generate_button.isEnabled():
             return
         self.generate_button.setEnabled(False)
+        self.request += 1
+        token = self.request
         def run():
             try:
                 data = project_visual(Path(path))
-                self.generated.emit(json.dumps(data, indent=2), "local")
+                self.generated.emit(json.dumps(data, indent=2), "local", token)
             except (OSError, ValueError) as ex:
-                self.generated.emit("", str(ex))
+                self.generated.emit("", str(ex), token)
         Thread(target=run, daemon=True, name="ultimate-project-map").start()
 
     def export(self):

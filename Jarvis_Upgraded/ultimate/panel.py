@@ -9,7 +9,7 @@ from PyQt6.QtCore import QEvent, QObject, Qt, QTimer
 from PyQt6.QtGui import QAction, QDesktopServices
 from PyQt6.QtCore import QUrl
 from PyQt6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
-                             QLabel, QMenu, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QWidget)
+                             QLabel, QLineEdit, QMenu, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QWidget)
 
 from core.emotion import chip
 from core.presentation import Presentation, task_snapshot
@@ -133,10 +133,15 @@ class Panel(QObject):
             ("Experience settings", self.settings), ("Visual Intelligence Hub", self.visuals),
             ("Agents", self.agents),
             ("Your World", self.world), ("Notes & reminders", self.notes),
-            ("Desktop Copilot & documents", self.copilot), ("Save a desktop background", self.wallpaper), ("Anywhere setup & status", self.anywhere),
-            ("All settings & integrations", window._open_settings_hub), ("Performance & privacy", self.diagnostics), ("Take the tour", self.tour),
+            ("Desktop Copilot & documents", self.copilot), ("Anywhere setup & status", self.anywhere),
+            ("All settings & integrations", window._open_settings_hub),
         ):
             menu.addAction(QAction(title, menu, triggered=callback))
+        # Rarely used items stay one click deeper (owner's choice, 9 Dec 2026); nothing was removed.
+        more = menu.addMenu("More")
+        for title, callback in (("Save a desktop background", self.wallpaper), ("Performance & privacy", self.diagnostics),
+                                ("Take the tour", self.tour)):
+            more.addAction(QAction(title, more, triggered=callback))
         button.setMenu(menu)
         window.installEventFilter(self)
         container.installEventFilter(self)
@@ -497,11 +502,17 @@ class Panel(QObject):
             choices[field] = combo.currentText
         for field, text in (("background", "Show atmospheric background"), ("floating", "Show assistant when minimized"),
                             ("topmost", "Keep floating assistant on top"), ("push_to_talk", "Enable hold-to-talk voice"),
-                            ("briefing", "Enable local daily briefing")):
+                            ("world_dashboard", "Show the Your World dashboard")):
             check = QCheckBox(text)
             check.setChecked(getattr(base, field))
             layout.addRow(check)
             choices[field] = check.isChecked
+        from .preferences import city
+        weather_city = QLineEdit(base.weather_city)
+        weather_city.setMaxLength(60)
+        weather_city.setPlaceholderText("Optional, e.g. Lisbon")
+        layout.addRow("Weather city", weather_city)
+        choices["weather_city"] = lambda: city(weather_city.text())
         hint = plain("Hold-to-talk pauses continuous desktop listening and wake-word capture. The shortcut is reserved while enabled. Voice uses a new answer style the next time it reconnects. Use All settings for voice, audio devices, models, memory and integrations.")
         hint.setWordWrap(True)
         layout.addRow(hint)
@@ -542,7 +553,10 @@ class Panel(QObject):
 
     def world(self):
         from .productivity import World
-        self.dialog("world", World).refresh(self.prefs.briefing)
+        self.dialog("world", lambda parent: World(parent, status=lambda: (self.state.connection, self.state.muted),
+                                                  city=lambda: self.prefs.weather_city,
+                                                  enabled=lambda: self.prefs.world_dashboard)
+                    ).refresh(self.prefs.world_dashboard)
 
     def notes(self):
         from .productivity import Notes
@@ -558,14 +572,31 @@ class Panel(QObject):
         if world:
             world.cached = (None, [])
             if world.isVisible():
-                world.refresh(self.prefs.briefing)
+                world.refresh(self.prefs.world_dashboard)
 
     def copilot(self):
         from .copilot import Copilot
         if self.explain is None:
             self.notify("Finish Jarvis setup before using Desktop Copilot.")
             return
-        self.dialog("copilot", lambda parent: Copilot(parent, self.explain)).refresh()
+        self.dialog("copilot", lambda parent: Copilot(parent, self.explain, apps=lambda: self.prefs.copilot_apps,
+                                                      approve=self._approve_copilot_app,
+                                                      forget=self._forget_copilot_apps)).refresh()
+
+    def _save_prefs(self, new):
+        try:
+            new.save()
+        except OSError as exc:
+            self.notify(f"Settings not saved: {exc}")
+            return
+        self.prefs = new
+
+    def _approve_copilot_app(self, name):
+        from .preferences import approved_apps
+        self._save_prefs(replace(self.prefs, copilot_apps=approved_apps((*self.prefs.copilot_apps, name))))
+
+    def _forget_copilot_apps(self):
+        self._save_prefs(replace(self.prefs, copilot_apps=()))
 
     def anywhere(self):
         from .mobile import Mobile

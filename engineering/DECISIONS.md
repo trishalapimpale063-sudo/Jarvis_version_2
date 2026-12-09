@@ -4,6 +4,124 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-012 · Ultimate made useful day to day (9 Dec 2026)
+
+**Owner's choices** (asked 9 Dec 2026):
+
+- Copilot may read apps the owner approves.
+- Your World becomes a real dashboard.
+- Visual Hub works offline.
+- Rarely used items move under **More**.
+- Voice-off fallbacks were not chosen.
+- The repo ideas (second AI provider, redaction, local-model setup, offline speech) were **not approved** and were not built.
+
+**Evidence.** The logs held no Ultimate exceptions. The problems were usefulness:
+
+- Copilot was fixed to three apps.
+- Your World was off by default and showed three lines.
+- Visual Hub needed the model, and the Gemini quota is often exhausted (`RESOURCE_EXHAUSTED` in the logs).
+
+**Decisions:**
+
+- **Copilot approvals**
+  - Each approval is a process name stored in `config/ultimate.json` (`copilot_apps`, at most 40) and confirmed in a dialog.
+  - `NEVER_COPILOT` (sign-in, consent and password-manager processes) is refused when loading, when approving and when reading. A hand-edited settings file therefore cannot add them.
+  - The `SENSITIVE` title filter and `public_labels_only` apply to approved apps too.
+  - Reading still happens only when the owner presses *Read selected window*.
+- **Your World**
+  - The dashboard is on by default and reads only local data.
+  - Reminders come from the scripts `actions/reminder.py` writes (no Task Scheduler query, which took about 7 s).
+  - Weather is the only network use. It runs on a button press, is refused in local-only mode and never opens a browser. The `briefing` preference stays only so older settings files still load.
+- **Visual Hub:** `visual_spec.from_text` turns arrows, `label: number` pairs, `topic: a, b` and lists into a document that must pass `Visual.parse`. MUSE's hub contract test (`MUSE_HUB_REFERENCE` set to this folder) still passes.
+
+**Rejected:**
+
+- Approving by window title. Titles change and can be spoofed by any app.
+- Reading the full Task Scheduler for reminders (too slow).
+- Fetching the weather on open, because that would make a network call the owner didn't ask for.
+
+**Verification:**
+
+- `tests/test_ultimate_real_use.py` (50 tests). 18 safeguards were mutation-checked: each one disabled makes a test fail.
+- `tools/ultimate_ui_check.py` passes 18 of 18, and the menu check now asserts all 11 features are reachable.
+
+**Independent review** (read-only reviewer) found these, all fixed and tested:
+
+- The title filter missed "Login", "Signin", "Saved Passwords", "InPrivate", "Two-factor" and "Log on". It now covers them; ordinary titles such as "Plugin manager" and "Signing a PDF" stay readable.
+- The blocked-app list gained more password managers and hosts that run many apps (`ApplicationFrameHost.exe`, `explorer.exe`, `python.exe` …), since approving a host would approve every app it runs. Only names an approval can store are offered.
+- Your World's *Refresh* ignored the off switch. Switching off, or changing the city, now discards results still on their way, and only one weather check runs at a time.
+- In Visual Hub, a slow AI result could replace a newer local drawing. Pressing Enter on a sentence with commas drew a two-box flowchart.
+
+---
+
+## ADR-011 · Specialist routing: measure what the user receives; hand back automatic picks that cannot answer (9 Dec 2026)
+
+**Measured.** Two labelled sets: 120 tuning cases, and 110 held-out cases written by a separate agent from the specialists' job descriptions only, without the router code. `tools/routing_eval.py` scores them. The baseline was 59/120 and 58/110. Nearly every miss was "no specialist where one was expected". Threshold/margin sweeps changed at most one case.
+
+**Then the specialists were run on those requests** (`--outcomes`: offline, no model, like a routed chat request). Without files they mostly return template text:
+
+- FORGE and SENTINEL: `blocked` (they need a file scope);
+- ATLAS: "Provide named inputs…", even for "How much will 5000 grow to in 10 years at 7%?";
+- ORACLE: "Insufficient evidence";
+- QUANTUM: asks for a dataset.
+
+Today's router already sent 19 of 120 and 18 of 110 requests to such dead ends, for example "Explain photosynthesis" or "review my code for bugs". Raising recall would have made JARVIS worse.
+
+**Decisions:**
+
+1. In `core/prime/desktop.consult`, when the router picked the specialists automatically and none of them `completed`, return `None` **only for capability gaps**. These are the codes in `CAPABILITY_GAPS`: no file or tool granted, input or topic missing, outside the field. JARVIS then answers as it already does when a specialist is disabled.
+   - Everything else still shows the specialist's reply, as before:
+     - policy refusals such as `sensitive_input` (a pasted card number or password) and `deceptive_practice`;
+     - any unknown code;
+     - `requires_confirmation`;
+     - integrity stops such as `incompatible` (a modified package) and empty results;
+     - a refusal or failure with no reason;
+     - a cancelled request.
+   - Without this, a refused card number would have gone on to the general model.
+   - Owner-chosen specialists are unchanged: "ask X", `@x`, also after the wake word ("Jarvis, ask athena …"), "run a statistical analysis …", `agent=`, a scope, the Agents panel.
+   - No permission check changes. The hand-back takes the same path as an unrouted request.
+2. Generic words no longer pick a specialist on their own:
+   - `permission`, `privacy`, `derive` and `workflow` now need context;
+   - "don't create the UI yet" drops only the design pick, so "don't build it yet; review our authentication" still reaches SENTINEL.
+3. `THRESHOLD`/`MARGIN` stay at 0.47/0.12; the sweep found nothing better. The vocabulary was not widened, for the reason above.
+
+**Result** (before → after):
+
+| | Tuning set | Held-out set |
+|---|---|---|
+| Labels correct | 59 → 64 of 120 | 58 → 58 of 110 |
+| False specialist | 5 → 0 | 2 → 0 |
+| Dead-end replies | 19 → 1 (the remaining one is `@forge`, owner-chosen) | 18 → 0 |
+
+Held-out details:
+
+- The 2 cases fixed were false alarms. One of them had received CHRONOS's "Project proposal prepared." to "my morning routine workflow is a mess, cheer me up".
+- The 2 that no longer route are privacy/permission questions. SENTINEL was blocked on them anyway, so the user receives the same thing.
+- Those 4 held-out cases were read after tuning ended, and nothing was tuned on them.
+
+Evidence: `engineering/evidence/routing/` (`before.json`, `after-fallback.json`, `after.json`).
+
+**Rejected:**
+
+- Widening the router's vocabulary from the manifests' `routing_keywords`. They are too generic ("explain", "study", "project", "reminder").
+- Counting `partial` as answered. ORACLE's partial reply is "Insufficient evidence".
+
+**Independent review** (read-only reviewer) found two must-fix defects in the first version of decision 1. Both are fixed, with tests that use stand-ins and the real ATLAS, TITAN and FORGE:
+
+- "Jarvis, ask X" was treated as an automatic pick. The raw text was tested before the wake word was removed.
+- Policy refusals, confirmations and integrity stops were handed back. A refused card number would have reached the general model.
+
+After the fix the eval numbers are unchanged: the sets contain only capability gaps. The voice hand-back now tells the live model to answer the user itself.
+
+**Not claimed.** These numbers measure routing and what text comes back, not answer quality. Whether JARVIS's own answer is good needs a model and was not measured. Found in passing, and recorded as WP-023: ATHENA "completes" "how many moles are in 36 grams of water" with a generic sentence instead of 2 mol.
+
+**Verification:**
+
+- `tests/test_routing_quality.py` (41 tests) holds the recorded scores, with false specialist = 0 on both sets.
+- 16 routing safeguards were mutation-checked.
+
+---
+
 ## ADR-010 · Stage 1: specialist fingerprint over the git-tracked list, LF-normalised (6 Dec 2026)
 
 **Problem (reproduced).** On fresh clones, `Package.verify()` passed 0 of 10 specialists (CRLF checkout) and 1 of 10
