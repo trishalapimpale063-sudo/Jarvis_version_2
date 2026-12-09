@@ -2,6 +2,18 @@
 
 ## 6 Dec 2026 · Stage 1: specialist integrity check and basic CI (branch `stage1/specialist-integrity-ci`)
 
+**Correction (9 Dec 2026).** The CI workflow below was written on 6 Dec but could not be pushed until 9 Dec. Its first
+runs on GitHub then failed on fresh runners in three jobs. They had passed only on this PC:
+
+- **QUANTUM, on Ubuntu and Windows, 4 failures.**
+  - Two plugin tests needed QUANTUM's own `.venv`. They now skip with that reason, and a new test covers the "not installed" reply.
+  - The RAM-limit test needed `psutil`, which is now in the `test` extra.
+  - A test pinned scikit-learn to "1.9". It now compares with the installed version.
+  - QUANTUM's digest was re-approved; only QUANTUM changed.
+- **MUSE, on Windows, 1 failure.** A golden HTML file was checked out with CRLF line endings. A root `.gitattributes` now keeps it LF; this fails the same way in any fresh Windows clone.
+
+"Passes on Ubuntu and Windows" was therefore claimed before it had been observed.
+
 **Fixed**
 
 - **Specialist digests work on fresh clones** (Windows and Linux). The fingerprint covers the approved, git-tracked
