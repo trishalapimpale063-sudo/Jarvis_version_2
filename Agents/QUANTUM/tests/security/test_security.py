@@ -11,6 +11,11 @@ from quantum.gateway import HttpTransport, MockGateway, ModelReply, OpenAICompat
 from quantum.registry import REGISTRY
 from quantum.schemas import ExecutionContext, ResourceBudget
 
+from importlib.util import find_spec
+
+HAS_EXCEL = find_spec("openpyxl") is not None and find_spec("defusedxml") is not None
+NEEDS_EXCEL = "openpyxl/defusedxml are not installed; install the test extra: pip install -e .[test]"
+
 from ..helpers import ROOT, classification_frame, csv_bytes, example, host, request, run, texts
 
 
@@ -23,6 +28,7 @@ class UntrustedInputTests(unittest.TestCase):
                 self.assertEqual(r.status, "blocked")
                 self.assertIn(r.errors[0]["code"], {"unsafe_format", "unsupported_format"})
 
+    @unittest.skipUnless(HAS_EXCEL, NEEDS_EXCEL)                    # the archive check runs inside the .xlsx reader
     def test_zip_bomb_workbook_refused(self):
         buf = io.BytesIO()
         with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as zf:

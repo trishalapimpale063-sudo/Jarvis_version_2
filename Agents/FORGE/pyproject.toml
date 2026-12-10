@@ -18,3 +18,7 @@ include = ["forge*"]
 
 [tool.setuptools.package-data]
 forge = ["agent.json", "knowledge.json"]
+
+[tool.pytest.ini_options]
+# examples/calculator is a deliberately broken fixture that FORGE repairs in its own tests; never collect it.
+testpaths = ["tests"]

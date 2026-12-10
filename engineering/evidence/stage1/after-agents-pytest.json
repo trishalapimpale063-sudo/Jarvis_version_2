@@ -1,0 +1,133 @@
+{
+ "ALTAS": {
+  "exit": 0,
+  "summary": "34 passed, 12 subtests passed in 7.43s",
+  "counts": {
+   "passed": 34
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "ATHENA": {
+  "exit": 0,
+  "summary": "41 passed, 29 subtests passed in 6.92s",
+  "counts": {
+   "passed": 41
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "CHRONOS": {
+  "exit": 0,
+  "summary": "42 passed, 1 skipped, 22 subtests passed in 9.78s",
+  "counts": {
+   "passed": 42,
+   "skipped": 1
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_delivery.py:22: Desktop reference unavailable."
+  ],
+  "stderr_tail": ""
+ },
+ "FORGE": {
+  "exit": 0,
+  "summary": "28 passed, 4 skipped, 979 warnings, 18 subtests passed in 5.25s",
+  "counts": {
+   "passed": 28,
+   "skipped": 4
+  },
+  "venv": false,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_contract.py:125: Set FORGE_ATLAS_REFERENCE.",
+   "SKIPPED [1] tests\\test_contract.py:119: Set FORGE_ATLAS_REFERENCE to the trusted reference package directory.",
+   "SKIPPED [1] tests\\test_contract.py:122: Set FORGE_TITAN_REFERENCE to the trusted reference package directory.",
+   "SKIPPED [1] tests\\test_engineering.py:96: Symbolic links unavailable (1314)."
+  ],
+  "stderr_tail": ""
+ },
+ "MUSE": {
+  "exit": 0,
+  "summary": "33 passed, 1 skipped, 27 subtests passed in 2.55s",
+  "counts": {
+   "passed": 33,
+   "skipped": 1
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_contract.py:142: Missing peer reference: D:\\JARVIS_ECOSYSTEM\\Agents\\Jarvis_Upgraded\\ultimate\\visual_spec.py"
+  ],
+  "stderr_tail": ""
+ },
+ "NEXUS": {
+  "exit": 0,
+  "summary": "115 passed, 28 subtests passed in 8.69s",
+  "counts": {
+   "passed": 115
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "ORACLE": {
+  "exit": 0,
+  "summary": "45 passed, 3 skipped, 17 subtests passed in 1.43s",
+  "counts": {
+   "passed": 45,
+   "skipped": 3
+  },
+  "venv": false,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_boundaries.py:92: pypdf is not visible to the PDF worker, which runs 'python -I' (no user site-packages); install it into this environment: pip install -e .[pdf]",
+   "SKIPPED [1] tests\\test_protocol.py:136: The TITAN gateway imports its optional jsonschema dependency.",
+   "SKIPPED [1] tests\\test_protocol.py:154: Peer validator requires its optional test dependency jsonschema."
+  ],
+  "stderr_tail": ""
+ },
+ "QUANTUM": {
+  "exit": 0,
+  "summary": "179 passed, 63 subtests passed in 84.71s (0:01:24)",
+  "counts": {
+   "passed": 179
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "SENTINEL": {
+  "exit": 0,
+  "summary": "36 passed, 2 skipped, 19 subtests passed in 1.30s",
+  "counts": {
+   "passed": 36,
+   "skipped": 2
+  },
+  "venv": false,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_protocol.py:115: Install the contract-tests extra to run actual nested validators.",
+   "SKIPPED [1] tests\\test_protocol.py:141: Reference not installed: D:\\JARVIS_ECOSYSTEM\\Agents\\Jarvis_Upgraded\\core\\permissions.py"
+  ],
+  "stderr_tail": ""
+ },
+ "TITAN": {
+  "exit": 0,
+  "summary": "104 passed, 78 subtests passed in 6.71s",
+  "counts": {
+   "passed": 104
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ }
+}

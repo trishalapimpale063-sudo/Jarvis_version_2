@@ -1,0 +1,139 @@
+{
+ "ALTAS": {
+  "exit": 0,
+  "summary": "34 passed, 12 subtests passed in 7.45s",
+  "counts": {
+   "passed": 34
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "ATHENA": {
+  "exit": 0,
+  "summary": "41 passed, 29 subtests passed in 7.25s",
+  "counts": {
+   "passed": 41
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "CHRONOS": {
+  "exit": 0,
+  "summary": "42 passed, 1 skipped, 22 subtests passed in 10.54s",
+  "counts": {
+   "passed": 42,
+   "skipped": 1
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_delivery.py:22: Desktop reference unavailable."
+  ],
+  "stderr_tail": ""
+ },
+ "FORGE": {
+  "exit": 1,
+  "summary": "2 failed, 28 passed, 4 skipped, 980 warnings, 18 subtests passed in 5.17s",
+  "counts": {
+   "failed": 2,
+   "passed": 28,
+   "skipped": 4
+  },
+  "venv": false,
+  "failures": [
+   "FAILED examples/calculator/test_prices.py::test_subtotal - assert 10 == 21",
+   "FAILED tests/test_engineering.py::Project::test_native_python_fixture - Asser..."
+  ],
+  "skips": [
+   "SKIPPED [1] tests\\test_contract.py:125: Set FORGE_ATLAS_REFERENCE.",
+   "SKIPPED [1] tests\\test_contract.py:119: Set FORGE_ATLAS_REFERENCE to the trusted reference package directory.",
+   "SKIPPED [1] tests\\test_contract.py:122: Set FORGE_TITAN_REFERENCE to the trusted reference package directory.",
+   "SKIPPED [1] tests\\test_engineering.py:96: Symbolic links unavailable (1314)."
+  ],
+  "stderr_tail": ""
+ },
+ "MUSE": {
+  "exit": 0,
+  "summary": "33 passed, 1 skipped, 27 subtests passed in 3.55s",
+  "counts": {
+   "passed": 33,
+   "skipped": 1
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_contract.py:142: Missing peer reference: D:\\JARVIS_ECOSYSTEM\\Agents\\Jarvis_Upgraded\\ultimate\\visual_spec.py"
+  ],
+  "stderr_tail": ""
+ },
+ "NEXUS": {
+  "exit": 1,
+  "summary": "7 failed, 114 passed, 3 warnings, 22 subtests passed in 10.38s",
+  "counts": {
+   "failed": 7,
+   "passed": 114
+  },
+  "venv": true,
+  "failures": [
+   "FAILED tests/integration/test_cli.py::CliTests::test_request_on_stdin - TypeE..."
+  ],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "ORACLE": {
+  "exit": 1,
+  "summary": "1 failed, 45 passed, 2 skipped, 17 subtests passed in 2.68s",
+  "counts": {
+   "failed": 1,
+   "passed": 45,
+   "skipped": 2
+  },
+  "venv": false,
+  "failures": [
+   "FAILED tests/test_boundaries.py::Documents::test_pdf_unreadable_page_keeps_other_evidence"
+  ],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "QUANTUM": {
+  "exit": 0,
+  "summary": "179 passed, 63 subtests passed in 86.89s (0:01:26)",
+  "counts": {
+   "passed": 179
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ },
+ "SENTINEL": {
+  "exit": 0,
+  "summary": "36 passed, 2 skipped, 19 subtests passed in 1.48s",
+  "counts": {
+   "passed": 36,
+   "skipped": 2
+  },
+  "venv": false,
+  "failures": [],
+  "skips": [
+   "SKIPPED [1] tests\\test_protocol.py:115: Install the contract-tests extra to run actual nested validators.",
+   "SKIPPED [1] tests\\test_protocol.py:141: Reference not installed: D:\\JARVIS_ECOSYSTEM\\Agents\\Jarvis_Upgraded\\core\\permissions.py"
+  ],
+  "stderr_tail": ""
+ },
+ "TITAN": {
+  "exit": 0,
+  "summary": "104 passed, 78 subtests passed in 7.37s",
+  "counts": {
+   "passed": 104
+  },
+  "venv": true,
+  "failures": [],
+  "skips": [],
+  "stderr_tail": ""
+ }
+}

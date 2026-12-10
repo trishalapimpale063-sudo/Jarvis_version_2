@@ -6,6 +6,11 @@ from pathlib import Path
 from muse.__main__ import arguments, run
 from muse.evaluation import fixture_png
 
+from importlib.util import find_spec
+
+HAS_PILLOW = find_spec("PIL") is not None
+NEEDS_PILLOW = "Pillow is not installed; install the test extra: pip install -e .[test]"
+
 ROOT = Path(__file__).resolve().parents[1]
 
 
@@ -44,6 +49,7 @@ class CliTests(unittest.IsolatedAsyncioTestCase):
             ),
         )
 
+    @unittest.skipUnless(HAS_PILLOW, NEEDS_PILLOW)                  # draws its input images with Pillow
     async def test_reference_cli_and_approved_package(self):
         with tempfile.TemporaryDirectory(dir=ROOT / ".work" / "tmp") as temp:
             root = Path(temp)

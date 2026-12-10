@@ -1,4 +1,6 @@
 import asyncio
+import importlib.metadata
+import importlib.util
 import time
 import unittest
 
@@ -24,6 +26,8 @@ class SandboxTests(unittest.TestCase):
         self.assertEqual(cm.exception.code, "resource_limit")
         self.assertLess(time.monotonic() - t, 10)
 
+    @unittest.skipUnless(importlib.util.find_spec("psutil"), "the RAM limit is measured with psutil (the hardware "
+                         "or test extra); without it only time, CPU threads and cancellation are enforced")
     def test_ram_limit_kills_child(self):
         with self.assertRaises(TaskError) as cm:
             asyncio.run(run_isolated(PROBE, {"kind": "allocate", "steps": 30, "step_mb": 40}, ResourceBudget(max_ram_mb=350, max_train_seconds=60)))
@@ -75,7 +79,7 @@ class BudgetTests(unittest.TestCase):
         hw = hardware.inspect()
         self.assertGreaterEqual(hw["cpu_logical"], 1)
         self.assertIn("usable_for_training", hw["gpu"])
-        self.assertEqual(hw["core_libraries"]["scikit-learn"][:3], "1.9")
+        self.assertEqual(hw["core_libraries"]["scikit-learn"], importlib.metadata.version("scikit-learn"))
 
     def test_resource_profiler_tool(self):
         out = tool("resource_profiler", {"estimate": {"rows": 5_000_000, "features": 50, "search_iterations": 500}}, state())

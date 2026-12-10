@@ -152,7 +152,16 @@ async def run_once(args: argparse.Namespace, query: str) -> dict:
     return result.to_dict()
 
 
+def _utf8_streams() -> None:
+    """Results contain characters such as '→'. On Windows a redirected stream defaults to the ANSI code page (cp1252),
+    which cannot encode them and crashed the CLI. Protocol 1.0 JSON is UTF-8, so read and write UTF-8 everywhere."""
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure") and (getattr(stream, "encoding", "") or "").lower().replace("-", "") != "utf8":
+            stream.reconfigure(encoding="utf-8")
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_streams()
     ap = argparse.ArgumentParser(prog="nexus", description="NEXUS strategic reasoning specialist (analysis only).")
     ap.add_argument("--query", "-q")
     ap.add_argument("--objective")

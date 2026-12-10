@@ -8,7 +8,10 @@ import sys
 import threading
 
 from .sdk import AgentManifest, decode
+from . import approved as _approved
 from .approved import DIGESTS
+
+FILES = getattr(_approved, "FILES", {})        # absent (an older approved.py): every specialist is refused
 
 ROOT = Path(__file__).resolve().parents[2]
 AGENTS = ROOT.parent / "Agents"
@@ -31,31 +34,54 @@ TOOLS = {key: frozenset(names.split()) for key, names in {
 }.items()}
 
 
+def hashed_content(path):
+    """Text files are hashed with CRLF normalised to LF, so Windows and Linux checkouts give the same digest; binary
+    files (a NUL byte in the first 8000 bytes, git's own test) are hashed byte for byte."""
+    data = path.read_bytes()
+    return data if b"\0" in data[:8000] else data.replace(b"\r\n", b"\n")
+
+
 @dataclass(frozen=True)
 class Package:
     manifest: AgentManifest
     directory: Path
     python: Path
 
-    def fingerprint(self):
+    def files(self):
+        """Every file in the package folder except __pycache__, as sorted POSIX paths (the same order on every OS)."""
         folder = self.directory / self.manifest.agent_id
-        digest = hashlib.sha256()
-        for path in sorted(folder.rglob("*")):
+        found = []
+        for path in folder.rglob("*"):
             if "__pycache__" in path.parts:
                 continue
             if path.resolve() != path:
                 raise ValueError("Redirected specialist resource")
             if path.is_file():
-                digest.update(path.relative_to(folder).as_posix().encode() + b"\0"
-                              + hashlib.sha256(path.read_bytes()).digest())
+                found.append(path.relative_to(folder).as_posix())
+        return sorted(found)
+
+    def fingerprint(self, files=None):
+        """Digest of the given package files (default: those present) and pyproject.toml."""
+        folder = self.directory / self.manifest.agent_id
+        digest = hashlib.sha256()
+        for rel in self.files() if files is None else files:
+            path = folder / rel
+            if path.resolve() != path:
+                raise ValueError("Redirected specialist resource")
+            digest.update(rel.encode() + b"\0" + hashlib.sha256(hashed_content(path)).digest())
         metadata = self.directory / "pyproject.toml"
         if metadata.resolve() != metadata:
             raise ValueError("Redirected specialist metadata")
-        digest.update(metadata.read_bytes())
+        digest.update(hashed_content(metadata))
         return digest.hexdigest()
 
     def verify(self):
-        if self.fingerprint() != DIGESTS[self.manifest.agent_id]:
+        """The folder must hold exactly the reviewed, git-tracked files (an extra or missing file is refused, as before),
+        and their content must match the reviewed digest."""
+        agent = self.manifest.agent_id
+        approved = FILES.get(agent)
+        # The digest covers only the approved (git-tracked) files, so this equality check is what refuses extras.
+        if approved is None or tuple(self.files()) != approved or self.fingerprint(list(approved)) != DIGESTS[agent]:
             raise ValueError("Specialist package differs from the reviewed source")
 
 
