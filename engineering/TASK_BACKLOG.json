@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-09",
   "id_note": "WP numbers are this project's own; council answers used other numbering.",
   "tasks": [
     {
@@ -475,6 +475,68 @@
       "risk": "low",
       "rollback": "revert",
       "evidence": "engineering/evidence/stage1/after-agents-pytest.json (skip reasons)"
+    },
+    {
+      "id": "WP-022",
+      "phase": 1,
+      "priority": "P1",
+      "status": "DONE",
+      "description": "Ultimate made useful day to day (owner's choices, 9 Dec 2026): Copilot reads owner-approved apps; Your World dashboard; Visual Hub draws locally; rarely used items under More. Routing measured; automatic specialist picks that cannot answer hand back to JARVIS; everyday words no longer pick a specialist.",
+      "dependencies": [],
+      "files": [
+        "Jarvis_Upgraded/ultimate/",
+        "Jarvis_Upgraded/core/prime/router.py",
+        "Jarvis_Upgraded/core/prime/desktop.py",
+        "Jarvis_Upgraded/tools/routing_eval.py",
+        "Jarvis_Upgraded/tests/fixtures/routing/"
+      ],
+      "expected_outcome": "No dead-end specialist replies to automatic picks; false specialist = 0 on both routing sets; the three Ultimate features work offline.",
+      "acceptance_tests": [
+        "tests/test_ultimate_real_use.py",
+        "tests/test_routing_quality.py",
+        "tools/ultimate_ui_check.py 18/18"
+      ],
+      "risk": "medium",
+      "rollback": "revert the branch",
+      "evidence": "engineering/evidence/routing/ (before.json, after-fallback.json, after.json); ADR-011, ADR-012"
+    },
+    {
+      "id": "WP-023",
+      "phase": 1,
+      "priority": "P2",
+      "status": "PLANNED",
+      "description": "ATHENA reports 'completed' with a generic sentence for 'how many moles are in 36 grams of water' (expected 2 mol), so the hand-back in ADR-011 cannot catch it. Check ATHENA's chemistry path for questions phrased in plain words.",
+      "dependencies": [],
+      "files": [
+        "Agents/ATHENA/athena/"
+      ],
+      "expected_outcome": "Plain-language mole questions get the numeric answer, or a non-completed status.",
+      "acceptance_tests": [
+        "ATHENA suite: a test for '36 grams of water' gives 2 mol"
+      ],
+      "risk": "low",
+      "rollback": "revert",
+      "evidence": "tools/routing_eval.py --outcomes, tuning case d036"
+    },
+    {
+      "id": "WP-024",
+      "phase": 2,
+      "priority": "P3",
+      "status": "PLANNED",
+      "description": "Specialists without files or a model answer few free-text requests (FORGE/SENTINEL blocked, ATLAS asks for named inputs, ORACLE has no sources offline, QUANTUM needs a dataset). Routing recall was deliberately not raised (ADR-011). Revisit once a specialist can complete more plain-language requests; raise recall only where --outcomes shows completed answers.",
+      "dependencies": [
+        "WP-023"
+      ],
+      "files": [
+        "Jarvis_Upgraded/core/prime/router.py"
+      ],
+      "expected_outcome": "Higher routing accuracy with no rise in dead ends or false specialists.",
+      "acceptance_tests": [
+        "tools/routing_eval.py --outcomes: specialist answers rise, dead ends stay 0, false specialist stays 0"
+      ],
+      "risk": "medium",
+      "rollback": "revert",
+      "evidence": "engineering/evidence/routing/after.json"
     }
   ]
 }

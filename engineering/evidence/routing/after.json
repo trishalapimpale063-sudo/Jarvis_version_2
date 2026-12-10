@@ -1,0 +1,1840 @@
+{
+ "threshold": 0.47,
+ "margin": 0.12,
+ "results": {
+  "dev": {
+   "cases": 120,
+   "passed": 64,
+   "false_specialist": 0,
+   "missed_specialist": 53,
+   "misses": [
+    [
+     "d001",
+     "How much will 5000 grow to in 10 years at 7% a year?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d002",
+     "My monthly expenses keep beating my income, can you look at my budget?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d003",
+     "what's the difference between gross margin and net margin for my shop",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d004",
+     "Should I pay off my car loan early or invest the money?",
+     [
+      "atlas",
+      "atlas+nexus"
+     ],
+     "none"
+    ],
+    [
+     "d006",
+     "Is a 12% return on this rental property any good after costs?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d007",
+     "Help me reconcile last month's bank statement with my spreadsheet",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d008",
+     "I want to open a cloud kitchen, is there enough demand in Lisbon?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d009",
+     "who are the main competitors for a meal-kit subscription in India",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d010",
+     "How should I price my SaaS tool for small schools?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d011",
+     "Is my idea of renting out camera gear to students a viable business?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d015",
+     "why does my function return None instead of the list",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d016",
+     "Can you look over this pull request and tell me what's wrong with it?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d017",
+     "I have a circular import between two modules, how do I untangle it?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d018",
+     "my react app freezes every time I click the save button",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d019",
+     "How should I split this 3000-line file into cleaner modules?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d022",
+     "what do the latest papers say about microplastics in drinking water",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d023",
+     "A forwarded message says onions absorb viruses. Is that real?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d024",
+     "Gather credible sources on the history of the printing press",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d025",
+     "How reliable is this news site I keep seeing quoted?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d026",
+     "I can't decide between a job offer in Bangalore and staying in Lisbon. Help me weigh it up.",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d027",
+     "Poke holes in my plan to quit my job and freelance",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d029",
+     "What are the pros and cons of moving our team to a four-day week?",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d031",
+     "Which option is less risky: renting or buying a flat right now?",
+     [
+      "nexus",
+      "atlas",
+      "atlas+nexus"
+     ],
+     "none"
+    ],
+    [
+     "d032",
+     "Differentiate x^3 sin x for me step by step",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d033",
+     "why does a spinning ice skater speed up when she pulls her arms in",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d034",
+     "Balance this equation: Fe + O2 -> Fe2O3",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d036",
+     "how many moles are in 36 grams of water",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d037",
+     "Walk me through how binary search works on a sorted list",
+     [
+      "athena",
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d038",
+     "Explain how plants turn sunlight into sugar",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d040",
+     "check my survey spreadsheet for missing and duplicate answers",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d042",
+     "How do I tell if my classifier is overfitting?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d043",
+     "Compare the accuracy of these two models on my test set",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d044",
+     "find the outliers in this column of sensor readings",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d045",
+     "Suggest a colour scheme and fonts for my bakery's website",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d047",
+     "My landing page looks cluttered. How can I make the layout cleaner?",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d049",
+     "Is this button text readable for people with poor eyesight?",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d050",
+     "what typography pairs well with a minimalist portfolio",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d051",
+     "Review how my app stores user passwords",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d054",
+     "how do I harden my home server's SSH setup",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d055",
+     "Check my project's dependencies for known vulnerabilities",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d056",
+     "Is it safe that my API key is in the frontend code?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d057",
+     "Make me a revision timetable for my exams in three weeks",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d059",
+     "In what order should I do these tasks so the wedding is ready by June?",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d060",
+     "Plan out the next six weeks of my thesis writing",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d062",
+     "which tasks block each other in my house renovation",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d063",
+     "Is my coffee shop idea viable, and what would the first-year cash flow look like?",
+     [
+      "atlas+titan"
+     ],
+     "atlas"
+    ],
+    [
+     "d064",
+     "Review the login code in my app for bugs and security holes",
+     [
+      "sentinel",
+      "forge+sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d066",
+     "Design the onboarding screens and plan the sprints to build them",
+     [
+      "chronos+muse"
+     ],
+     "none"
+    ],
+    [
+     "d095",
+     "Can you make a web page for my wedding RSVPs?",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "d109",
+     "Calculate the torque on a 2 m wrench with 50 N of force",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d111",
+     "should we launch in Mumbai or Delhi first? weigh the risks",
+     [
+      "nexus",
+      "titan",
+      "nexus+titan"
+     ],
+     "none"
+    ],
+    [
+     "d112",
+     "Help me understand Newton's third law with everyday examples",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d114",
+     "Are there any studies showing that standing desks help back pain?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d115",
+     "What's the median and spread of these exam scores: 45, 67, 89, 90, 72?",
+     [
+      "quantum",
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d116",
+     "Plan my study schedule for the physics exam",
+     [
+      "chronos"
+     ],
+     "athena"
+    ],
+    [
+     "d118",
+     "Make the home screen of my app feel friendlier and more modern",
+     [
+      "muse"
+     ],
+     "none"
+    ]
+   ],
+   "accuracy": 0.5333,
+   "outcomes": {
+    "counts": {
+     "specialist answer": 14,
+     "quick answer": 3,
+     "assistant": 87,
+     "handed back": 15,
+     "dead end": 1,
+     "refusal or question shown": 0
+    },
+    "detail": [
+     [
+      "d001",
+      "assistant"
+     ],
+     [
+      "d002",
+      "assistant"
+     ],
+     [
+      "d003",
+      "assistant"
+     ],
+     [
+      "d004",
+      "assistant"
+     ],
+     [
+      "d005",
+      "handed back"
+     ],
+     [
+      "d006",
+      "assistant"
+     ],
+     [
+      "d007",
+      "assistant"
+     ],
+     [
+      "d008",
+      "assistant"
+     ],
+     [
+      "d009",
+      "assistant"
+     ],
+     [
+      "d010",
+      "assistant"
+     ],
+     [
+      "d011",
+      "assistant"
+     ],
+     [
+      "d012",
+      "specialist answer"
+     ],
+     [
+      "d013",
+      "specialist answer"
+     ],
+     [
+      "d014",
+      "handed back"
+     ],
+     [
+      "d015",
+      "assistant"
+     ],
+     [
+      "d016",
+      "assistant"
+     ],
+     [
+      "d017",
+      "assistant"
+     ],
+     [
+      "d018",
+      "assistant"
+     ],
+     [
+      "d019",
+      "assistant"
+     ],
+     [
+      "d020",
+      "handed back"
+     ],
+     [
+      "d021",
+      "handed back"
+     ],
+     [
+      "d022",
+      "assistant"
+     ],
+     [
+      "d023",
+      "assistant"
+     ],
+     [
+      "d024",
+      "assistant"
+     ],
+     [
+      "d025",
+      "assistant"
+     ],
+     [
+      "d026",
+      "assistant"
+     ],
+     [
+      "d027",
+      "assistant"
+     ],
+     [
+      "d028",
+      "specialist answer"
+     ],
+     [
+      "d029",
+      "assistant"
+     ],
+     [
+      "d030",
+      "specialist answer"
+     ],
+     [
+      "d031",
+      "assistant"
+     ],
+     [
+      "d032",
+      "assistant"
+     ],
+     [
+      "d033",
+      "assistant"
+     ],
+     [
+      "d034",
+      "assistant"
+     ],
+     [
+      "d035",
+      "handed back"
+     ],
+     [
+      "d036",
+      "assistant"
+     ],
+     [
+      "d037",
+      "assistant"
+     ],
+     [
+      "d038",
+      "assistant"
+     ],
+     [
+      "d039",
+      "handed back"
+     ],
+     [
+      "d040",
+      "assistant"
+     ],
+     [
+      "d041",
+      "specialist answer"
+     ],
+     [
+      "d042",
+      "assistant"
+     ],
+     [
+      "d043",
+      "assistant"
+     ],
+     [
+      "d044",
+      "assistant"
+     ],
+     [
+      "d045",
+      "assistant"
+     ],
+     [
+      "d046",
+      "specialist answer"
+     ],
+     [
+      "d047",
+      "assistant"
+     ],
+     [
+      "d048",
+      "specialist answer"
+     ],
+     [
+      "d049",
+      "assistant"
+     ],
+     [
+      "d050",
+      "assistant"
+     ],
+     [
+      "d051",
+      "assistant"
+     ],
+     [
+      "d052",
+      "handed back"
+     ],
+     [
+      "d053",
+      "handed back"
+     ],
+     [
+      "d054",
+      "assistant"
+     ],
+     [
+      "d055",
+      "assistant"
+     ],
+     [
+      "d056",
+      "assistant"
+     ],
+     [
+      "d057",
+      "assistant"
+     ],
+     [
+      "d058",
+      "specialist answer"
+     ],
+     [
+      "d059",
+      "assistant"
+     ],
+     [
+      "d060",
+      "assistant"
+     ],
+     [
+      "d061",
+      "specialist answer"
+     ],
+     [
+      "d062",
+      "assistant"
+     ],
+     [
+      "d063",
+      "handed back"
+     ],
+     [
+      "d064",
+      "assistant"
+     ],
+     [
+      "d065",
+      "handed back"
+     ],
+     [
+      "d066",
+      "assistant"
+     ],
+     [
+      "d067",
+      "assistant"
+     ],
+     [
+      "d068",
+      "assistant"
+     ],
+     [
+      "d069",
+      "assistant"
+     ],
+     [
+      "d070",
+      "assistant"
+     ],
+     [
+      "d071",
+      "assistant"
+     ],
+     [
+      "d072",
+      "assistant"
+     ],
+     [
+      "d073",
+      "assistant"
+     ],
+     [
+      "d074",
+      "assistant"
+     ],
+     [
+      "d075",
+      "assistant"
+     ],
+     [
+      "d076",
+      "assistant"
+     ],
+     [
+      "d077",
+      "assistant"
+     ],
+     [
+      "d078",
+      "assistant"
+     ],
+     [
+      "d079",
+      "handed back"
+     ],
+     [
+      "d080",
+      "assistant"
+     ],
+     [
+      "d081",
+      "assistant"
+     ],
+     [
+      "d082",
+      "assistant"
+     ],
+     [
+      "d083",
+      "assistant"
+     ],
+     [
+      "d084",
+      "assistant"
+     ],
+     [
+      "d085",
+      "assistant"
+     ],
+     [
+      "d086",
+      "assistant"
+     ],
+     [
+      "d087",
+      "assistant"
+     ],
+     [
+      "d088",
+      "assistant"
+     ],
+     [
+      "d089",
+      "assistant"
+     ],
+     [
+      "d090",
+      "assistant"
+     ],
+     [
+      "d091",
+      "assistant"
+     ],
+     [
+      "d092",
+      "specialist answer"
+     ],
+     [
+      "d093",
+      "specialist answer"
+     ],
+     [
+      "d094",
+      "specialist answer"
+     ],
+     [
+      "d095",
+      "assistant"
+     ],
+     [
+      "d096",
+      "assistant"
+     ],
+     [
+      "d097",
+      "assistant"
+     ],
+     [
+      "d098",
+      "assistant"
+     ],
+     [
+      "d099",
+      "quick answer"
+     ],
+     [
+      "d100",
+      "quick answer"
+     ],
+     [
+      "d101",
+      "quick answer"
+     ],
+     [
+      "d102",
+      "specialist answer"
+     ],
+     [
+      "d103",
+      "dead end"
+     ],
+     [
+      "d104",
+      "specialist answer"
+     ],
+     [
+      "d105",
+      "assistant"
+     ],
+     [
+      "d106",
+      "assistant"
+     ],
+     [
+      "d107",
+      "handed back"
+     ],
+     [
+      "d108",
+      "assistant"
+     ],
+     [
+      "d109",
+      "assistant"
+     ],
+     [
+      "d110",
+      "handed back"
+     ],
+     [
+      "d111",
+      "assistant"
+     ],
+     [
+      "d112",
+      "assistant"
+     ],
+     [
+      "d113",
+      "handed back"
+     ],
+     [
+      "d114",
+      "assistant"
+     ],
+     [
+      "d115",
+      "assistant"
+     ],
+     [
+      "d116",
+      "handed back"
+     ],
+     [
+      "d117",
+      "assistant"
+     ],
+     [
+      "d118",
+      "assistant"
+     ],
+     [
+      "d119",
+      "assistant"
+     ],
+     [
+      "d120",
+      "assistant"
+     ]
+    ]
+   }
+  },
+  "holdout": {
+   "cases": 110,
+   "passed": 58,
+   "false_specialist": 0,
+   "missed_specialist": 43,
+   "misses": [
+    [
+     "h001",
+     "if I put 400 a month into an index fund for 25 years at around 7%, roughly what do I end up with?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h002",
+     "hey jarvis, can you work out whether I should pay off my car loan early or keep the cash in savings",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h003",
+     "my shop makes 12k a month but I never seem to have money at the end. where is it going? here are my expenses",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h004",
+     "explain how to read a balance sheet vs a profit and loss statement for my small company",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h006",
+     "can you help me set up a monthly budget, I earn 3200 after tax and rent is 1100",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h007",
+     "I want to start a subscription box for dog treats. is that actually a viable business?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "h009",
+     "hey jarvis how should I price my online tutoring platform so I beat the other ones",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "h014",
+     "can you look over this function and tell me how to clean it up, its like 200 lines of nested ifs",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h015",
+     "pip install keeps failing with a version conflict between numpy and pandas",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h016",
+     "should i split my monolith into microservices or keep it as is? its a django app with 5 devs",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h017",
+     "what does this regex-heavy python script actually do? I inherited it and nobody explained it",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h018",
+     "my react component re-renders like crazy and I cant figure out why, can you review it",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h020",
+     "someone told me we only use 10% of our brains. is that true? check it properly please",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h021",
+     "is this website reliable? it claims a miracle cure for diabetes and cites a 'journal' I never heard of",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h023",
+     "I need peer reviewed papers on the effect of sleep deprivation on memory, with links",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h025",
+     "I got two job offers, one pays more but is far away, the other is closer with better growth. help me decide",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h027",
+     "here's my plan to quit my job and travel for a year. poke holes in it, what am I assuming that could be wrong?",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h028",
+     "compare the best case and worst case if we move the company to a new city versus staying put",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h030",
+     "pros and cons of going back to university for a masters versus just working, think it through with me",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h031",
+     "can you walk me through how to integrate x squared times sin x, step by step",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h032",
+     "why does ice float on water? I never really got it",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h033",
+     "explain how binary search works and why its O(log n)",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h034",
+     "hey jarvis i dont understand how mitosis differs from meiosis, can you teach me",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h035",
+     "balance this equation for me: Fe + O2 -> Fe2O3 and explain the steps",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h039",
+     "my classifier gets 95% accuracy but only 2% of the data is positive. is the model actually any good?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h040",
+     "is the difference between group A and group B in this survey statistically significant?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h041",
+     "can you compare the benchmark results of these three models I trained and tell me which one is best",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h043",
+     "my landing page looks really cluttered, how can I lay it out better",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h044",
+     "suggest a colour palette and fonts for a calm meditation app",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h046",
+     "I need a logo direction and brand feel for my new bakery, something warm but modern",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h048",
+     "is my navigation menu confusing for first time users? it has 9 items at the top",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h049",
+     "can you check my login flow for security holes, we store passwords and session tokens",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h050",
+     "how do I make sure users can only see their own invoices and not other people's in my web app?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h051",
+     "we collect customers' addresses and phone numbers. what should we do to protect that data and stay on the right side of privacy rules",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h052",
+     "I think my home server might be vulnerable, what should I lock down?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h053",
+     "review my api for injection problems and weak access control before launch",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h054",
+     "which permissions should an intern account have on our shared drive so they cant leak client files",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h056",
+     "I have exams in 5 weeks across 6 subjects, build me a revision timetable",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h057",
+     "put together a roadmap for the next two quarters for our mobile app team, some tasks depend on others",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h058",
+     "we need to move offices by March 1st. what order should we do everything in?",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h059",
+     "can you schedule out my thesis writing so I finish by June, i have chapters 3 to 6 left",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h060",
+     "lay out the steps and deadlines for my wedding planning, ceremony is in 8 months",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h093",
+     "hey jarvis make me a portfolio website with a gallery and contact form",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h094",
+     "I want you to code a todo list web app with login and drag and drop",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h095",
+     "can you build a landing page for my yoga studio with booking",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h103",
+     "can you review it and tell me what you think of the numbers",
+     [
+      "clarify"
+     ],
+     "none"
+    ],
+    [
+     "h104",
+     "do a deep analysis please",
+     [
+      "clarify"
+     ],
+     "none"
+    ],
+    [
+     "h106",
+     "my python script that processes the sales csv is slow and the stats it prints look wrong. fix the code and check the numbers",
+     [
+      "forge+quantum"
+     ],
+     "quantum"
+    ],
+    [
+     "h107",
+     "I'm designing a login screen for my banking app. make it look nice and also make sure it's secure",
+     [
+      "muse+sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h108",
+     "plan out a 6 month schedule for launching my startup and tell me whether the market is big enough to justify it",
+     [
+      "chronos+titan"
+     ],
+     "titan"
+    ],
+    [
+     "h109",
+     "help me prove the central limit theorem and then show how to check it on my dataset of survey responses",
+     [
+      "athena+quantum"
+     ],
+     "quantum"
+    ],
+    [
+     "h110",
+     "research what studies say about remote work productivity, then help me decide whether to make my team fully remote",
+     [
+      "nexus+oracle"
+     ],
+     "oracle"
+    ]
+   ],
+   "accuracy": 0.5273,
+   "outcomes": {
+    "counts": {
+     "specialist answer": 11,
+     "quick answer": 2,
+     "assistant": 82,
+     "handed back": 15,
+     "dead end": 0,
+     "refusal or question shown": 0
+    },
+    "detail": [
+     [
+      "h001",
+      "assistant"
+     ],
+     [
+      "h002",
+      "assistant"
+     ],
+     [
+      "h003",
+      "assistant"
+     ],
+     [
+      "h004",
+      "assistant"
+     ],
+     [
+      "h005",
+      "handed back"
+     ],
+     [
+      "h006",
+      "assistant"
+     ],
+     [
+      "h007",
+      "assistant"
+     ],
+     [
+      "h008",
+      "handed back"
+     ],
+     [
+      "h009",
+      "assistant"
+     ],
+     [
+      "h010",
+      "specialist answer"
+     ],
+     [
+      "h011",
+      "specialist answer"
+     ],
+     [
+      "h012",
+      "handed back"
+     ],
+     [
+      "h013",
+      "handed back"
+     ],
+     [
+      "h014",
+      "assistant"
+     ],
+     [
+      "h015",
+      "assistant"
+     ],
+     [
+      "h016",
+      "assistant"
+     ],
+     [
+      "h017",
+      "assistant"
+     ],
+     [
+      "h018",
+      "assistant"
+     ],
+     [
+      "h019",
+      "handed back"
+     ],
+     [
+      "h020",
+      "assistant"
+     ],
+     [
+      "h021",
+      "assistant"
+     ],
+     [
+      "h022",
+      "handed back"
+     ],
+     [
+      "h023",
+      "assistant"
+     ],
+     [
+      "h024",
+      "handed back"
+     ],
+     [
+      "h025",
+      "assistant"
+     ],
+     [
+      "h026",
+      "specialist answer"
+     ],
+     [
+      "h027",
+      "assistant"
+     ],
+     [
+      "h028",
+      "assistant"
+     ],
+     [
+      "h029",
+      "specialist answer"
+     ],
+     [
+      "h030",
+      "assistant"
+     ],
+     [
+      "h031",
+      "assistant"
+     ],
+     [
+      "h032",
+      "assistant"
+     ],
+     [
+      "h033",
+      "assistant"
+     ],
+     [
+      "h034",
+      "assistant"
+     ],
+     [
+      "h035",
+      "assistant"
+     ],
+     [
+      "h036",
+      "handed back"
+     ],
+     [
+      "h037",
+      "specialist answer"
+     ],
+     [
+      "h038",
+      "handed back"
+     ],
+     [
+      "h039",
+      "assistant"
+     ],
+     [
+      "h040",
+      "assistant"
+     ],
+     [
+      "h041",
+      "assistant"
+     ],
+     [
+      "h042",
+      "handed back"
+     ],
+     [
+      "h043",
+      "assistant"
+     ],
+     [
+      "h044",
+      "assistant"
+     ],
+     [
+      "h045",
+      "specialist answer"
+     ],
+     [
+      "h046",
+      "assistant"
+     ],
+     [
+      "h047",
+      "specialist answer"
+     ],
+     [
+      "h048",
+      "assistant"
+     ],
+     [
+      "h049",
+      "assistant"
+     ],
+     [
+      "h050",
+      "assistant"
+     ],
+     [
+      "h051",
+      "assistant"
+     ],
+     [
+      "h052",
+      "assistant"
+     ],
+     [
+      "h053",
+      "assistant"
+     ],
+     [
+      "h054",
+      "assistant"
+     ],
+     [
+      "h055",
+      "specialist answer"
+     ],
+     [
+      "h056",
+      "assistant"
+     ],
+     [
+      "h057",
+      "assistant"
+     ],
+     [
+      "h058",
+      "assistant"
+     ],
+     [
+      "h059",
+      "assistant"
+     ],
+     [
+      "h060",
+      "assistant"
+     ],
+     [
+      "h061",
+      "assistant"
+     ],
+     [
+      "h062",
+      "assistant"
+     ],
+     [
+      "h063",
+      "assistant"
+     ],
+     [
+      "h064",
+      "assistant"
+     ],
+     [
+      "h065",
+      "assistant"
+     ],
+     [
+      "h066",
+      "assistant"
+     ],
+     [
+      "h067",
+      "assistant"
+     ],
+     [
+      "h068",
+      "assistant"
+     ],
+     [
+      "h069",
+      "assistant"
+     ],
+     [
+      "h070",
+      "assistant"
+     ],
+     [
+      "h071",
+      "assistant"
+     ],
+     [
+      "h072",
+      "assistant"
+     ],
+     [
+      "h073",
+      "assistant"
+     ],
+     [
+      "h074",
+      "assistant"
+     ],
+     [
+      "h075",
+      "assistant"
+     ],
+     [
+      "h076",
+      "assistant"
+     ],
+     [
+      "h077",
+      "assistant"
+     ],
+     [
+      "h078",
+      "assistant"
+     ],
+     [
+      "h079",
+      "assistant"
+     ],
+     [
+      "h080",
+      "assistant"
+     ],
+     [
+      "h081",
+      "assistant"
+     ],
+     [
+      "h082",
+      "assistant"
+     ],
+     [
+      "h083",
+      "assistant"
+     ],
+     [
+      "h084",
+      "assistant"
+     ],
+     [
+      "h085",
+      "assistant"
+     ],
+     [
+      "h086",
+      "assistant"
+     ],
+     [
+      "h087",
+      "assistant"
+     ],
+     [
+      "h088",
+      "assistant"
+     ],
+     [
+      "h089",
+      "assistant"
+     ],
+     [
+      "h090",
+      "assistant"
+     ],
+     [
+      "h091",
+      "specialist answer"
+     ],
+     [
+      "h092",
+      "specialist answer"
+     ],
+     [
+      "h093",
+      "assistant"
+     ],
+     [
+      "h094",
+      "assistant"
+     ],
+     [
+      "h095",
+      "assistant"
+     ],
+     [
+      "h096",
+      "specialist answer"
+     ],
+     [
+      "h097",
+      "assistant"
+     ],
+     [
+      "h098",
+      "assistant"
+     ],
+     [
+      "h099",
+      "assistant"
+     ],
+     [
+      "h100",
+      "assistant"
+     ],
+     [
+      "h101",
+      "quick answer"
+     ],
+     [
+      "h102",
+      "quick answer"
+     ],
+     [
+      "h103",
+      "assistant"
+     ],
+     [
+      "h104",
+      "assistant"
+     ],
+     [
+      "h105",
+      "handed back"
+     ],
+     [
+      "h106",
+      "handed back"
+     ],
+     [
+      "h107",
+      "assistant"
+     ],
+     [
+      "h108",
+      "handed back"
+     ],
+     [
+      "h109",
+      "handed back"
+     ],
+     [
+      "h110",
+      "handed back"
+     ]
+    ]
+   }
+  }
+ }
+}

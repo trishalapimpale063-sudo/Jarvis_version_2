@@ -76,9 +76,14 @@ def _():
 
 @check("Ultimate menu lists all features")
 def _():
-    acts = [a.text() for a in win._ultimate_button.menu().actions()]
-    assert len(acts) == 11 and "Agents" in acts, acts          # "Agents" (Command Center) added with the specialists
-    return " | ".join(acts)
+    top = win._ultimate_button.menu().actions()
+    acts = [a.text() for a in top if not a.menu()]
+    more = next(a.menu() for a in top if a.menu() and a.text() == "More")
+    deeper = [a.text() for a in more.actions()]
+    # all 11 features are still reachable: 8 at the top, 3 rarely used ones under More (9 Dec 2026)
+    assert len(acts) == 8 and "Agents" in acts, acts
+    assert deeper == ["Save a desktop background", "Performance & privacy", "Take the tour"], deeper
+    return " | ".join(acts) + " | More: " + ", ".join(deeper)
 
 
 @check("Core presets, palettes and power modes render")

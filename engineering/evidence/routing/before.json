@@ -1,0 +1,936 @@
+{
+ "threshold": 0.47,
+ "margin": 0.12,
+ "results": {
+  "dev": {
+   "cases": 120,
+   "passed": 59,
+   "false_specialist": 5,
+   "missed_specialist": 53,
+   "misses": [
+    [
+     "d001",
+     "How much will 5000 grow to in 10 years at 7% a year?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d002",
+     "My monthly expenses keep beating my income, can you look at my budget?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d003",
+     "what's the difference between gross margin and net margin for my shop",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d004",
+     "Should I pay off my car loan early or invest the money?",
+     [
+      "atlas",
+      "atlas+nexus"
+     ],
+     "none"
+    ],
+    [
+     "d006",
+     "Is a 12% return on this rental property any good after costs?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d007",
+     "Help me reconcile last month's bank statement with my spreadsheet",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "d008",
+     "I want to open a cloud kitchen, is there enough demand in Lisbon?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d009",
+     "who are the main competitors for a meal-kit subscription in India",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d010",
+     "How should I price my SaaS tool for small schools?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d011",
+     "Is my idea of renting out camera gear to students a viable business?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "d015",
+     "why does my function return None instead of the list",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d016",
+     "Can you look over this pull request and tell me what's wrong with it?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d017",
+     "I have a circular import between two modules, how do I untangle it?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d018",
+     "my react app freezes every time I click the save button",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d019",
+     "How should I split this 3000-line file into cleaner modules?",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d022",
+     "what do the latest papers say about microplastics in drinking water",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d023",
+     "A forwarded message says onions absorb viruses. Is that real?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d024",
+     "Gather credible sources on the history of the printing press",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d025",
+     "How reliable is this news site I keep seeing quoted?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d026",
+     "I can't decide between a job offer in Bangalore and staying in Lisbon. Help me weigh it up.",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d027",
+     "Poke holes in my plan to quit my job and freelance",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d029",
+     "What are the pros and cons of moving our team to a four-day week?",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "d031",
+     "Which option is less risky: renting or buying a flat right now?",
+     [
+      "nexus",
+      "atlas",
+      "atlas+nexus"
+     ],
+     "none"
+    ],
+    [
+     "d032",
+     "Differentiate x^3 sin x for me step by step",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d033",
+     "why does a spinning ice skater speed up when she pulls her arms in",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d034",
+     "Balance this equation: Fe + O2 -> Fe2O3",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d036",
+     "how many moles are in 36 grams of water",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d037",
+     "Walk me through how binary search works on a sorted list",
+     [
+      "athena",
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "d038",
+     "Explain how plants turn sunlight into sugar",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d040",
+     "check my survey spreadsheet for missing and duplicate answers",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d042",
+     "How do I tell if my classifier is overfitting?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d043",
+     "Compare the accuracy of these two models on my test set",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d044",
+     "find the outliers in this column of sensor readings",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "d045",
+     "Suggest a colour scheme and fonts for my bakery's website",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d047",
+     "My landing page looks cluttered. How can I make the layout cleaner?",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d049",
+     "Is this button text readable for people with poor eyesight?",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d050",
+     "what typography pairs well with a minimalist portfolio",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "d051",
+     "Review how my app stores user passwords",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d054",
+     "how do I harden my home server's SSH setup",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d055",
+     "Check my project's dependencies for known vulnerabilities",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d056",
+     "Is it safe that my API key is in the frontend code?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d057",
+     "Make me a revision timetable for my exams in three weeks",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d059",
+     "In what order should I do these tasks so the wedding is ready by June?",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d060",
+     "Plan out the next six weeks of my thesis writing",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d062",
+     "which tasks block each other in my house renovation",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "d063",
+     "Is my coffee shop idea viable, and what would the first-year cash flow look like?",
+     [
+      "atlas+titan"
+     ],
+     "atlas"
+    ],
+    [
+     "d064",
+     "Review the login code in my app for bugs and security holes",
+     [
+      "sentinel",
+      "forge+sentinel"
+     ],
+     "none"
+    ],
+    [
+     "d066",
+     "Design the onboarding screens and plan the sprints to build them",
+     [
+      "chronos+muse"
+     ],
+     "none"
+    ],
+    [
+     "d075",
+     "I need permission from my manager to work from home on Friday",
+     [
+      "none"
+     ],
+     "sentinel"
+    ],
+    [
+     "d076",
+     "my morning workflow is chaos lol, any quick motivation?",
+     [
+      "none"
+     ],
+     "chronos"
+    ],
+    [
+     "d077",
+     "What can I derive from the ending of that movie?",
+     [
+      "none"
+     ],
+     "athena"
+    ],
+    [
+     "d080",
+     "what's the best way to respect my roommate's privacy",
+     [
+      "none"
+     ],
+     "sentinel"
+    ],
+    [
+     "d095",
+     "Can you make a web page for my wedding RSVPs?",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "d097",
+     "Don't create the user interface yet, I'm still thinking",
+     [
+      "none"
+     ],
+     "muse"
+    ],
+    [
+     "d109",
+     "Calculate the torque on a 2 m wrench with 50 N of force",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d111",
+     "should we launch in Mumbai or Delhi first? weigh the risks",
+     [
+      "nexus",
+      "titan",
+      "nexus+titan"
+     ],
+     "none"
+    ],
+    [
+     "d112",
+     "Help me understand Newton's third law with everyday examples",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d114",
+     "Are there any studies showing that standing desks help back pain?",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "d115",
+     "What's the median and spread of these exam scores: 45, 67, 89, 90, 72?",
+     [
+      "quantum",
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "d116",
+     "Plan my study schedule for the physics exam",
+     [
+      "chronos"
+     ],
+     "athena"
+    ],
+    [
+     "d118",
+     "Make the home screen of my app feel friendlier and more modern",
+     [
+      "muse"
+     ],
+     "none"
+    ]
+   ],
+   "accuracy": 0.4917
+  },
+  "holdout": {
+   "cases": 110,
+   "passed": 58,
+   "false_specialist": 2,
+   "missed_specialist": 41,
+   "misses": [
+    [
+     "h001",
+     "if I put 400 a month into an index fund for 25 years at around 7%, roughly what do I end up with?",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h002",
+     "hey jarvis, can you work out whether I should pay off my car loan early or keep the cash in savings",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h003",
+     "my shop makes 12k a month but I never seem to have money at the end. where is it going? here are my expenses",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h004",
+     "explain how to read a balance sheet vs a profit and loss statement for my small company",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h006",
+     "can you help me set up a monthly budget, I earn 3200 after tax and rent is 1100",
+     [
+      "atlas"
+     ],
+     "none"
+    ],
+    [
+     "h007",
+     "I want to start a subscription box for dog treats. is that actually a viable business?",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "h009",
+     "hey jarvis how should I price my online tutoring platform so I beat the other ones",
+     [
+      "titan"
+     ],
+     "none"
+    ],
+    [
+     "h014",
+     "can you look over this function and tell me how to clean it up, its like 200 lines of nested ifs",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h015",
+     "pip install keeps failing with a version conflict between numpy and pandas",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h016",
+     "should i split my monolith into microservices or keep it as is? its a django app with 5 devs",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h017",
+     "what does this regex-heavy python script actually do? I inherited it and nobody explained it",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h018",
+     "my react component re-renders like crazy and I cant figure out why, can you review it",
+     [
+      "forge"
+     ],
+     "none"
+    ],
+    [
+     "h020",
+     "someone told me we only use 10% of our brains. is that true? check it properly please",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h021",
+     "is this website reliable? it claims a miracle cure for diabetes and cites a 'journal' I never heard of",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h023",
+     "I need peer reviewed papers on the effect of sleep deprivation on memory, with links",
+     [
+      "oracle"
+     ],
+     "none"
+    ],
+    [
+     "h025",
+     "I got two job offers, one pays more but is far away, the other is closer with better growth. help me decide",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h027",
+     "here's my plan to quit my job and travel for a year. poke holes in it, what am I assuming that could be wrong?",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h028",
+     "compare the best case and worst case if we move the company to a new city versus staying put",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h030",
+     "pros and cons of going back to university for a masters versus just working, think it through with me",
+     [
+      "nexus"
+     ],
+     "none"
+    ],
+    [
+     "h031",
+     "can you walk me through how to integrate x squared times sin x, step by step",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h032",
+     "why does ice float on water? I never really got it",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h033",
+     "explain how binary search works and why its O(log n)",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h034",
+     "hey jarvis i dont understand how mitosis differs from meiosis, can you teach me",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h035",
+     "balance this equation for me: Fe + O2 -> Fe2O3 and explain the steps",
+     [
+      "athena"
+     ],
+     "none"
+    ],
+    [
+     "h039",
+     "my classifier gets 95% accuracy but only 2% of the data is positive. is the model actually any good?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h040",
+     "is the difference between group A and group B in this survey statistically significant?",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h041",
+     "can you compare the benchmark results of these three models I trained and tell me which one is best",
+     [
+      "quantum"
+     ],
+     "none"
+    ],
+    [
+     "h043",
+     "my landing page looks really cluttered, how can I lay it out better",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h044",
+     "suggest a colour palette and fonts for a calm meditation app",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h046",
+     "I need a logo direction and brand feel for my new bakery, something warm but modern",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h048",
+     "is my navigation menu confusing for first time users? it has 9 items at the top",
+     [
+      "muse"
+     ],
+     "none"
+    ],
+    [
+     "h049",
+     "can you check my login flow for security holes, we store passwords and session tokens",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h050",
+     "how do I make sure users can only see their own invoices and not other people's in my web app?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h052",
+     "I think my home server might be vulnerable, what should I lock down?",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h053",
+     "review my api for injection problems and weak access control before launch",
+     [
+      "sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h056",
+     "I have exams in 5 weeks across 6 subjects, build me a revision timetable",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h057",
+     "put together a roadmap for the next two quarters for our mobile app team, some tasks depend on others",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h058",
+     "we need to move offices by March 1st. what order should we do everything in?",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h059",
+     "can you schedule out my thesis writing so I finish by June, i have chapters 3 to 6 left",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h060",
+     "lay out the steps and deadlines for my wedding planning, ceremony is in 8 months",
+     [
+      "chronos"
+     ],
+     "none"
+    ],
+    [
+     "h075",
+     "I need permission from my boss to leave early on friday, how do I ask nicely",
+     [
+      "none"
+     ],
+     "sentinel"
+    ],
+    [
+     "h077",
+     "my morning routine workflow is a mess, cheer me up",
+     [
+      "none"
+     ],
+     "chronos"
+    ],
+    [
+     "h093",
+     "hey jarvis make me a portfolio website with a gallery and contact form",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h094",
+     "I want you to code a todo list web app with login and drag and drop",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h095",
+     "can you build a landing page for my yoga studio with booking",
+     [
+      "project"
+     ],
+     "none"
+    ],
+    [
+     "h103",
+     "can you review it and tell me what you think of the numbers",
+     [
+      "clarify"
+     ],
+     "none"
+    ],
+    [
+     "h104",
+     "do a deep analysis please",
+     [
+      "clarify"
+     ],
+     "none"
+    ],
+    [
+     "h106",
+     "my python script that processes the sales csv is slow and the stats it prints look wrong. fix the code and check the numbers",
+     [
+      "forge+quantum"
+     ],
+     "quantum"
+    ],
+    [
+     "h107",
+     "I'm designing a login screen for my banking app. make it look nice and also make sure it's secure",
+     [
+      "muse+sentinel"
+     ],
+     "none"
+    ],
+    [
+     "h108",
+     "plan out a 6 month schedule for launching my startup and tell me whether the market is big enough to justify it",
+     [
+      "chronos+titan"
+     ],
+     "titan"
+    ],
+    [
+     "h109",
+     "help me prove the central limit theorem and then show how to check it on my dataset of survey responses",
+     [
+      "athena+quantum"
+     ],
+     "quantum"
+    ],
+    [
+     "h110",
+     "research what studies say about remote work productivity, then help me decide whether to make my team fully remote",
+     [
+      "nexus+oracle"
+     ],
+     "oracle"
+    ]
+   ],
+   "accuracy": 0.5273
+  }
+ }
+}

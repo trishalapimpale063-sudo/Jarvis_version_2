@@ -1,5 +1,39 @@
 # Engineering changelog
 
+## 9 Dec 2026 · Ultimate made useful, specialist routing measured (branch `feature/ultimate-real-use`)
+
+**Changed (Ultimate)**
+
+- **Desktop Copilot** can read apps you approve one at a time (*Approve another app…*), besides Notepad, VS Code and Acrobat.
+  - Password-manager, sign-in and consent apps can never be approved.
+  - Password and sign-in screens stay blocked in every app.
+  - *Forget added apps* undoes all approvals.
+- **Your World** is a dashboard, on by default:
+  - today's to-dos and reminders;
+  - upcoming Windows reminders;
+  - AI mode and voice;
+  - specialists verified against their reviewed files;
+  - battery, memory and disk.
+
+  An optional weather check (Experience settings → *Weather city*) runs only when you press it, and never in local-only mode.
+- **Visual Hub** has *Draw locally* (also the Enter key). Typing `Plan -> Build -> Ship`, `Jan: 4, Feb: 7`, `Jarvis: voice, memory` or a list draws it with no AI and nothing sent.
+- **Menu:** *Save a desktop background*, *Performance & privacy* and *Take the tour* moved under **More**. Nothing was removed.
+
+**Changed (routing, ADR-011)**
+
+- When JARVIS picks a specialist by itself and the specialist cannot do the request, JARVIS now answers instead of replying with template text such as "Task blocked. Missing task or host grant…". This affected 18 of 110 held-out requests, now 0. "Cannot do" covers missing files, input or topic, or a request outside the specialist's field. Safety refusals (a pasted card number, a deceptive plan), confirmations and integrity warnings are still shown, as before.
+- Everyday words (permission, privacy, derive, workflow, "don't create the UI yet") no longer send conversation to a specialist. False specialist went 5 → 0 on the tuning set and 2 → 0 on the held-out set.
+- Specialists you choose ("ask athena", also after "Jarvis,", `@forge`, the Agents panel) behave as before.
+
+**Added**
+
+- `tools/routing_eval.py` and `tests/fixtures/routing/`: 120 tuning cases and 110 held-out cases written independently.
+- `tests/test_routing_quality.py` (41 tests) and `tests/test_ultimate_real_use.py` (50 tests); no network, keys or models. 34 safeguards were mutation-checked.
+
+**Review.** An independent read-only review found 2 must-fix defects in the first hand-back (owner-chosen picks after "Jarvis,"; safety refusals handed back) and 2 should-fix ones (gaps in the sign-in title filter; *Refresh* ignored the off switch). All are fixed and tested, together with most nice-to-haves. See ADR-011 and ADR-012.
+
+**Not changed:** the `gemini-*-latest` fallback names. The one 404 in the logs (3 Dec, API v1, memory summary) does not show they fail everywhere, and they are already tried last.
+
 ## 6 Dec 2026 · Stage 1: specialist integrity check and basic CI (branch `stage1/specialist-integrity-ci`)
 
 **Correction (9 Dec 2026).** The CI workflow below was written on 6 Dec but could not be pushed until 9 Dec. Its first

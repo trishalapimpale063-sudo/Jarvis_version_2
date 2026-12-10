@@ -1,6 +1,7 @@
 """Only presentation preferences. Never read or rewrite the API-key document."""
 from dataclasses import asdict, dataclass
 import json
+import re
 from pathlib import Path
 import os
 import tempfile
@@ -19,6 +20,33 @@ CORNERS = ("Bottom right", "Bottom left", "Top right", "Top left")
 SHORTCUTS = ("Ctrl+Shift+F9", "Ctrl+Shift+F10", "Ctrl+Shift+F12", "Ctrl+Alt+F9")
 
 
+# Never approvable for Desktop Copilot, whatever a settings file says: sign-in, consent and password-manager windows.
+NEVER_COPILOT = frozenset({
+    # sign-in, consent and password-manager windows
+    "lockapp.exe", "logonui.exe", "consent.exe", "credentialuibroker.exe", "winlogon.exe",
+    "keepass.exe", "keepassxc.exe", "1password.exe", "bitwarden.exe", "dashlane.exe", "lastpass.exe", "enpass.exe",
+    "authy desktop.exe", "proton pass.exe", "pwsafe.exe", "keeweb.exe", "nordpass.exe", "roboform.exe",
+    "keeperpasswordmanager.exe", "keeper password manager.exe", "stpass.exe", "winauth.exe",
+    # hosts that run many different apps: approving one would approve all of them
+    "applicationframehost.exe", "explorer.exe", "python.exe", "pythonw.exe", "java.exe", "javaw.exe",
+    "rundll32.exe", "dllhost.exe", "mmc.exe", "svchost.exe", "msedgewebview2.exe"})
+_PROCESS = re.compile(r"[\w .()+-]{1,72}\.exe")
+
+
+def city(value) -> str:
+    return " ".join(value.split())[:60] if isinstance(value, str) else ""
+
+
+def approved_apps(value) -> tuple:
+    """A clean tuple of process names: lower case, .exe, never a blocked one, no duplicates, at most 40."""
+    out = []
+    for item in value if isinstance(value, (list, tuple)) else ():
+        name = item.strip().casefold() if isinstance(item, str) else ""
+        if _PROCESS.fullmatch(name) and name not in NEVER_COPILOT and name not in out:
+            out.append(name)
+    return tuple(out[:40])
+
+
 @dataclass(frozen=True, slots=True)
 class Preferences:
     preset: str = PRESETS[0]
@@ -31,8 +59,11 @@ class Preferences:
     topmost: bool = True
     push_to_talk: bool = False
     shortcut: str = SHORTCUTS[0]
-    briefing: bool = False
+    briefing: bool = False             # no longer used (Your World used to need it); kept so saved files still load
     tour_seen: bool = False
+    world_dashboard: bool = True       # Your World shows the local dashboard (owner's choice, 9 Dec 2026)
+    weather_city: str = ""             # optional: Your World offers a weather check for this city (cloud mode only)
+    copilot_apps: tuple = ()           # apps the owner approved for Desktop Copilot, as process names such as "chrome.exe"
 
     @classmethod
     def load(cls, path=None):
@@ -50,6 +81,10 @@ class Preferences:
             value = values.get(key, default)
             if isinstance(default, bool):
                 valid[key] = value if type(value) is bool else default
+            elif key == "weather_city":
+                valid[key] = city(value)
+            elif key == "copilot_apps":
+                valid[key] = approved_apps(value)
             elif isinstance(value, str) and value in choices[key]:
                 valid[key] = value
         return cls(**valid)

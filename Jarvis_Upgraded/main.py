@@ -1532,7 +1532,8 @@ class JarvisLive:
                     self._prime_voice_cancel = None
             from core.brain import make_spoken
             return types.FunctionResponse(id=fc.id, name=name, response={
-                "result": make_spoken(reply) if reply else "No specialist objective was identified in the current transcript.",
+                "result": make_spoken(reply) if reply else ("No specialist answer for this request. Answer the user "
+                                                            "yourself."),
                 "silent": True})
 
         if name == "save_memory":
