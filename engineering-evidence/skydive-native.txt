@@ -1,0 +1,5 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-y3eto3s0
+Synthetic visible control labels [('Button', 'Close', None), ('CheckBox', 'Dark mode', 0), ('Button', 'View', None), ('Edit', 'Search', None)]
+Dark mode is now on.
+Filled Search. Nothing was submitted.
+Passed native control discovery, password exclusion, toggle and fill on disposable window.

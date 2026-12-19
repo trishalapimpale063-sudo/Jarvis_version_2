@@ -27,6 +27,7 @@ from core import intent as intent_mod
 from core import llm_router as router
 from core import orchestrator
 from core import quick_answers
+from core.assistant_identity import current_name, display_name, without_address
 from core import tool_runtime
 from core.command_router import route as route_command
 from core.tool_bus import BUS
@@ -149,6 +150,8 @@ def clean_tool_text(s: str) -> str:
 
 
 def friendly_error(e: Exception) -> str:
+    if getattr(e, "kind", "") == "offline":
+        return str(e)
     if isinstance(e, router.LocalOnlyError):
         return ("Local-only mode is on, so I can't use a cloud AI model for this. Local tools still work. "
                 "To allow cloud answers again, set ai_mode to cloud.")
@@ -214,7 +217,7 @@ class Brain:
                  name_fn: Optional[Callable[[], str]] = None, user_fn: Optional[Callable[[], str]] = None,
                  speak_enabled_fn: Optional[Callable[[], bool]] = None):
         self.bus, self.ui, self.speak_cb = bus, ui, speak_cb
-        self._name_fn, self._user_fn = name_fn or (lambda: "JARVIS"), user_fn or (lambda: "sir")
+        self._name_fn, self._user_fn = name_fn or current_name, user_fn or (lambda: "sir")
         self._speak_enabled = speak_enabled_fn or (lambda: True)
         self._lock = threading.RLock()
         self._cancel = threading.Event()
@@ -248,7 +251,7 @@ class Brain:
 
     def system_prompt(self, *, solving: bool = False, detail: str = "normal", query: str = "", past: bool = False,
                       deep: bool = False, include_memory: bool = True, user_mood: str = "neutral") -> str:
-        name, user = self._name_fn() or "JARVIS", self._user_fn() or "sir"
+        name, user = display_name(self._name_fn()), self._user_fn() or "sir"
         mem = ""
         if include_memory:
             try:
@@ -280,15 +283,18 @@ class Brain:
             from core import deep_reasoning
             extra += deep_reasoning.block()
         stamp = time.strftime("%A, %d %B %Y, %H:%M")
-        return (f"You are {name}, {user}'s personal AI assistant living on their computer — like Iron Man's J.A.R.V.I.S.: "
-                f"brilliant, warm, quick-witted and loyal. Call the user \"{user}\" naturally (not in every sentence). "
+        return (f"You are {name}, the user's personal desktop AI assistant. Respond to this name and use it "
+                "when identifying yourself, even if older messages mention a previous name. "
+                f"Be warm, direct and quick-witted. Call the user \"{user}\" naturally (not in every sentence). "
                 f"Current date/time: {stamp}.\n\n{_RULES}\n\n{emotion.PROMPT_BLOCK}{extra}"
                 + (f"\n\nWHAT YOU KNOW ABOUT THE USER\n{mem}" if mem else ""))
 
     def _history(self, current: str) -> list[dict]:
         try:
-            from memory.conversation_manager import load_conversation
+            from memory.conversation_manager import load_conversation, threads
             msgs = load_conversation() or []
+            if msgs and msgs[-1].get("thread_id"):
+                msgs = threads(msgs).get(msgs[-1]["thread_id"], [])
         except Exception:
             msgs = []
         out = [{"role": m["role"], "content": str(m.get("content", ""))[:1500]}
@@ -297,14 +303,14 @@ class Brain:
             out.pop()                                    # the UI already stored the message we're answering
         return out
 
-    def _run_tool(self, name: str, args: dict) -> str:
+    def _run_tool(self, name: str, args: dict, progress=None) -> str:
         from core.operation_guard import interruptible
         from core.tool_result import ErrorKind, Status, ToolResult
         limit = tool_runtime.timeout_for(name)
         deadline = time.monotonic() + limit
         stopped = threading.Event()
         def run():
-            with interruptible(stopped):
+            with interruptible(stopped, progress):
                 return self.bus.run(name, args)
         ex = concurrent.futures.ThreadPoolExecutor(max_workers=1)
         future = ex.submit(run)
@@ -350,6 +356,8 @@ class Brain:
         text = (text or "").strip()
         if not text:
             return ""
+        if not specialist:
+            text = without_address(text, display_name(self._name_fn()))
         if source == "chat":
             from core.prime.projects import command
             def deliver(message, acknowledged=False):
@@ -369,6 +377,11 @@ class Brain:
             sink.begin()
             sink.end(reply, "neutral")
             return reply
+        try:                                             # core/safety: what the user named this turn, and a fresh taint state
+            from core.safety import note_user
+            note_user(text, source="chat" if source != "popup" else "popup")
+        except Exception as e:
+            print(f"[Brain] safety turn not recorded: {e}")
         with self._lock:
             self._cancel.clear()
             u_mood, u_strength = emotion.detect_user_mood(text)
@@ -380,9 +393,28 @@ class Brain:
             sink.status("Thinking…")
             spoken, reply, already_spoken = "", "", False
             try:
-                quick = None if specialist else quick_answers.answer(text)
+                quick = None if specialist else quick_answers.answer(text, name=display_name(self._name_fn()))
                 from core.prime.router import discussing_project
                 discussion = discussing_project(text)
+                long_cmd = None
+                if source == "chat" and not (specialist or scope):
+                    from core import long_task
+                    long_cmd = long_task.match(text)   # "long task: …", "break this into small steps: …", "resume long task"
+                if long_cmd:
+                    quick = long_task.handle(long_cmd[0], long_cmd[1], self.bus.declarations(exclude=BRAIN_EXCLUDE),
+                                             cancel=self._cancel, progress=sink.status)
+                elif source == "chat" and not (specialist or scope or discussion):
+                    from core import app_memory, work_queue
+                    preference = app_memory.command(text)
+                    if preference:
+                        speak = False
+                    request = preference or work_queue.control(text) or work_queue.plan(text)
+                    if isinstance(request, str):
+                        quick = request
+                    elif request:
+                        def run_queued(tool, args):
+                            return self._run_tool(tool, args, progress=sink.status)
+                        quick = work_queue.execute(request, run_queued, self._cancel, sink.status)
                 routed = None if quick or specialist or discussion else (route_command(text) if source == "chat" else None)
                 if discussion and not (quick or specialist) and source == "chat":
                     from core.command_router import council_match
@@ -391,8 +423,12 @@ class Brain:
                     from core.prime.router import RUN_ANALYSIS
                     if RUN_ANALYSIS.match(text):
                         routed = None
+                if routed:
+                    from core import egress, offline
+                    if routed[0] in egress.NETWORK_TOOLS and offline.disconnected():
+                        quick = "That request needs an internet connection. I can still answer offline questions and use local tools."
                 if quick:
-                    print("[Brain] instant answer (no model)")
+                    print("[Brain] local command or quick answer")
                     reply, spoken = quick, make_spoken(quick)
                 elif routed and self.bus.has(routed[0]):
                     print(f"[Brain] fast path → {routed[0]}")
@@ -426,18 +462,21 @@ class Brain:
                             sink.status("Consulting " + ", ".join(a.upper() for a in ((specialist,) if specialist else target.agents)))
                             planned = asyncio.run(consult(text, self._cancel, agent=specialist,
                                                           scope=scope, desktop_checked=True))
-                    if planned is None:
+                    if planned is None and source != "offline_voice":
                         planned = self._run_plan(text, sink)
                     if planned is not None:
                         reply, spoken = planned, make_spoken(planned)
                     else:
-                        reply, spoken = self._run_llm(text, sink, hard=looks_hard(text), user_mood=u_mood)
+                        if source == "offline_voice":
+                            reply, spoken = self._run_llm(text, sink, hard=False, offline_voice=True)
+                        else:
+                            reply, spoken = self._run_llm(text, sink, hard=looks_hard(text), user_mood=u_mood)
             except router.LLMError as e:
                 if getattr(e, "kind", "") == "cancelled":
                     reply = "Okay, stopped."
                 else:
                     print(f"[Brain] ⚠️ {e}")
-                    live = None if discussing_project(text) else self._ask_live(text, sink)
+                    live = None if source == "offline_voice" or discussing_project(text) else self._ask_live(text, sink)
                     if live:
                         reply, already_spoken = live, True
                     else:
@@ -464,7 +503,8 @@ class Brain:
         if self.live_answer is None:
             return None
         from core import egress
-        if egress.blocks_cloud():          # the live voice model is a cloud model too: never a fallback in local_only
+        from core import offline
+        if egress.blocks_cloud() or offline.disconnected():
             return None
         try:
             sink.chunk(router.RESET)
@@ -502,18 +542,40 @@ class Brain:
         engine.progress = sink.status
         return clean_tool_text(_report(engine.run_workflow(plan.steps, goal=text, runner=_dispatch_tool))) or "Done."
 
-    def _run_llm(self, text: str, sink: _Sink, hard: bool, extra_images=None, *, user_mood="neutral") -> tuple[str, str]:
-        tools = self.bus.declarations(exclude=BRAIN_EXCLUDE) if needs_tools(text) else None
+    def _run_llm(self, text: str, sink: _Sink, hard: bool, extra_images=None, *, user_mood="neutral",
+                 offline_voice=False) -> tuple[str, str]:
+        from core import offline, egress
+        local = offline_voice or offline.disconnected() or egress.blocks_cloud()
+        # Offline dictation can mishear an instruction. It cannot approve, plan or execute actions.
+        tools = self.bus.declarations(exclude=BRAIN_EXCLUDE) if not offline_voice and needs_tools(text) else None
+        if local and tools:
+            tools = [tool for tool in tools if tool.get("name") not in egress.NETWORK_TOOLS]
         past = intent_mod.analyze(text).refers_past
-        messages = [{"role": "system", "content": self.system_prompt(query=text, past=past, deep=hard, user_mood=user_mood)}] + self._history(text)
+        history = self._history(text)
+        if local and not tools and (not past or offline_voice):
+            # Preserve the current name and recent context without paying hundreds
+            # of prompt tokens for cloud voice formatting on a small CPU model.
+            prompt = (f"You are {display_name(self._name_fn())}, a desktop assistant working offline. "
+                      "Answer clearly and directly in the user's language. Explain steps when helpful. "
+                      "You cannot look up live facts or perform actions in this reply. Never invent results.")
+            if offline_voice:
+                prompt += (" This is a spoken answer. Use one or two short sentences, without Markdown. "
+                           "For computer actions ask the user to type the request in chat.")
+        else:
+            prompt = self.system_prompt(query=text, past=past, deep=hard, user_mood=user_mood)
+            if local:
+                prompt += "\nYou are offline. Do not claim access to live information."
+        messages = [{"role": "system", "content": prompt}] + (history[-4:] if local else history)
         messages.append({"role": "user", "content": text, "images": extra_images or []})
         carry = ""                                   # text the model wrote before / between tool calls
         for step in range(MAX_STEPS):
             filt = SpokenFilter(sink.chunk)
             res = router.chat(messages, tools=tools, hard=hard, need_vision=bool(extra_images and step == 0),
-                              stream_cb=filt.feed, cancel=self._cancel)
+                              stream_cb=filt.feed, cancel=self._cancel, **({"only": "local"} if local else {}))
             shown, spoken = filt.finish()
             if res.tool_calls and not tools:
+                if offline_voice:
+                    return "For computer actions while offline, please type the request in chat.", ""
                 return "Please describe what you would like explained. No tool was authorized for this question.", ""
             if not res.tool_calls:
                 final = shown or (res.text or "").strip()

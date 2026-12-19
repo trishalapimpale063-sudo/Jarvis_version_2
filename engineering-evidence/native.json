@@ -695,9 +695,9 @@
     "errors": []
   },
   "chronos": {
-    "code": 1,
+    "code": 0,
     "cases": 43,
-    "seconds": 14.69,
+    "seconds": 12.662,
     "skipped": 0,
     "outcomes": {
       "tests.test_agent.AgentTests.test_denied_and_injected": "ok",
@@ -727,6 +727,7 @@
       "tests.test_projects.Projects.test_memory_and_calendar_scope": "ok",
       "tests.test_projects.Projects.test_persistent_reminder_and_receipt": "ok",
       "tests.test_projects.Projects.test_templates_and_recursion": "ok",
+      "tests.test_protocol.ProtocolTests.test_nine_reference_contracts": "ok",
       "tests.test_protocol.ProtocolTests.test_reference_nested_and_gateway": "ok",
       "tests.test_queue.QueueTests.test_atomic_claim_and_duplicate_create": "ok",
       "tests.test_queue.QueueTests.test_crash_restore_and_transaction_rollback": "ok",
@@ -743,16 +744,6 @@
       "tests.test_scheduling.SchedulingTests.test_priority_budget_and_windows": "ok",
       "tests.test_scheduling.SchedulingTests.test_timezone_dst": "ok"
     },
-    "errors": [
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='atlas')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='titan')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='forge')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='oracle')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='nexus')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='athena')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='quantum')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='muse')",
-      "test_nine_reference_contracts (tests.test_protocol.ProtocolTests.test_nine_reference_contracts) (peer='sentinel')"
-    ]
+    "errors": []
   }
 }

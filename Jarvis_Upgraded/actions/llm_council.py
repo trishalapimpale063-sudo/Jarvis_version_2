@@ -1,5 +1,6 @@
-"""Ask the LLM Council (core/council.py): several models answer, review each other anonymously, and a chairman writes
-one cross-checked answer. Typed "ask the council: …" reaches this through core/command_router.py; voice through TOOL."""
+"""Ask the LLM Council (core/council.py): every model with a key answers, they debate each other's answers, review the
+improved answers anonymously, and a chairman writes the best overall answer. Typed "#council …", "Make LLM council …"
+or "ask the council: …" reaches this through core/command_router.py; voice through TOOL."""
 
 
 def council_action(parameters: dict, player=None) -> str:
@@ -11,7 +12,8 @@ def council_action(parameters: dict, player=None) -> str:
     from core import council
     from core.operation_guard import stop_event
     try:
-        result = council.run(question, quick=quick, cancel=stop_event())    # Stop in chat or voice ends the council
+        result = council.run(question, quick=quick, debate=not quick,
+                             cancel=stop_event())    # Stop in chat or voice ends the council
     except council.CouncilError as exc:
         return str(exc)
     return council.format_text(result)
@@ -19,16 +21,18 @@ def council_action(parameters: dict, player=None) -> str:
 
 TOOL = {
     "name": "llm_council",
-    "description": ("Asks the LLM Council: several AI models answer the question on their own, review each other's "
-                    "answers anonymously, and a chairman model writes one cross-checked answer. Use ONLY when the user "
-                    "explicitly asks for the council, several models' opinions, or a cross-checked answer: it takes a "
-                    "minute or two and makes several model calls. Pass the question in the user's own words and add "
-                    "nothing you know about the user. Read the council answer to the user."),
+    "description": ("Runs the LLM Council: every AI model the user has a key for answers on its own, the models debate "
+                    "and improve their answers, rank each other anonymously, and a chairman writes the best overall "
+                    "answer with a comparison of the models. Use ONLY when the user explicitly asks for it: 'make LLM "
+                    "council', 'LLM council', 'ask the council', '#council', several models' opinions, or a "
+                    "cross-checked answer. It takes two to five minutes and makes several model calls. Pass the "
+                    "question in the user's own words and add nothing you know about the user. Read the council's "
+                    "answer and which model was best to the user."),
     "parameters": {
         "type": "OBJECT",
         "properties": {
             "question": {"type": "STRING", "description": "The user's question, in full and in their words"},
-            "quick": {"type": "BOOLEAN", "description": "true to skip the peer review (faster, fewer calls)"},
+            "quick": {"type": "BOOLEAN", "description": "true to skip the debate and peer review (faster, fewer calls)"},
         },
         "required": ["question"],
     },

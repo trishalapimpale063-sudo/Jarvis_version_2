@@ -331,7 +331,9 @@ def _focus_window(title: str) -> str:
 def _screen_find(description: str) -> tuple[int, int] | None:
     try:
         from core import screen_reader as sr
-        local = sr.locate(sr.perceive(), description)            # by what it says, on this PC: no key, no quota
+        local, issue = sr.locate_checked(sr.perceive(), description)
+        if issue:
+            return None
         if local is not None:
             print(f"[ComputerControl] found '{local.label}' via {local.source}")
             return int(local.x), int(local.y)
@@ -514,14 +516,24 @@ def computer_control(
 
         if action == "screen_click":
             desc   = params.get("description", "")
-            coords = _screen_find(desc)
+            from core import screen_reader as sr, vision
+            before = sr.perceive()
+            local, issue = sr.locate_checked(before, desc)
+            if issue:
+                return "NOT VERIFIED: " + issue
+            coords = (local.x, local.y) if local else None
+            if not coords and before.image is not None:
+                shot = vision.shot_from_image(before.image, before.left, before.top,
+                                              title=before.title, process=before.process, lossless=True)
+                candidate = vision.locate(shot, desc)
+                if candidate:
+                    coords = (int(candidate["x"]), int(candidate["y"]))
             if coords:
-                from core import screen_reader as sr
-                before = sr.perceive(with_ocr=False, with_controls=False)
-                time.sleep(0.2)
+                if not sr.target_current(before, *coords):
+                    return "NOT VERIFIED: That target moved or is covered. No click was sent."
                 _click(x=coords[0], y=coords[1])
                 time.sleep(0.9)
-                after = sr.perceive(with_ocr=False, with_controls=False)
+                after = sr.perceive(before.hwnd, with_ocr=False, with_controls=False)
                 if sr.hash_distance(before.hash, after.hash) < 2:
                     return f"Clicked '{desc}' at {coords}, but NOT VERIFIED: the window did not change."
                 return f"Clicked '{desc}' at {coords}; the window changed."

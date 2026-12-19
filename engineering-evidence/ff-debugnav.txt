@@ -1,0 +1,15 @@
+Found test app FreefallSample  ·  JARVIS Freefall sample
+prepared 
+ready 
+busy 
+status Reading the selected window with local vision…
+highlight 
+status Step 1 · Preview
+step Requested Preview. Check the result in the app.
+reply Sent 1 step(s). Check the selected window.
+Elapsed time 4.85
+You  ·  Navigate to the preview of this project
+Requested Preview. Check the result in the app.
+Sent 1 step(s). Check the selected window.
+Still same test window? True
+Verified model-driven selection through app event.

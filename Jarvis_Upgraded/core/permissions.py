@@ -23,6 +23,8 @@ class Level(enum.IntEnum):
 _TOOL_LEVEL = {
     "consult_specialists": 1,  # voice transcript only, local analytical grants
     "llm_council": 1,          # only answers: sends the question (nothing else) to the council's models
+    "silent_mode": 1,          # only stops JARVIS speaking; listening and every other check stay as they were
+    "long_task": 1,            # every step inside it is judged on its own (like task_executor)
     "prime_review": 1,  # task-local callback for an approved analytical plan
     # Level 1
     "system_status": 1, "screen_process": 1, "observe_screen": 1, "recall_memory": 1, "web_search": 1, "weather_report": 1,
@@ -38,7 +40,12 @@ _TOOL_LEVEL = {
     "game_updater": 2, "ui_task": 2, "click_element": 2, "type_text": 2, "press_key": 2, "click_browser_element": 2,
     "fill_browser_field": 2, "browser_control": 1,
     "air_cursor": 2,                         # hands the mouse to hand gestures; stoppable at once (Ctrl+Alt+X, voice, UI)
+    "freefall": 2,                           # Freefall mode: the Freefall agent acts on the desktop; Esc twice stops it and
+                                             # its own gate asks (through JARVIS's card) before sending, paying or deleting
     "desktop_skill": 2,                      # learned skills drive apps; one with an irreversible step asks first (core/skills)
+    "knowledge_base": 2,                     # index/forget write JARVIS's own index only; search and status only read
+    "routines": 2,                           # saves a request to run later; each run is checked like a typed request
+    "ai_usage": 1,
     # Level 3
     "send_message": 3, "send_email": 3,
 }
@@ -52,6 +59,9 @@ _READ_ACTIONS = {
     "desktop_skill": {"discover", "list", "review", "status", "teach_start", "teach_anyway", "teach_stop", "teach_cancel"},
     "game_updater": {"list", "download_status", "schedule_status"},
     "code_helper": {"explain"},
+    "knowledge_base": {"search", "status", "list"},
+    "routines": {"list", "history"},
+    "freefall": {"status", "stop", "cancel"},
 }
 _BROWSER_READ = {"go_to", "search", "new_tab", "get_text", "get_url", "inspect", "inspect_page", "scroll", "back", "forward", "reload",
                  "list_browsers", "switch", "tabs", "switch_tab", "page_state", "wait_for", "extract_links", "close_tab"}

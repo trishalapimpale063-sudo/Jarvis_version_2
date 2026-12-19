@@ -1,0 +1,33 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-_hz3j_47
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0
+rootdir: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-_hz3j_47
+plugins: anyio-4.16.0
+collected 7 items
+
+tests\test_skydive.py F......
+
+================================== FAILURES ===================================
+_______ test_sidebar_search_cancel_delete_continue_restart_and_restore ________
+tests\test_skydive.py:75: in test_sidebar_search_cancel_delete_continue_restart_and_restore
+    second = ui.MainWindow("face.png")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4889: in __init__
+    self._chat_area.load_persistent_history(self._assistant_name)
+ui.py:3686: in load_persistent_history
+    messages = load_conversation()
+               ^^^^^^^^^^^^^^^^^^^
+memory\conversation_manager.py:47: in load_conversation
+    data, _source = safe_store.load(CONV_FILE, valid=lambda d: isinstance(d, (dict, list)),
+memory\safe_store.py:77: in load
+    log(f"{path.name} was damaged. I restored it from the backup taken at "
+memory\conversation_manager.py:48: in <lambda>
+    log=lambda m: print(f"[ConversationManager] \u26a0\ufe0f {m}"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py:19: in encode
+    return codecs.charmap_encode(input,self.errors,encoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   UnicodeEncodeError: 'charmap' codec can't encode characters in position 22-23: character maps to <undefined>
+=========================== short test summary info ===========================
+FAILED tests/test_skydive.py::test_sidebar_search_cancel_delete_continue_restart_and_restore
+========================= 1 failed, 6 passed in 3.87s =========================

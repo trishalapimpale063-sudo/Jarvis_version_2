@@ -9,8 +9,8 @@ import tempfile
 
 PATH = Path(__file__).resolve().parents[1] / "config" / "ultimate.json"
 PRESETS = ("Classic JARVIS", "Minimal AI", "Neural Intelligence", "Voice dots", "Original HUD",
-           "Claude style · Light", "Claude style · Dark")
-CLAUDE_PRESETS = PRESETS[5:]           # the whole window restyled (ultimate/claude_skin.py), no core canvas
+           "Claude style · Light", "Claude style · Dark", "Voice orb")
+CLAUDE_PRESETS = tuple(name for name in PRESETS if name.startswith("Claude style"))
 PALETTES = {"Ion Blue": "#57d8ec", "Deep Violet": "#a6adff", "Aurora": "#8de7c2"}
 STYLES = {"Current style": "", "Concise": "Lead with the answer and keep the wording short.",
           "Conversational": "Use natural, conversational language and short paragraphs.",
@@ -18,6 +18,8 @@ STYLES = {"Current style": "", "Concise": "Lead with the answer and keep the wor
 POWER = {"Normal": 33, "Low power": 100, "Still": 0}
 CORNERS = ("Bottom right", "Bottom left", "Top right", "Top left")
 SHORTCUTS = ("Ctrl+Shift+F9", "Ctrl+Shift+F10", "Ctrl+Shift+F12", "Ctrl+Alt+F9")
+ASSIST_SHORTCUTS = ("Ctrl+Shift+F8", "Ctrl+Alt+F8", "Ctrl+Shift+F7", "Off")
+ASSIST_SPEEDS = {"Normal": 900, "Careful": 2000, "Fast": 400}
 
 
 # Never approvable for Desktop Copilot, whatever a settings file says: sign-in, consent and password-manager windows.
@@ -49,7 +51,7 @@ def approved_apps(value) -> tuple:
 
 @dataclass(frozen=True, slots=True)
 class Preferences:
-    preset: str = PRESETS[0]
+    preset: str = "Voice orb"
     palette: str = next(iter(PALETTES))
     power: str = "Normal"
     style: str = next(iter(STYLES))
@@ -59,6 +61,10 @@ class Preferences:
     topmost: bool = True
     push_to_talk: bool = False
     shortcut: str = SHORTCUTS[0]
+    assist_shortcut: str = ASSIST_SHORTCUTS[0]
+    assist_speed: str = "Normal"
+    assist_instructions: str = ""
+    assist_read_aloud: bool = False
     briefing: bool = False             # no longer used (Your World used to need it); kept so saved files still load
     tour_seen: bool = False
     world_dashboard: bool = True       # Your World shows the local dashboard (owner's choice, 9 Dec 2026)
@@ -75,7 +81,8 @@ class Preferences:
         if not isinstance(values, dict):
             return cls()
         choices = {"preset": PRESETS, "palette": PALETTES, "power": POWER,
-                   "corner": CORNERS, "shortcut": SHORTCUTS, "style": STYLES}
+                   "corner": CORNERS, "shortcut": SHORTCUTS, "style": STYLES,
+                   "assist_shortcut": ASSIST_SHORTCUTS, "assist_speed": ASSIST_SPEEDS}
         valid = {}
         for key, default in asdict(cls()).items():
             value = values.get(key, default)
@@ -85,6 +92,8 @@ class Preferences:
                 valid[key] = city(value)
             elif key == "copilot_apps":
                 valid[key] = approved_apps(value)
+            elif key == "assist_instructions":
+                valid[key] = value.strip()[:300] if isinstance(value, str) else ""
             elif isinstance(value, str) and value in choices[key]:
                 valid[key] = value
         return cls(**valid)

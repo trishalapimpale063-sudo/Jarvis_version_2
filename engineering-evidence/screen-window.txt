@@ -1,0 +1,5 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-x2nmvgg7
+Read selected test window [('Skydive IJI test', (60, 113, 157, 127)), ('x', (452, 117, 459, 123)), ('Contents Examples', (79, 161, 230, 175)), ('Project reference 48217', (67, 246, 332, 269)), ('Zoom in', (231, 352, 286, 363))]
+Final tab and zoom label 0 Zoom in
+
+Verified selected-window OCR and fresh region check on synthetic text.

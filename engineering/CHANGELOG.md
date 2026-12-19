@@ -1,5 +1,20 @@
 # Engineering changelog
 
+## 10 Dec 2026 · Safety layer, local AI chat, document memory, routines, API server and traces ported from OpenJarvis (branch `feature/openjarvis-port`)
+
+**Added (ADR-015; guide: `engineering/OPENJARVIS_PORT.md`)**
+
+- **Safety layer** (`core/safety/`): protected files and folders are refused to AI tool calls; optional allowed folders; deleting, moving, renaming or overwriting something the user did not name asks first, even with confirmation cards off; instructions hidden in files, pages or screens are labelled and taint the rest of the request; keys and tokens are removed from tool output; cloud metadata addresses are refused.
+- **Local AI chat** (`core/providers/local_provider.py`): Ollama, LM Studio, llama.cpp, vLLM, Jan or any OpenAI-compatible server. Local-only mode answers with it instead of refusing; cloud mode falls back to it.
+- **Document memory** (`core/knowledge/`, tool `knowledge_base`): index folders; search by words (BM25) and, with a local embedding model, by meaning; protected files never indexed.
+- **Routines** (`core/routines/`, tool `routines`): saved requests JARVIS runs on a schedule, checked like typed requests.
+- **API server** (`core/api_server.py`): OpenAI-compatible, loopback only, token, chat only. Off by default.
+- **Traces** (`core/traces.py`, tool `ai_usage`): one metadata-only line per model call.
+
+**Tests:** 100 new tests in four files, all without network, keys or models. The four file attacks from the independent comparison report (unnamed delete, injected delete, `~/.ssh` read, `/etc/passwd` read) are stopped. Desktop suite on Linux: no new failures (remaining failures are Windows-only modules, as before).
+
+**Credits:** adapted from OpenJarvis (Apache-2.0), see `THIRD_PARTY_NOTICES.md` and `third_party/OpenJarvis/LICENSE`.
+
 ## 9 Dec 2026 · LLM Council in JARVIS; HackerRank Orchestrate preparation (branch `feature/llm-council`)
 
 **Added (LLM Council, ADR-013)**

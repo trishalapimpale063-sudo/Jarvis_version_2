@@ -1,0 +1,90 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-5shvuc9s
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Asus\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-5shvuc9s
+plugins: anyio-4.16.0
+collecting ... collected 64 items
+
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+
+======================== 64 passed, 1 warning in 6.24s ========================

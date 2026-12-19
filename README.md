@@ -16,6 +16,9 @@
 
 ## What's inside
 
+
+Say “initialize my free fall” for [Freefall mode](FREEFALL_WINDOWS.md): the Freefall agent does what you ask on the whole desktop. See [App memory and multi-step research](APP_MEMORY_AND_TASKS.md) for app memory and research.
+
 ```
 Jarvis_Upgraded/      The JARVIS desktop assistant (voice, screen, apps, tasks, memory, integrations)
 Agents/

@@ -43,8 +43,11 @@ class CouncilWindow(QDialog):
         self.members = QListWidget()
         self.members.setMaximumHeight(112)
         lay.addWidget(self.members)
-        self.quick = QCheckBox("Quick council: skip the peer review (fewer model calls)")
+        self.quick = QCheckBox("Quick council: skip the debate and peer review (fewer model calls)")
         lay.addWidget(self.quick)
+        self.debate = QCheckBox("Debate round: members criticise each other's answers and improve their own")
+        self.debate.setChecked(True)
+        lay.addWidget(self.debate)
         self.cost = plain()
         self.cost.setWordWrap(True)
         lay.addWidget(self.cost)
@@ -78,10 +81,15 @@ class CouncilWindow(QDialog):
         self.finished.connect(self._on_finished)
         self.members.itemChanged.connect(lambda _item: self.update_cost())
         self.quick.toggled.connect(lambda _on: self.update_cost())
+        self.quick.toggled.connect(lambda on: self.debate.setEnabled(not on))
+        self.debate.toggled.connect(lambda _on: self.update_cost())
         self.update_cost()
 
     def running(self):
         return self.cancel is not None
+
+    def debating(self):
+        return self.debate.isChecked() and not self.quick.isChecked()
 
     def refresh(self):
         """List who can sit on the council. Looking for Ollama models can take a couple of seconds, so off the UI thread."""
@@ -129,11 +137,11 @@ class CouncilWindow(QDialog):
         if not members:
             self.cost.setText("Choose at least one member.")
         else:
-            calls = self.engine.calls_needed(len(members), self.quick.isChecked())
+            calls = self.engine.calls_needed(len(members), self.quick.isChecked(), self.debating())
             cloud = [m.title for m in members if not m.local]
             where = ("Sends your question to " + ", ".join(cloud) + "." if cloud else
                      "Runs on this PC only; nothing leaves it.")
-            self.cost.setText(f"{where} At least {calls} model call(s); it usually takes a minute or two."
+            self.cost.setText(f"{where} At least {calls} model call(s); it usually takes two to five minutes."
                               + (" With one member you get that model's single answer, with no review: add a key "
                                  "or an Ollama model for a real council." if len(members) == 1 else ""))
         self.ask_button.setEnabled(bool(members) and not self.running())
@@ -147,7 +155,7 @@ class CouncilWindow(QDialog):
         if not members or self.running():
             return
         self.token += 1
-        token, cancel, quick = self.token, threading.Event(), self.quick.isChecked()
+        token, cancel, quick, debate = self.token, threading.Event(), self.quick.isChecked(), self.debating()
         self.cancel = cancel
         self.result = None                                   # the last answer must not sit under a new question
         self.answer.clear()
@@ -158,7 +166,7 @@ class CouncilWindow(QDialog):
 
         def work():
             try:
-                result = self.engine.run(question, members, quick=quick, cancel=cancel,
+                result = self.engine.run(question, members, quick=quick, cancel=cancel, debate=debate,
                                          progress=lambda text: self.progressed.emit(token, text))
                 self.finished.emit(token, result, "")
             except self.engine.CouncilError as exc:

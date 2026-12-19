@@ -1,0 +1,39 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-m7263jgy
+Thinking…
+1 of 2 · web search
+Looking for public sources…
+Read 1 of 3 sites · wikipedia.org
+Read 2 of 3 sites · nasa.gov
+Read 3 of 3 sites · nationalgeographic.org
+Summarizing the sources locally…
+2 of 2 · web search
+Looking for public sources…
+Read 1 of 3 sites · mit.edu
+Read 2 of 3 sites · wikipedia.org
+Read 3 of 3 sites · yale.edu
+Summarizing the sources locally…
+[Brain] local command or quick answer
+**2 of 2 tasks completed.**
+
+**how rainbows form**
+
+Read 3 of 3 sites using Bing + Wikipedia references.
+
+1. “Rainbows caused by sunlight always appear in the section of sky directly opposite the sun.” [wikipedia.org](https://en.wikipedia.org/wiki/Rainbow)
+
+2. “From the ground, typically, only the top portion of a rainbow is visible because directions toward the ground have fewer raindrops.” [nasa.gov](https://science.nasa.gov/image-article/apod-2014-september-30-a-full-circle-rainbow-over-australia/)
+
+3. “A rainbow is a multicolored arc made by light striking water droplets.” [nationalgeographic.org](https://education.nationalgeographic.org/resource/rainbow/)
+
+**solar panels**
+
+Solar panels use sunlight as a renewable and clean source of energy production, reducing greenhouse gas emissions as compared to hydrocarbon-sourced energy.
+
+Read 3 of 3 sites using Bing + Wikipedia references.
+
+1. “Solar panels use sunlight as a renewable and clean source of energy production, reducing greenhouse gas emissions as compared to hydrocarbon-sourced energy.” [wikipedia.org](https://en.wikipedia.org/wiki/Solar_panels)
+
+2. “For instance, “ floatovoltaics ” — solar panels floating on inland canals, wastewater lagoons, and other water bodies—are cheaper to build and more efficient…” [yale.edu](https://e360.yale.edu/features/putting-solar-panels-atop-parking-lots-a-green-energy-solution)
+
+3. “Mashable reporter Emmett Smith spotlights how MIT researchers have developed a new technique to clear dust from solar panels without using water.” [mit.edu](https://news.mit.edu/2022/solar-panels-dust-magnets-0311)
+OK. Two topics, six source links, no unfinished topic, no paid API.

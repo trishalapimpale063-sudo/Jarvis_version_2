@@ -458,9 +458,8 @@ def _shared_window():
         _SHARED["app"] = QApplication.instance() or QApplication(sys.argv)
         tmp = pathlib.Path(tempfile.mkdtemp()) / "api_keys.json"
         tmp.write_text(json.dumps({"gemini_api_key": "AIzaOLDKEY1234567890", "os_system": "windows"}))
-        patch.object(ui, "API_FILE", tmp).start()
-        patch.object(ui, "append_message", lambda *a, **k: None).start()
-        _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+        with patch.object(ui, "API_FILE", tmp), patch.object(ui, "append_message", lambda *a, **k: None):
+            _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
     return _SHARED["ui"], _SHARED["win"], _SHARED["app"]
 
 
@@ -468,6 +467,7 @@ class TestUiUpgrade(TmpConfig):
     def setUp(self):
         super().setUp()
         self.ui, self.win, self.app = _shared_window()
+        self.enterContext(patch.object(self.ui, "append_message", lambda *a, **k: None))
         self._api = patch.object(self.ui, "API_FILE", cm.CONFIG_FILE)
         self._api.start()
         if self.win._overlay is not None:

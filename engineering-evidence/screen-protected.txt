@@ -1,0 +1,5 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-697ojuzj
+This window contains a password field. Window reading is off here.
+Final tab and zoom label 0 Zoom in
+
+Verified password control stopped selected-window capture before rendering.

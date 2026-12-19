@@ -1,0 +1,31 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-5_1s4i3g
+FFF                                                                      [100%]
+================================== FAILURES ===================================
+_________ test_local_summary_cannot_add_numbers_orders_or_references __________
+tests\test_personal_tasks.py:240: in test_local_summary_cannot_add_numbers_orders_or_references
+    assert wr.supported("Solar panels convert sunlight into electricity.", facts)
+           ^^^^^^^^^^^^
+E   AttributeError: module 'core.web_reader' has no attribute 'supported'
+________________ test_shorthand_app_names_and_distinct_topics _________________
+tests\test_personal_tasks.py:250: in test_shorthand_app_names_and_distinct_topics
+    assert "2 of 2" in b.handle("Open Calculator and Notepad")
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+core\brain.py:457: in handle
+    planned = self._run_plan(text, sink)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_personal_tasks.py:36: in <lambda>
+    monkeypatch.setattr(b, "_run_plan", lambda *a, **k: pytest.fail("unexpected planner call"))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: unexpected planner call
+____________ test_repeated_research_commands_keep_separate_topics _____________
+tests\test_personal_tasks.py:263: in test_repeated_research_commands_keep_separate_topics
+    assert tasks == [("web_search", {"query": "comets", "mode": "research"})]
+E   AssertionError: assert [] == [('web_search... 'research'})]
+E     
+E     Right contains one more item: ('web_search', {'query': 'comets', 'mode': 'research'})
+E     Use -v to get more diff
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_local_summary_cannot_add_numbers_orders_or_references
+FAILED tests/test_personal_tasks.py::test_shorthand_app_names_and_distinct_topics
+FAILED tests/test_personal_tasks.py::test_repeated_research_commands_keep_separate_topics
+3 failed, 21 deselected in 0.94s

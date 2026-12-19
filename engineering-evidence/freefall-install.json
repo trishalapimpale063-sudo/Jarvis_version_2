@@ -1,0 +1,9 @@
+{
+  "source": "https://github.com/walidboulanouar/freefall.git",
+  "commit": "8fc22dd0255aebf05d1aa777dd2920ebdcdd472a",
+  "version": "freefall 0.3.0",
+  "dependencies": "No broken requirements found.",
+  "cli": "D:\\JARVIS_ECOSYSTEM\\.work\\freefall\\.venv\\Scripts\\freefall.exe",
+  "task_store_test": "Pass",
+  "identical_task_store_sha256": "9E22C442FA6684F688F49D46442D1FCB639D153A3B0326604449236271DF907E"
+}

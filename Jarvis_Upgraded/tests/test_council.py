@@ -74,7 +74,7 @@ def test_three_stages_with_anonymous_peer_review():
     assert len(fakes[1].prompts) == len(fakes[2].prompts) == 2
     assert result.calls == 7 == council.calls_needed(3)
     text = council.format_text(result)
-    assert "chaired by Alpha" in text and "1. Gamma (gamma-model): 1.00" in text and "not a benchmark" in text
+    assert "chaired by Alpha" in text and "| 1 | Gamma (gamma-model) | 1.00 |" in text and "not a benchmark" in text
     details = council.format_details(result)
     assert "Beta (beta-model): first answer" in details and "Gamma: review" in details
 
@@ -374,10 +374,10 @@ def test_the_typed_fast_path_runs_the_council_even_for_build_questions(monkeypat
 def test_the_tool_answers_or_explains(monkeypatch):
     from actions import llm_council
     assert llm_council.council_action({"question": "  "}) == "What should the council answer?"
-    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None: (_ for _ in ()).throw(CouncilError("no members")))
+    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None, debate=False: (_ for _ in ()).throw(CouncilError("no members")))
     assert llm_council.council_action({"question": "q?"}) == "no members"
     seen = []
-    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None: seen.append((q, quick)) or council.Result(
+    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None, debate=False: seen.append((q, quick)) or council.Result(
         q, "Yes.", "", "OpenAI", answers={"OpenAI": "Yes."}, calls=1))
     assert llm_council.council_action({"question": "q?", "quick": "true"}).startswith("**Council answer** (chaired by OpenAI)")
     assert seen == [("q?", True)]
@@ -389,11 +389,11 @@ def test_permission_level_and_time_limits():
     from core import permissions, tool_runtime
     assert permissions.classify("llm_council", {"question": "q"})[0] == permissions.Level.LOW
     assert not permissions.needs_runtime_gate("llm_council", {"question": "q"})
-    assert tool_runtime.timeout_for("llm_council") == 240.0
+    assert tool_runtime.timeout_for("llm_council") == 360.0
     tree = ast.parse((Path(__file__).resolve().parents[1] / "main.py").read_text(encoding="utf-8"))
     limits = next(ast.literal_eval(n.value) for n in tree.body if isinstance(n, ast.Assign)
                   and any(getattr(t, "id", "") == "_TOOL_TIMEOUTS" for t in n.targets))
-    assert limits["llm_council"] == 240.0 > 200.0                 # longer than the council's own 200 s budget
+    assert limits["llm_council"] == 360.0 > council.DEBATE_BUDGET     # longer than the debating council's own budget
 
 
 # ---- Ultimate · LLM Council window ----------------------------------------------------------------------------------
@@ -425,7 +425,7 @@ class Engine:
     def available_members(self):
         return list(self.members)
 
-    def run(self, question, members, quick=False, cancel=None, progress=None):
+    def run(self, question, members, quick=False, cancel=None, progress=None, debate=False):
         self.runs.append((question, [m.title for m in members], quick))
         progress("Asking 2 model(s) for their own answers…")
         if self.gate is not None:
@@ -448,9 +448,12 @@ def test_window_lists_members_and_shows_the_cost_before_asking():
     w = CouncilWindow(None, Engine(cloud("OpenAI", "Gemini", "DeepSeek")))
     w.refresh()
     assert pump(app, lambda: w.members.count() == 3)
-    assert w.cost.text().startswith("Sends your question to OpenAI, Gemini, DeepSeek. At least 7 model call(s)")
+    assert w.cost.text().startswith("Sends your question to OpenAI, Gemini, DeepSeek. At least 10 model call(s)")
+    w.debate.setChecked(False)                                     # without the debate round: the original count
+    assert "At least 7 model call(s)" in w.cost.text()
+    w.debate.setChecked(True)
     w.members.item(2).setCheckState(Qt.CheckState.Unchecked)
-    assert "OpenAI, Gemini. At least 5 model call(s)" in w.cost.text()
+    assert "OpenAI, Gemini. At least 7 model call(s)" in w.cost.text()
     w.quick.setChecked(True)
     assert "3 model call(s)" in w.cost.text()
     for i in range(2):

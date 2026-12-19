@@ -1,0 +1,4 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-bscdvpnh
+Desktop started with app learning on
+Observed simulated foreground change ('code.exe', 1160, 6)
+Pausing switches the foreground timer off

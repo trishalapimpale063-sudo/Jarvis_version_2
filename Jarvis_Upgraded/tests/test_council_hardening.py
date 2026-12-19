@@ -43,7 +43,7 @@ def test_the_tool_uses_the_stop_event_of_its_run(monkeypatch):
     from actions import llm_council
     from core.operation_guard import interruptible
     seen = []
-    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None: seen.append(cancel) or council.Result(
+    monkeypatch.setattr(council, "run", lambda q, quick=False, cancel=None, debate=False: seen.append(cancel) or council.Result(
         q, "Yes.", "", "OpenAI", answers={"OpenAI": "Yes."}, calls=1))
     stop = threading.Event()
     with interruptible(stop):

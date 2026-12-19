@@ -1,0 +1,20 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-ui1qhlya
+............FF...                                                        [100%]
+================================== FAILURES ===================================
+___________________ test_conversation_and_protected_actions ___________________
+tests\test_freefall_link.py:54: in test_conversation_and_protected_actions
+    assert link.read_only("Hello")
+E   AssertionError: assert False
+E    +  where False = <function read_only at 0x000001315AA7A840>('Hello')
+E    +    where <function read_only at 0x000001315AA7A840> = link.read_only
+_________________ test_offline_text_stays_on_fast_chat_model __________________
+tests\test_freefall_link.py:67: in test_offline_text_stays_on_fast_chat_model
+    assert local.chat_models(server)[0] == "ollama::qwen2.5:1.5b"
+E   AssertionError: assert 'ollama::qwen3-vl:2b' == 'ollama::qwen2.5:1.5b'
+E     
+E     - ollama::qwen2.5:1.5b
+E     + ollama::qwen3-vl:2b
+=========================== short test summary info ===========================
+FAILED tests/test_freefall_link.py::test_conversation_and_protected_actions
+FAILED tests/test_freefall_link.py::test_offline_text_stays_on_fast_chat_model
+2 failed, 15 passed in 1.64s

@@ -1,0 +1,17 @@
+Found test app FreefallSample  ·  JARVIS Freefall sample
+status Loading local speech. The microphone is still off…
+prepared 
+ready 
+listening 
+heard click the preview button
+busy 
+highlight 
+status Step 1 · Preview
+step Requested Preview. Check the result in the app.
+step Sent 1 step(s). Check the selected window.
+status Speaking locally · Voice pauses during playback. Esc twice to stop.
+idle 
+end Stopped with Esc twice.
+Stop result Stopped with Esc twice.
+Verified voice to action using synthesized audio, an app event, and two simulated Esc events.
+Local Windows voice response bytes 152366

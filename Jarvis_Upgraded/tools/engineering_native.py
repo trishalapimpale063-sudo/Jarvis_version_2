@@ -27,6 +27,7 @@ def suites(destination, only=None, contracts=False):
             pkg.verify()
             shutil.copytree(pkg.directory/peer, scratch/pkg.directory.name/peer,
                             ignore=shutil.ignore_patterns("__pycache__"))
+            shutil.copy2(pkg.directory/"agent.json", scratch/pkg.directory.name/"agent.json")
         for agent in ([only] if only else VERSIONS):
             pkg = registry.package(agent)
             pkg.verify()

@@ -146,8 +146,13 @@ class _Saved:
         if key in self._d:
             return False
         self._d[key] = value
-        w.destroyed.connect(lambda _=None, k=key: self._d.pop(k, None))
+        # Qt holds a weak reference to a bound method. A closure here can keep
+        # the cache alive and lose its default arguments during cyclic cleanup.
+        w.destroyed.connect(self._discard)
         return True
+
+    def _discard(self, obj: QObject) -> None:
+        self._d.pop(sip.unwrapinstance(obj), None)
 
     def items(self) -> list[tuple]:
         return [(sip.wrapinstance(k, QWidget), v) for k, v in list(self._d.items())]

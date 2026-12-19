@@ -1,0 +1,18 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-idok9nid
+FF                                                                       [100%]
+================================== FAILURES ===================================
+____________________ test_real_bus_forwards_local_progress ____________________
+tests\test_personal_tasks.py:377: in test_real_bus_forwards_local_progress
+    assert any("Read 2 of 3" in row.get("text", "") for row in feed if row.get("type") == "status")
+E   assert False
+E    +  where False = any(<generator object test_real_bus_forwards_local_progress.<locals>.<genexpr> at 0x000001D6135F0E40>)
+---------------------------- Captured stdout call -----------------------------
+[Brain] local command or quick answer
+________________ test_voice_batch_can_be_dispatched_by_planner ________________
+tests\test_personal_tasks.py:392: in test_voice_batch_can_be_dispatched_by_planner
+    assert reply is not None
+E   assert None is not None
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_real_bus_forwards_local_progress - ...
+FAILED tests/test_personal_tasks.py::test_voice_batch_can_be_dispatched_by_planner
+2 failed, 29 deselected in 2.09s

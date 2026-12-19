@@ -1,0 +1,17 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-ihmkws1c
+FF.                                                                      [100%]
+================================== FAILURES ===================================
+______________ test_chat_source_opens_only_reviewed_https_links _______________
+tests\test_personal_tasks.py:327: in test_chat_source_opens_only_reviewed_https_links
+    assert browser and not browser.openLinks() and not browser.openExternalLinks()
+E   assert (None)
+________________ test_multi_task_cannot_become_a_search_string ________________
+tests\test_personal_tasks.py:343: in test_multi_task_cannot_become_a_search_string
+    assert command_router.route("Search Google for astronomy then email it to Alice") is None
+E   AssertionError: assert ('web_search', {'query': 'astronomy then email it to Alice'}) is None
+E    +  where ('web_search', {'query': 'astronomy then email it to Alice'}) = <function route at 0x0000014332C3C220>('Search Google for astronomy then email it to Alice')
+E    +    where <function route at 0x0000014332C3C220> = command_router.route
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_chat_source_opens_only_reviewed_https_links
+FAILED tests/test_personal_tasks.py::test_multi_task_cannot_become_a_search_string
+2 failed, 1 passed, 26 deselected in 0.76s

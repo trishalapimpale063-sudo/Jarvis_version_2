@@ -1,0 +1,11 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-8yhu07uz
+F                                                                        [100%]
+================================== FAILURES ===================================
+______________ test_native_label_questions_need_one_clear_result ______________
+tests\test_freefall_link.py:74: in test_native_label_questions_need_one_clear_result
+    assert link.label_answer("What is the reference number in this window?", ["Project reference 48217"]) == "Project reference 48217"
+           ^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'core.freefall_link' has no attribute 'label_answer'
+=========================== short test summary info ===========================
+FAILED tests/test_freefall_link.py::test_native_label_questions_need_one_clear_result
+1 failed, 18 deselected in 0.56s

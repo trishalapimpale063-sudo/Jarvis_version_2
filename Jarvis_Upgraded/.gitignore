@@ -18,6 +18,11 @@ config/whatsapp_web/
 
 # ── Personal data the assistant accumulates about you ─────────────────────────
 memory/long_term.json
+memory/app_usage.sqlite3*
+memory/pending_research.sqlite3*
+# Long tasks (17 Dec 2026): your goals, their results and the examples learned from them
+memory/long_tasks.json
+memory/long_task_playbook.json
 memory/conversation_history.json
 memory/tasks/
 memory/prime-projects/
@@ -42,6 +47,9 @@ IMPLEMENTATION_REPORT.md
 # Personal development prompt used while upgrading this copy; not part of the app.
 master_prompt.txt
 memory/*.db
+memory/*.db-wal
+memory/*.db-shm
+memory/traces*.jsonl
 
 # ── Python build noise ────────────────────────────────────────────────────────
 __pycache__/
@@ -84,3 +92,7 @@ config/integrations.json*
 # Jarvis Ultimate local settings and notebook
 config/ultimate.json
 memory/ultimate_notes.sqlite3*
+
+# Freefall (walidboulanouar/freefall, MIT): third-party, cloned unmodified and installed by tools/install_freefall.ps1
+freefall/
+freefall_env/

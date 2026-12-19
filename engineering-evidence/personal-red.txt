@@ -1,0 +1,88 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u
+FFFFF.FFFFFFFF                                                           [100%]
+================================== FAILURES ===================================
+________________ test_full_research_request[query0-XYZ thing] _________________
+tests\test_personal_tasks.py:22: in test_full_research_request
+    assert command_router.route(query) == ("web_search", {"query": topic, "mode": "research"})
+E   AssertionError: assert None == ('web_search', {'query': 'XYZ thing', 'mode': 'research'})
+E    +  where None = <function route at 0x000002B8ACED40E0>('search XYZ thing in the google and get the information about the XYZ things then visiting into the various websites. get the XYZ thing')
+E    +    where <function route at 0x000002B8ACED40E0> = command_router.route
+_ test_full_research_request[Search Google for solar panels then visit three websites and summarize the findings-solar panels] _
+tests\test_personal_tasks.py:22: in test_full_research_request
+    assert command_router.route(query) == ("web_search", {"query": topic, "mode": "research"})
+E   AssertionError: assert ('web_search'...he findings'}) == ('web_search'...: 'research'})
+E     
+E     At index 1 diff: {'query': 'solar panels then visit three websites and summarize the findings'} != {'query': 'solar panels', 'mode': 'research'}
+E     Use -v to get more diff
+_ test_full_research_request[Search for Mars on Google and give me a summary from different websites-Mars] _
+tests\test_personal_tasks.py:22: in test_full_research_request
+    assert command_router.route(query) == ("web_search", {"query": topic, "mode": "research"})
+E   AssertionError: assert None == ('web_search', {'query': 'Mars', 'mode': 'research'})
+E    +  where None = <function route at 0x000002B8ACED40E0>('Search for Mars on Google and give me a summary from different websites')
+E    +    where <function route at 0x000002B8ACED40E0> = command_router.route
+_ test_full_research_request[Look up how clouds form online and get information from multiple sites-how clouds form] _
+tests\test_personal_tasks.py:22: in test_full_research_request
+    assert command_router.route(query) == ("web_search", {"query": topic, "mode": "research"})
+E   AssertionError: assert None == ('web_search', {'query': 'how clouds form', 'mode': 'research'})
+E    +  where None = <function route at 0x000002B8ACED40E0>('Look up how clouds form online and get information from multiple sites')
+E    +    where <function route at 0x000002B8ACED40E0> = command_router.route
+_ test_full_research_request[Research solar energy across several websites-solar energy] _
+tests\test_personal_tasks.py:22: in test_full_research_request
+    assert command_router.route(query) == ("web_search", {"query": topic, "mode": "research"})
+E   AssertionError: assert None == ('web_search', {'query': 'solar energy', 'mode': 'research'})
+E    +  where None = <function route at 0x000002B8ACED40E0>('Research solar energy across several websites')
+E    +    where <function route at 0x000002B8ACED40E0> = command_router.route
+___________________________ test_order_and_failure ____________________________
+tests\test_personal_tasks.py:43: in test_order_and_failure
+    reply = b.handle("Open Calculator and then open Notepad then open Paint")
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+core\brain.py:447: in handle
+    planned = self._run_plan(text, sink)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_personal_tasks.py:36: in <lambda>
+    monkeypatch.setattr(b, "_run_plan", lambda *a, **k: pytest.fail("unexpected planner call"))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: unexpected planner call
+_____________________ test_multiple_actions_and_research ______________________
+tests\test_personal_tasks.py:49: in test_multiple_actions_and_research
+    from core import work_queue
+E   ImportError: cannot import name 'work_queue' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+_______________ test_retry_after_offline_only_repeats_research ________________
+tests\test_personal_tasks.py:60: in test_retry_after_offline_only_repeats_research
+    from core import work_queue
+E   ImportError: cannot import name 'work_queue' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+________________________ test_private_and_quoted_tasks ________________________
+tests\test_personal_tasks.py:73: in test_private_and_quoted_tasks
+    from core import work_queue
+E   ImportError: cannot import name 'work_queue' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+________________ test_front_apps_pause_forget_and_persistence _________________
+tests\test_personal_tasks.py:86: in test_front_apps_pause_forget_and_persistence
+    from core.app_memory import AppMemory
+E   ModuleNotFoundError: No module named 'core.app_memory'
+____________________ test_page_content_instead_of_snippets ____________________
+tests\test_personal_tasks.py:111: in test_page_content_instead_of_snippets
+    from core import web_reader as wr
+E   ImportError: cannot import name 'web_reader' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+__________________ test_discards_unsuitable_pages_and_links ___________________
+tests\test_personal_tasks.py:129: in test_discards_unsuitable_pages_and_links
+    from core import web_reader as wr
+E   ImportError: cannot import name 'web_reader' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+__________________ test_research_cancellation_and_local_mode __________________
+tests\test_personal_tasks.py:139: in test_research_cancellation_and_local_mode
+    from core import web_reader as wr
+E   ImportError: cannot import name 'web_reader' from 'core' (D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-a8n32i2u\core\__init__.py)
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_full_research_request[query0-XYZ thing]
+FAILED tests/test_personal_tasks.py::test_full_research_request[Search Google for solar panels then visit three websites and summarize the findings-solar panels]
+FAILED tests/test_personal_tasks.py::test_full_research_request[Search for Mars on Google and give me a summary from different websites-Mars]
+FAILED tests/test_personal_tasks.py::test_full_research_request[Look up how clouds form online and get information from multiple sites-how clouds form]
+FAILED tests/test_personal_tasks.py::test_full_research_request[Research solar energy across several websites-solar energy]
+FAILED tests/test_personal_tasks.py::test_order_and_failure - Failed: unexpec...
+FAILED tests/test_personal_tasks.py::test_multiple_actions_and_research - Imp...
+FAILED tests/test_personal_tasks.py::test_retry_after_offline_only_repeats_research
+FAILED tests/test_personal_tasks.py::test_private_and_quoted_tasks - ImportEr...
+FAILED tests/test_personal_tasks.py::test_front_apps_pause_forget_and_persistence
+FAILED tests/test_personal_tasks.py::test_page_content_instead_of_snippets - ...
+FAILED tests/test_personal_tasks.py::test_discards_unsuitable_pages_and_links
+FAILED tests/test_personal_tasks.py::test_research_cancellation_and_local_mode
+13 failed, 1 passed in 1.23s

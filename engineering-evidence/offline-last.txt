@@ -1,0 +1,4 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-ige4x81q
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed, 1 warning in 12.15s

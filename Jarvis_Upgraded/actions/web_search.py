@@ -275,20 +275,8 @@ def _news(query: str) -> str:
 
 
 def _research(query: str) -> str:
-    """
-    Deep dive — asks Gemini for a comprehensive answer with context.
-    Falls back to a wider DDG fetch.
-    """
-    research_query = (
-        f"Comprehensive, detailed explanation of: {query}. "
-        "Include background context, key facts, current state, and important nuances."
-    )
-    try:
-        return _gemini_search(research_query)
-    except Exception as e:
-        print(f"[WebSearch] ⚠️ Research Gemini failed ({e}) — DDG fallback...")
-        results = _ddg_search(query, max_results=10)
-        return _format_ddg(query, results)
+    from core.web_reader import research
+    return research(query)
 
 
 def _price(query: str) -> str:
@@ -350,6 +338,8 @@ def web_search(
     if items and mode not in ("compare",):
         mode = "compare"
 
+    if mode == "research" and not items:
+        return _research(query)
     if player:
         player.write_log(f"[Search:{mode}] {query or ', '.join(items)}")
 
@@ -360,8 +350,6 @@ def web_search(
             return _compare(items, aspect)
         if mode == "news":
             return _news(query)
-        if mode == "research":
-            return _research(query)
         if mode == "price":
             return _price(query)
         return _search(query)

@@ -1,0 +1,11 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-u3u273mr
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_preview_aligns_with_windows_dpi_only_when_the_padding_is_empty _____
+tests\test_freefall_link.py:87: in test_preview_aligns_with_windows_dpi_only_when_the_padding_is_empty
+    assert link.trim_unpainted(frame, (460, 255)).size == (460, 255)
+           ^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'core.freefall_link' has no attribute 'trim_unpainted'
+=========================== short test summary info ===========================
+FAILED tests/test_freefall_link.py::test_preview_aligns_with_windows_dpi_only_when_the_padding_is_empty
+1 failed, 19 deselected in 0.16s

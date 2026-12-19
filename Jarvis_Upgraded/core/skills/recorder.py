@@ -393,10 +393,10 @@ class DesktopProbe:
             return {}
         try:
             from core import screen_reader as sr
-            ctrls = sr._uia_controls(int(hwnd), budget=1.5, limit=80)
+            ctrls = sr.window_controls(int(hwnd), budget=1.5, limit=80)
         except Exception:
             ctrls = []
-        named = [[c.role, c.name[:60]] for c in ctrls if c.name][:60]
+        named = [[c.role, c.name[:60]] for c in ctrls if c.name and c.role not in ("Document", "Edit", "Text")][:60]
         return {"process": window.get("process", ""), "title": (window.get("title") or "")[:120], "controls": named}
 
 

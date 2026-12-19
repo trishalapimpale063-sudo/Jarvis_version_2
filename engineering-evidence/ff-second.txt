@@ -1,0 +1,29 @@
+Found test app FreefallSample  ·  JARVIS Freefall sample
+end This window contains a password field. Window reading is off here.
+Blocked test password field
+Found test app FreefallSample  ·  JARVIS Freefall sample
+ready 
+busy 
+highlight 
+reply Highlighted Preview in the preview. No input sent.
+busy 
+status Reading the selected window with local vision…
+reply 48217
+Answer latency 39.1
+Guide response: You  ·  Show me Preview
+Highlighted Preview in the preview. No input sent.
+You  ·  What is the reference number in the selected window?
+48217
+busy 
+highlight 
+reply Highlighted Preview in the preview. No input sent.
+ready 
+busy 
+highlight 
+status Step 1 · Night mode
+step Night mode is now on.
+highlight 
+status Step 2 · Preview
+step Requested Preview. Check the result in the app.
+reply Sent 2 step(s). Check the selected window.
+Verified app events in order. No input sent in Guide.

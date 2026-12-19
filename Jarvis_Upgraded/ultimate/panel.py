@@ -1,5 +1,6 @@
 """Presentation controller; all automation still runs through the existing session."""
 from dataclasses import replace
+from pathlib import Path
 import os
 from time import monotonic, time
 from math import ceil
@@ -14,6 +15,7 @@ from PyQt6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialo
 from core.emotion import chip
 from core.presentation import Presentation, task_snapshot
 from .canvas import CoreCanvas
+from .orb_chat import OrbChat
 from .hotkey import PressShortcut
 from .notebook import Notebook
 from .claude_skin import skin_for
@@ -134,7 +136,9 @@ class Panel(QObject):
             ("LLM Council", self.council),
             ("Agents", self.agents),
             ("Your World", self.world), ("Notes & reminders", self.notes),
-            ("Desktop Copilot & documents", self.copilot), ("Anywhere setup & status", self.anywhere),
+            ("App memory", self.app_memory),
+            ("Freefall on / off", self.freefall), ("Desktop Copilot & documents", self.copilot),
+            ("Anywhere setup & status", self.anywhere),
             ("All settings & integrations", window._open_settings_hub),
         ):
             menu.addAction(QAction(title, menu, triggered=callback))
@@ -144,6 +148,9 @@ class Panel(QObject):
                                 ("Take the tour", self.tour)):
             more.addAction(QAction(title, more, triggered=callback))
         button.setMenu(menu)
+        self.orb = OrbChat(self)
+        from .app_usage import Sampler
+        self.sampler = Sampler(self)
         window.installEventFilter(self)
         container.installEventFilter(self)
         self.apply(self.prefs)
@@ -243,6 +250,8 @@ class Panel(QObject):
         return bar
 
     def eventFilter(self, source, event):
+        if getattr(self, "window", None) is None:       # a late widget event after the panel was torn down
+            return False
         if source is self.window._center_container and event.type() == QEvent.Type.Resize:
             self.canvas.setGeometry(source.rect())
             self.canvas.set_safe_insets(self.window.hud._safe_top, self.window.hud._safe_bot)
@@ -268,11 +277,15 @@ class Panel(QObject):
         self.mic.setVisible(prefs.push_to_talk)
         old = prefs.preset == "Original HUD"
         claude = prefs.preset in CLAUDE_PRESETS
+        if self.orb.active and prefs.preset != "Voice orb":
+            self.orb.disable()
         self.window.hud.setVisible(old)
         self.canvas.setVisible(not old and not claude)
         skin_for(self.window).set(("dark" if prefs.preset.endswith("Dark") else "light") if claude else None)
         self._sync_alert_buttons()
         self.canvas.configure(prefs)
+        if prefs.preset == "Voice orb":
+            self.orb.enable()
         if self.mini is not None:
             self._destroy_mini()
         self.refresh()
@@ -285,7 +298,7 @@ class Panel(QObject):
             flags |= Qt.WindowType.WindowStaysOnTopHint
         mini = self.mini = QWidget(self.window, flags)
         mini.setObjectName("ultimate_float")
-        mini.setWindowTitle("Jarvis floating assistant")
+        mini.setWindowTitle(f"{self.window._assistant_name} floating assistant")
         mini.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         mini.setStyleSheet(STYLE)
         main = QHBoxLayout(mini)
@@ -364,6 +377,11 @@ class Panel(QObject):
             self.state._error_until = now + 4
         state = self.state.state(task, recovering)
         detail = state.title()
+        if self.state.connection == "local":
+            model = getattr(self.state, "local_model", "") or "Local AI"
+            detail = "Offline · " + model + (" · " + detail if state != "IDLE" else "")
+        elif self.state.connection == "preparing":
+            detail = "Offline · Starting local AI…"
         if self.state.recording:
             detail = "Recording · release to send"
         elif self.state.muted and state in {"IDLE", "DISCONNECTED"}:
@@ -375,6 +393,9 @@ class Panel(QObject):
             detail += " · " + self._hotkey_error
         if now < self._notice_until:
             detail += " · " + self._notice
+        from core.freefall_agent import AGENT as _freefall
+        if _freefall.active:                           # so a second click on Freefall is never a surprise "off"
+            detail += " · Freefall on" + (f": {_freefall.current[:60]}" if _freefall.current else "")
         self._task_id = None
         if task:
             detail += f"   |   {task.goal} · {task.status.replace('_', ' ').title()} · {task.step}"
@@ -408,6 +429,8 @@ class Panel(QObject):
         elif self.mini is not None:
             self.mini.hide()
         self.canvas.pace()
+        if self.orb.active:
+            self.orb.refresh(state)
         legacy = self.window.hud
         legacy_on = legacy.isVisible() and not self.window.isMinimized()
         if legacy_on and not legacy._tmr.isActive():
@@ -468,6 +491,9 @@ class Panel(QObject):
         self.state.recording = False
 
     def stop(self):
+        from core.freefall_agent import AGENT
+        if AGENT.proc is not None:
+            AGENT.cancel_current()
         self.abort()
         requested = self.cancel_backend(self._task_id)
         self.window._do_interrupt()
@@ -476,6 +502,10 @@ class Panel(QObject):
 
     def close(self):
         self._closed = True
+        from core.freefall_agent import AGENT
+        if AGENT.active:
+            AGENT.stop()
+        self.sampler.timer.stop()
         self._tick_timer.stop()
         self._reminder_timer.stop()
         if self.hotkey is not None:
@@ -483,6 +513,15 @@ class Panel(QObject):
             QApplication.instance().removeNativeEventFilter(self.hotkey)
         if self.mini is not None:
             self._destroy_mini()
+
+    def app_memory(self):
+        self.sampler.show()
+
+    def freefall(self):
+        """Menu and sidebar: turn Freefall mode on or off (core/freefall_agent.py)."""
+        from core.freefall_agent import AGENT
+        self.notify(AGENT.stop() if AGENT.active else AGENT.start())
+        self.refresh()
 
     def settings(self):
         d = QDialog(self.window)

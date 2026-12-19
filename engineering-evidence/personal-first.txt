@@ -1,0 +1,10 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-k6rej4v7
+..........F...                                                           [100%]
+================================== FAILURES ===================================
+________________ test_front_apps_pause_forget_and_persistence _________________
+tests\test_personal_tasks.py:86: in test_front_apps_pause_forget_and_persistence
+    from core.app_memory import AppMemory
+E   ModuleNotFoundError: No module named 'core.app_memory'
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_front_apps_pause_forget_and_persistence
+1 failed, 13 passed in 1.22s

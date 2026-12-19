@@ -1,0 +1,27 @@
+{
+  "mode": "Windows desktop source copy with simulated connectivity, mock cloud and real loopback Ollama",
+  "turns": [
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "Answer in one short sentence. Why do leaves look green?",
+      "answer": "Leaves look green because they contain chlorophyll, a green pigment that absorbs light energy for photosynthesis.",
+      "first_token_seconds": 0.239,
+      "elapsed_seconds": 0.922
+    },
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "What is the capital of France? Reply with one word.",
+      "answer": "Paris",
+      "first_token_seconds": 0.131,
+      "elapsed_seconds": 0.161
+    }
+  ],
+  "local_model": "ollama::qwen2.5:1.5b",
+  "ready_seconds": 4.818,
+  "identity": "I'm Aria, your assistant on this computer. I can open apps, play music, send messages, read your screen, search the web and answer questions.",
+  "desktop_reply": "The sky appears blue because the shorter blue wavelength light scatters more from the Earth's surface and through the atmosphere, making the color dominant in our perception.",
+  "desktop_elapsed_seconds": 1.303,
+  "voice_input": "Why do leaves look green",
+  "voice_reply": "Leaves appear green because they reflect and absorb green light wavelengths in the visible light spectrum. Green light is in the middle of the color spectrum, between blue and yellow. When sunlight hits a leaf, it contains all colors of the light spectrum. The green light is reflected, making the leaf appear green to our eyes.\n\nHowever, this green light isn't absorbed by the leaf itself; it's the way light interacts with the pigments inside the leaf. Chlorophyll, which gives leaves their green color, absorbs most of the other colors in the light spectrum except green. The leaf then reflects and transmits the green light, which we see as the typical green color.\n\nLeaves also contain other pigments like carotenoids, which can give them yellow, orange, or red hues depending on the leaf's species and environment. The absorption and reflection of light by leaves is important for photosynthesis, a process that allows plants to convert light energy into chemical energy.",
+  "returned_provider": "openai"
+}

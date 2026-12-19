@@ -87,34 +87,37 @@ class DesktopDriver:
 
     def controls(self, hwnd: int) -> list:
         from core import screen_reader as sr
-        return sr._uia_controls(hwnd, budget=2.5, limit=500)
+        return sr.window_controls(hwnd, budget=2.5, limit=500)
 
     def locate(self, hwnd: int, target: Target) -> Optional[tuple[int, int, str]]:
         """The control by meaning: UI Automation first, then visible text. None when it is not there."""
         from core import screen_reader as sr
-        roles = [target.role] if target.role else None
-        if target.automation_id and not re.search(r"\d{4,}", target.automation_id):      # long numbers are generated ids
-            try:
-                from pywinauto import Desktop
-                spec = Desktop(backend="uia").window(handle=hwnd).child_window(
-                    auto_id=target.automation_id, **({"control_type": target.role} if target.role else {}))
-                if spec.exists(timeout=1.0):
-                    r = spec.wrapper_object().rectangle()
-                    if r.width() > 2 and r.height() > 2:
-                        return (r.left + r.right) // 2, (r.top + r.bottom) // 2, "uia-id"
-            except Exception:
-                pass
-        view = sr.perceive(hwnd, with_ocr=False, with_controls=True)
-        if target.name:
-            f = sr.find_control(view, target.name, roles=roles) or sr.find_control(view, target.name)
-            if f:
-                return f.x, f.y, "uia"
-        label = target.text or target.name
+        from core import screen_targets as targets
+
+        def checked(view, x, y, source):
+            if view.hwnd != hwnd or not sr.target_current(view, x, y):
+                raise StepFailed("The recorded target moved or is covered.", "target_missing")
+            return x, y, source
+
+        view = sr.perceive(hwnd, with_ocr=bool(target.text), with_controls=True)
+        if target.automation_id and not re.search(r"\d{4,}", target.automation_id):
+            matches = [c for c in view.controls if c.automation_id == target.automation_id
+                       and targets.has_role(c, target.role)]
+            if matches:
+                c = matches[0]
+                if (len(matches) > 1 or not c.enabled or
+                        target.name and targets.key(c.name) != targets.key(target.name)):
+                    raise StepFailed("The recorded control changed or its ID is ambiguous.", "target_missing")
+                return checked(view, *c.center, "uia-id")
+        label = target.name or target.text
         if label:
-            view = sr.perceive(hwnd, with_ocr=True, with_controls=False)
-            f = sr.find_text(view, label)
-            if f:
-                return f.x, f.y, "ocr"
+            # Recorded labels are literal. "First Name" and "New tab" are not instructions.
+            hit, issue = sr.locate_checked(view, f'"{label}"', control_type=target.role,
+                                           allow_ocr=bool(target.text) and not target.name)
+            if issue:
+                raise StepFailed(issue, "target_missing")
+            if hit:
+                return checked(view, hit.x, hit.y, hit.source)
         return None
 
     def focused(self) -> dict:
@@ -345,7 +348,9 @@ class SkillRunner:
             return "waited"
         if step.kind == "tool":
             from core.tool_bus import BUS
-            res = BUS.execute(step.tool, step.args)
+            from core.safety import trusted
+            with trusted("learned skill"):     # the user demonstrated these steps; protected files stay refused
+                res = BUS.execute(step.tool, step.args)
             if not res.ok and res.finished:
                 raise StepFailed(f"Step {step.id} ({step.tool}) did not work: {res.output[:160]}", "step_failed")
             return res.output[:120]

@@ -1,0 +1,27 @@
+{
+  "mode": "Windows desktop source copy with simulated connectivity, mock cloud and real loopback Ollama",
+  "turns": [
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "Answer in one short sentence. Why do leaves look green?",
+      "answer": "Leaves look green because they contain chlorophyll, which gives them their green color and allows them to photosynthesize.",
+      "first_token_seconds": 0.239,
+      "elapsed_seconds": 1.055
+    },
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "What is the capital of France? Reply with one word.",
+      "answer": "Paris",
+      "first_token_seconds": 0.134,
+      "elapsed_seconds": 0.169
+    }
+  ],
+  "local_model": "ollama::qwen2.5:1.5b",
+  "ready_seconds": 2.203,
+  "identity": "I'm Aria, your assistant on this computer. I can open apps, play music, send messages, read your screen, search the web and answer questions.",
+  "desktop_reply": "The sky appears blue because the shorter blue light waves scatter more easily in the Earth's atmosphere, scattering more than longer red light waves. This causes blue light to scatter more and scatter towards our eyes, making the sky appear blue.",
+  "desktop_elapsed_seconds": 1.701,
+  "voice_input": "Why do leaves look green",
+  "voice_reply": "Leaves appear green because they reflect green light and absorb other colors. This is due to the presence of chlorophyll, a green pigment that plants use to photosynthesize. The other colors in the light are absorbed by the leaves for energy.",
+  "returned_provider": "openai"
+}

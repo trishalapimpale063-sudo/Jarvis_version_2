@@ -9,8 +9,9 @@ WM_HOTKEY = 0x0312
 
 
 class PressShortcut(QAbstractNativeEventFilter):
-    def __init__(self, window, begin, finish, abort):
+    def __init__(self, window, begin, finish, abort, *, hotkey_id=HOTKEY_ID, once=False):
         super().__init__()
+        self.hotkey_id, self.once = hotkey_id, once
         self.window, self.begin, self.finish, self.abort = window, begin, finish, abort
         self.registered = False
         self.hwnd = 0
@@ -33,15 +34,17 @@ class PressShortcut(QAbstractNativeEventFilter):
         vk = 0x6F + int(fn[1:])
         second_mask, second_key = (4, 0x10) if second == "Shift" else (1, 0x12)
         self.hwnd = int(self.window.winId())
-        self.registered = bool(self._user.RegisterHotKey(self.hwnd, HOTKEY_ID, 0x4000 | 2 | second_mask, vk))
+        self.registered = bool(self._user.RegisterHotKey(self.hwnd, self.hotkey_id, 0x4000 | 2 | second_mask, vk))
         self.keys = (vk, 0x11, second_key) if self.registered else ()
         return "" if self.registered else f"{shortcut} is unavailable. Try another shortcut."
 
     def nativeEventFilter(self, event_type, message):
         if self.registered and bytes(event_type) in (b"windows_generic_MSG", b"windows_dispatcher_MSG"):
             msg = wintypes.MSG.from_address(int(message))
-            if msg.message == WM_HOTKEY and msg.hWnd == self.hwnd and msg.wParam == HOTKEY_ID:
-                if not self.timer.isActive() and self._held() and self.begin():
+            if msg.message == WM_HOTKEY and msg.hWnd == self.hwnd and msg.wParam == self.hotkey_id:
+                if self.once:
+                    self.begin()
+                elif not self.timer.isActive() and self._held() and self.begin():
                     self.timer.start()
                 return True, 0
         return False, 0
@@ -57,6 +60,6 @@ class PressShortcut(QAbstractNativeEventFilter):
     def close(self):
         self.timer.stop()
         if self.registered:
-            self._user.UnregisterHotKey(self.hwnd, HOTKEY_ID)
+            self._user.UnregisterHotKey(self.hwnd, self.hotkey_id)
             self.registered = False
         self.abort()

@@ -1,0 +1,12 @@
+Found test app FreefallSample  ·  JARVIS Freefall sample
+prepared 
+ready 
+busy 
+status Reading the selected window with local vision…
+pause Local vision couldn’t answer. Try a named control or check Ollama and Qwen3-VL.
+Elapsed time 40.32
+You  ·  Navigate to the preview of this project
+Local vision couldn’t answer. Try a named control or check Ollama and Qwen3-VL.
+Traceback (most recent call last):
+  File "<stdin>", line 53, in <module>
+AssertionError

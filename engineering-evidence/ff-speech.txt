@@ -1,0 +1,2 @@
+Local synthetic voice trials ['Jarvis, click the preview button.', 'Jarvis, click the preview button.']
+['click the preview button', 'click the preview button']

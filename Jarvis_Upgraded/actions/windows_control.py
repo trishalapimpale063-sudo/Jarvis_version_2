@@ -191,21 +191,19 @@ def click_ui_element(
     computer_observer.activate_window(target_w.hwnd)
     time.sleep(0.2)
 
-    control = computer_observer.find_control(
-        target_window=target_w.hwnd,
-        name=element_name,
-        control_type=control_type,
-    )
-
-    if not control:
+    from core import screen_reader as sr
+    view = sr.perceive(target_w.hwnd, with_ocr=False)
+    hit, issue = sr.locate_checked(view, element_name, control_type=control_type, allow_ocr=False)
+    if issue:
+        return "Paused. " + issue
+    if not hit:
         return f"UI element '{element_name or control_type}' not found in '{target_w.title}'."
-
-    center = control.get("center")
-    if center and _PYAUTOGUI:
-        pyautogui.click(center[0], center[1])
-        return f"Clicked UI element '{control.get('text') or element_name}' [{control.get('control_type')}] at {center}."
-
-    return f"Located element '{control.get('text')}' but could not simulate click."
+    if not _PYAUTOGUI:
+        return f"Located element '{hit.label}' but could not simulate click."
+    if view.pid != target_w.pid or view.title != target_w.title or not sr.target_current(view, hit.x, hit.y):
+        return "Paused. The target changed or is covered."
+    pyautogui.click(hit.x, hit.y)
+    return f"Clicked UI element '{hit.label or element_name}' at {(hit.x, hit.y)}."
 
 
 def handle_dialog(action: str = "accept", value: str = "", title: str = "") -> str:

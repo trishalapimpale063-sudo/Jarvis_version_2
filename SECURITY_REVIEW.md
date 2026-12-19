@@ -19,3 +19,7 @@
 4. After human review, update the one corresponding value in core/prime/approved.py, review the diff and rerun the relevant suites. The comparison command has no write mode.
 
 No external security target was contacted. The security evidence is local and defensive.
+
+## Follow-up on Windows
+
+In the expanded checkout, Python 3.13 treated single-slash paths as relative on Windows. The allowed-folder guard now recognizes the root component before applying its folder comparison. The dedicated policy and tool-invocation tests both passed on the follow-up run. This check does not prove coverage of every junction, normalization case or tool-specific way of resolving a relative path. The desktop name field also strips markup and control characters and limits the stored name to 40 characters. A name is a presentation preference and grants no tool privileges.

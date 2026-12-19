@@ -1,0 +1,14 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-ydgvozln
+[Brain] instant answer (no model)
+**how rainbows form**
+
+Rainbows are formed by the refraction, dispersion, and reflection of sunlight in water droplets.
+
+Read 3 of 3 sites using Bing + Wikipedia references.
+
+1. “Rainbows caused by sunlight always appear in the section of sky directly opposite the sun.” [wikipedia.org](https://en.wikipedia.org/wiki/Rainbow)
+
+2. “Rainbows are primarily formed through the refraction, dispersion, and reflection of sunlight in water droplets.” [luxwisp.com](https://www.luxwisp.com/facts-about-rainbows/)
+
+3. “A rainbow is a multicolored arc made by light striking water droplets.” [nationalgeographic.org](https://education.nationalgeographic.org/resource/rainbow/)
+OK. Three sources, no unfinished topic, no paid API.

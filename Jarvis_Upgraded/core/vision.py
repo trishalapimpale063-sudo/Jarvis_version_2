@@ -20,7 +20,7 @@ import os
 import platform
 import re
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 from core import llm_router as router
 
@@ -42,6 +42,7 @@ class Shot:
     process: str = ""
     monitor: int = 1
     hash: str = ""
+    observation: object = field(default=None, repr=False, compare=False)
 
     def to_screen(self, nx: float, ny: float) -> tuple[int, int]:
         """Normalised 0..1000 (x → right, y ↓ down) → absolute screen pixels."""
@@ -151,13 +152,15 @@ def shot_from_image(img, left: int, top: int, *, title: str = "", process: str =
 
 
 def capture(target: str = "active", *, max_edge: int = 2000, quality: int = 90, grid: bool = False,
-            hide_own=None, show_own=None) -> Shot:
+            hide_own=None, show_own=None, with_evidence=False) -> Shot:
     """target: 'active' (monitor holding the user's window) | 'window' (just that window) | 'all'."""
     import mss
     from PIL import Image
     from core import screen_reader as sr
     _dpi_aware()
     info = _user_window_info()
+    if target == "window" and (not info.get("hwnd") or not info.get("rect")):
+        raise RuntimeError("No active application window is available.")
     fg = active_window_info()
     own_in_front = bool(fg) and fg.get("pid") == os.getpid()
     minimised_self = False
@@ -191,7 +194,18 @@ def capture(target: str = "active", *, max_edge: int = 2000, quality: int = 90, 
         if r - l > 50 and b - t > 50:
             img = img.crop((l - left, t - top, r - left, b - top))
             left, top = l, t
+        else:
+            raise RuntimeError("Too little of the selected window is visible.")
     rw, rh = img.size
+    if with_evidence:
+        # Keep the model image, OCR coordinates and pre-click comparison on the same frame.
+        shot = shot_from_image(img, left, top, title=info.get("title", ""), process=info.get("process", ""),
+                               max_edge=max_edge, quality=quality, lossless=True)
+        shot.monitor = idx
+        shot.observation = sr.View(hwnd=info.get("hwnd", 0), pid=info.get("pid", 0), title=shot.title,
+                                   process=shot.process, left=left, top=top, width=rw, height=rh, image=img,
+                                   lines=sr.ocr_image(img, left, top))
+        return shot
     digest = _ahash(img)
     scale = min(1.0, max_edge / float(max(rw, rh)))
     if scale < 1.0:
@@ -292,17 +306,29 @@ def locate(shot: Shot, description: str) -> dict | None:
               'All coordinates are integers normalised to 0-1000 relative to this image (0,0 = top-left, 1000,1000 = bottom-right). '
               'point = the centre of the element\'s clickable area.')
     out = extract_json(_vision(prompt, shot))
-    if not isinstance(out, dict) or not out.get("found"):
+    if not isinstance(out, dict) or out.get("found") is not True:
+        return None
+    def normalized(v):
+        return type(v) in (int, float) and 0 <= v <= 1000
+    box = out.get("box")
+    if box is not None and (not isinstance(box, (list, tuple)) or len(box) != 4
+                            or not all(map(normalized, box)) or box[0] >= box[2] or box[1] >= box[3]):
         return None
     pt = out.get("point")
     if isinstance(pt, (list, tuple)) and len(pt) == 2:
         y, x = pt
+        if not normalized(x) or not normalized(y):
+            return None
+        if box and not (box[0] <= y <= box[2] and box[1] <= x <= box[3]):
+            return None
     else:
         box = out.get("box")
         if not (isinstance(box, (list, tuple)) and len(box) == 4):
             return None
         y, x = (box[0] + box[2]) / 2, (box[1] + box[3]) / 2
     sx, sy = shot.to_screen(x, y)
+    if not (shot.left <= sx < shot.left + shot.region_w and shot.top <= sy < shot.top + shot.region_h):
+        return None
     return {"x": sx, "y": sy, "label": str(out.get("label") or description), "box": out.get("box")}
 
 
@@ -353,7 +379,7 @@ def read_screen(question: str = "", target: str = "active", hide_own=None, show_
         if understanding:
             body.append(understanding)
         if ocr_text:
-            body.append("EXACT TEXT VISIBLE IN THE WINDOW (top to bottom):\n" + ocr_text)
+            body.append("VISIBLE TEXT AND CONTROL LABELS (local reading, verify small print and digits):\n" + ocr_text)
         parts.append("ON-SCREEN CONTENT:\n" + "\n\n".join(body))
     else:
         parts.append("(The window shows no readable text.)")

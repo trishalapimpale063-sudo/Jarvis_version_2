@@ -4,6 +4,39 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-015 · OpenJarvis capabilities adapted, not imported (10 Dec 2026)
+
+**Context.** The comparison with OpenJarvis (rated 8.2 vs JARVIS 6.7 on 9 Dec) and `FEATURE_PARITY_MATRIX.md` listed
+the same gaps: no protection against an AI tool call reading keys or deleting unnamed files (0 of 4 attacks blocked); no
+local model for desktop chat; no other local servers; no semantic memory; no scheduled agent; no OpenAI-compatible
+endpoint; no model-call traces.
+
+**Decision.** Port the four highest-value areas by adapting OpenJarvis's code (Apache-2.0) into JARVIS's own
+architecture, never by adding OpenJarvis as a dependency:
+
+* every rule sits behind `core/tool_runtime.invoke`, the one doorway, so no route can skip it;
+* settings live in `config/api_keys.json`;
+* local-only stays governed by `core/egress.py`. Discovery only probes addresses egress allows, so ADR-009 is unchanged.
+
+Each adapted file names its OpenJarvis source and changes. Licence and notices are in `THIRD_PARTY_NOTICES.md`.
+
+**Choices worth recording.**
+
+1. **Safety asks with `always=True`.** Confirmation cards are off by default (12 Nov 2026), so an ask that respected
+   that setting would never stop anything. Safety asks are about actions the user did not request, so they always show.
+2. **Turn state is process-wide, not a context variable.** Tool calls run on executors that do not carry context. The
+   stricter rules (unnamed changes, taint, local addresses) apply only while a user turn is active (15-minute expiry),
+   so UI shortcuts and tests without a turn behave as before. Protected files are refused always.
+3. **The SSRF check does no DNS lookup.** A desktop browser resolves names itself, and a lookup on every navigation
+   would slow it down and fail offline. Literal, disguised and local-suffix hosts are judged instead.
+4. **No new required dependency.** Cron is a small built-in parser (no croniter), the API server uses the standard
+   library, the knowledge store uses SQLite FTS5 and numpy (already required), and PDF/Word stay optional.
+5. **Traces store metadata only.** OpenJarvis stores queries and messages. JARVIS does not.
+
+**Consequences.** Four new tools (`knowledge_base`, `routines`, `ai_usage`, and the existing tools now guarded) and
+100 tests. Not ported: OpenJarvis's 30 messaging channels, 40 connectors, Docker/WASM sandboxes, evals and the
+self-learning router. Those are larger and lower value for a single-user Windows assistant.
+
 ## ADR-014 · HackerRank Orchestrate: JARVIS is the workbench, not the submission (9 Dec 2026)
 
 **Evidence.** The official sources were read on 9 Dec 2026 (`ORCHESTRATE.md` §1). The December page's FAQ says:

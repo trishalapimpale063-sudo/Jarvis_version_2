@@ -1,0 +1,25 @@
+{
+  "mode": "Windows desktop source copy with simulated connectivity, mock cloud and real loopback Ollama",
+  "turns": [
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "Answer in one short sentence. Why do leaves look green?",
+      "answer": "Leaves look green because they contain chlorophyll, a pigment that absorbs light for photosynthesis.",
+      "first_token_seconds": 0.461,
+      "elapsed_seconds": 1.238
+    },
+    {
+      "model": "ollama::qwen2.5:1.5b",
+      "question": "What is the capital of France? Reply with one word.",
+      "answer": "Paris",
+      "first_token_seconds": 0.235,
+      "elapsed_seconds": 0.275
+    }
+  ],
+  "local_model": "ollama::qwen2.5:1.5b",
+  "ready_seconds": 8.756,
+  "identity": "I'm Aria, your assistant on this computer. I can open apps, play music, send messages, read your screen, search the web and answer questions.",
+  "desktop_reply": "The sky appears blue because the shorter blue light waves in sunlight are scattered more by the Earth's atmosphere than longer red light waves, making the sky look blue during the day.",
+  "desktop_elapsed_seconds": 1.851,
+  "returned_provider": "openai"
+}

@@ -1,0 +1,10 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-v5tsm2j5
+.F                                                                       [100%]
+================================== FAILURES ===================================
+______________ test_discovery_complements_missing_search_results ______________
+tests\test_personal_tasks.py:156: in test_discovery_complements_missing_search_results
+    assert "Wikipedia" in name
+E   AssertionError: assert 'Wikipedia' in ''
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_discovery_complements_missing_search_results
+1 failed, 1 passed, 18 deselected in 0.57s

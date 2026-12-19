@@ -1,0 +1,11 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-q9by172m
+F                                                                        [100%]
+================================== FAILURES ===================================
+_____ test_widget_destruction_releases_styles_without_retaining_the_cache _____
+tests\test_claude_skin.py:58: in test_widget_destruction_releases_styles_without_retaining_the_cache
+    assert old() is None
+E   AssertionError: assert <ultimate.claude_skin._Saved object at 0x000001CFED8D0440> is None
+E    +  where <ultimate.claude_skin._Saved object at 0x000001CFED8D0440> = <weakref at 0x000001CFED8C9030; to 'ultimate.claude_skin._Saved' at 0x000001CFED8D0440>()
+=========================== short test summary info ===========================
+FAILED tests/test_claude_skin.py::test_widget_destruction_releases_styles_without_retaining_the_cache
+1 failed, 8 deselected in 0.23s

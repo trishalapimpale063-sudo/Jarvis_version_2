@@ -12,10 +12,9 @@ import time
 from pathlib import Path
 
 import psutil
+from core.assistant_identity import current_name, display_name
 
-from memory.conversation_manager import (
-    load_conversation, append_message, 
-)
+from memory.conversation_manager import load_conversation, append_message, new_thread_id, threads
 
 if platform.system() == "Windows":
     _WIN_HIDE: dict = {"creationflags": subprocess.CREATE_NO_WINDOW}
@@ -1124,66 +1123,40 @@ class LogWidget(QTextEdit):
                 min-height: 20px;
             }}
         """)
-        self._queue: list[str] = []
-        self._typing  = False
-        self._text    = ""
-        self._pos     = 0
-        self._tag     = "sys"
+        self._queue: list[str] = []       # kept for callers that peek at it; lines are written at once now
         self._ai_name_lc = "jarvis"   # updated when assistant name changes
-        self._tmr = QTimer(self)
-        self._tmr.timeout.connect(self._step)
         self._sig.connect(self._enqueue)
 
     def append_log(self, text: str):
         self._sig.emit(text)
 
-    def _enqueue(self, text: str):
-        self._queue.append(text)
-        if not self._typing:
-            self._next()
-
-    def _next(self):
-        if not self._queue:
-            self._typing = False
-            return
-        self._typing = True
-        self._text   = self._queue.pop(0)
-        self._pos    = 0
-        tl = self._text.lower()
-        _ai_pfx = f"{self._ai_name_lc}:"
-        if   tl.startswith("you:"):                              self._tag = "you"
-        elif tl.startswith(_ai_pfx) or tl.startswith("jarvis:"): self._tag = "ai"
-        elif tl.startswith("file:"):                             self._tag = "file"
-        elif "err" in tl:                                        self._tag = "err"
-        else:                                                    self._tag = "sys"
-        self._tmr.start(6)
-
-    def _step(self):
-        if self._pos < len(self._text):
-            ch  = self._text[self._pos]
-            cur = self.textCursor()
-            fmt = cur.charFormat()
-            col = {
-                "you":  qcol(C.WHITE),
-                "ai":   qcol(C.PRI),
-                "err":  qcol(C.RED),
-                "file": qcol(C.GREEN),
-                "sys":  qcol(C.ACC2),
-            }.get(self._tag, qcol(C.TEXT))
-            fmt.setForeground(QBrush(col))
-            cur.movePosition(cur.MoveOperation.End)
-            cur.insertText(ch, fmt)
-            self.setTextCursor(cur)
-            self.ensureCursorVisible()
-            self._pos += 1
+    def _color(self, text: str):
+        tl = text.lower()
+        if tl.startswith("you:"):
+            key = C.WHITE
+        elif tl.startswith(f"{self._ai_name_lc}:") or tl.startswith("jarvis:"):
+            key = C.PRI
+        elif tl.startswith("file:"):
+            key = C.GREEN
+        elif "err" in tl:
+            key = C.RED
         else:
-            self._tmr.stop()
-            cur = self.textCursor()
-            cur.movePosition(cur.MoveOperation.End)
-            cur.insertText("\n")
-            self.setTextCursor(cur)
-            self.ensureCursorVisible()
-            QTimer.singleShot(20, self._next)
+            key = C.ACC2
+        return qcol(key)
+
+    def _enqueue(self, text: str):
+        """Write the whole line in one edit. It used to be typed one character every 6 ms: a busy task queued 89 lines
+        in 8 s (measured, 17 Dec 2026), the log fell minutes behind and the animation kept the UI thread busy, which
+        is what made typing into JARVIS feel stuck."""
+        cur = self.textCursor()
+        cur.beginEditBlock()
+        cur.movePosition(cur.MoveOperation.End)
+        fmt = cur.charFormat()
+        fmt.setForeground(QBrush(self._color(text)))
+        cur.insertText(text + "\n", fmt)
+        cur.endEditBlock()
+        self.setTextCursor(cur)
+        self.ensureCursorVisible()
 
 _FILE_ICONS = {
     "image":   ("🖼", "#00d4ff"), "video":   ("🎬", "#ff6b00"),
@@ -1289,7 +1262,7 @@ class FileDropZone(QWidget):
 
     def _browse(self):
         path, _ = QFileDialog.getOpenFileName(
-            self, "Select a file for JARVIS", str(Path.home()),
+            self, f"Select a file for {current_name()}", str(Path.home()),
             "All Files (*.*);;"
             "Images (*.jpg *.jpeg *.png *.gif *.webp *.bmp *.svg);;"
             "Documents (*.pdf *.docx *.txt *.md *.pptx);;"
@@ -1492,6 +1465,8 @@ class SetupOverlay(QWidget):
         ("deepseek", "DEEPSEEK API KEY  ·  smart chat answers  (optional)",  "sk-…",    "platform.deepseek.com/api_keys"),
         ("openai",   "OPENAI API KEY  ·  smart chat answers  (optional)",    "sk-…",    "platform.openai.com/api-keys"),
         ("anthropic", "ANTHROPIC API KEY  ·  Claude answers  (optional)",    "sk-ant-…", "console.anthropic.com (a Claude.ai Pro plan is not an API key)"),
+        ("nvidia",   "NVIDIA API KEY  ·  Nemotron 3 Ultra  (optional)",     "nvapi-…", "build.nvidia.com → your profile → API Keys"),
+        ("kimi",     "KIMI API KEY  ·  Kimi K3.1 Pro  (optional)",          "sk-… or nvapi-…", "platform.moonshot.ai, or the same nvapi- key from build.nvidia.com"),
     ]
 
     def __init__(self, parent=None):
@@ -1532,6 +1507,20 @@ class SetupOverlay(QWidget):
         sep.setStyleSheet(f"color: {C.BORDER};"); layout.addWidget(sep)
 
         self._inputs: dict[str, QLineEdit] = {}
+        # Six providers no longer fit the overlay's height on a laptop screen, so the key fields scroll.
+        outer = layout
+        keys_box = QWidget()
+        keys_box.setStyleSheet("background: transparent;")
+        layout = QVBoxLayout(keys_box)
+        layout.setContentsMargins(0, 0, 6, 0)
+        layout.setSpacing(4)
+        keys_scroll = QScrollArea()
+        keys_scroll.setWidgetResizable(True)
+        keys_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        keys_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        keys_scroll.setStyleSheet("QScrollArea { background: transparent; } QScrollArea > QWidget > QWidget { background: transparent; }")
+        keys_scroll.setWidget(keys_box)
+        outer.addWidget(keys_scroll, 1)
         for prov, title, hint, where in self._FIELDS:
             layout.addSpacing(4)
             layout.addWidget(_lbl(title, 8, True, color=C.TEXT_DIM, align=Qt.AlignmentFlag.AlignLeft))
@@ -1549,6 +1538,8 @@ class SetupOverlay(QWidget):
             layout.addWidget(e)
             layout.addWidget(_lbl(where, 7, color=C.PRI_DIM, align=Qt.AlignmentFlag.AlignLeft))
             self._inputs[prov] = e
+        layout.addStretch(1)
+        layout = outer
         self._key_input = self._inputs["gemini"]            # kept for older callers
 
         layout.addSpacing(4)
@@ -1731,14 +1722,17 @@ class CustomizeOverlay(QWidget):
                f"border: 1px solid {C.BORDER}; border-radius: 3px; padding: 4px 8px; }}"
                f"QLineEdit:focus {{ border: 1px solid {C.PRI}; }}")
 
-        lay.addWidget(_lbl("⚙  CUSTOMISE ASSISTANT", 12, True))
+        lay.addWidget(_lbl("Customize AI", 12, True))
         sep = QFrame(); sep.setFrameShape(QFrame.Shape.HLine)
         sep.setStyleSheet(f"color: {C.BORDER}; margin: 2px 0;")
         lay.addWidget(sep)
 
-        lay.addWidget(_lbl("ASSISTANT NAME", 8, color=C.TEXT_DIM,
+        lay.addWidget(_lbl("Name of the bot", 9, color=C.TEXT_MED,
                             align=Qt.AlignmentFlag.AlignLeft))
         self._name_input = QLineEdit(assistant_name)
+        self._name_input.setMaxLength(40)
+        self._name_input.setAccessibleName("Name of the bot")
+        self._name_input.setPlaceholderText("JARVIS")
         self._name_input.setFont(QFont(F_HUD, 10))
         self._name_input.setFixedHeight(32)
         self._name_input.setStyleSheet(_fs)
@@ -1919,10 +1913,10 @@ class CustomizeOverlay(QWidget):
         self.hide()
 
     def _save(self):
-        name = self._name_input.text().strip() or "JARVIS"
+        name = display_name(self._name_input.text())
+        self._name_input.setText(name)
         user = self._user_input.text().strip()
         self.saved.emit(name, user, self._sel_color or DEFAULT_UI_COLOR, self._sel_voice)
-        self.hide()
 
 
 class PluginManagerOverlay(QWidget):
@@ -2211,10 +2205,10 @@ class AudioDeviceOverlay(_HudOverlay):
             lay.addWidget(box)
             return box
 
-        self._in_box  = _row("MICROPHONE — what JARVIS hears you with",
+        self._in_box  = _row("MICROPHONE — audio input",
                              "input", get_input_device())
         lay.addSpacing(4)
-        self._out_box = _row("SPEAKERS — what JARVIS talks through",
+        self._out_box = _row("SPEAKERS — audio output",
                              "output", get_output_device())
 
         note = QLabel("Applying reconnects the session. Your conversation is kept.")
@@ -2362,7 +2356,7 @@ class MemoryOverlay(_HudOverlay):
 
         from memory.memory_manager import all_entries_for_ui
 
-        hdr = QLabel("🧠  WHAT JARVIS REMEMBERS")
+        hdr = QLabel(f"🧠  What {current_name()} remembers")
         hdr.setFont(QFont(F_HUD, 12, QFont.Weight.Bold))
         hdr.setStyleSheet(f"color: {C.PRI}; background: transparent;")
         self._lay.addWidget(hdr)
@@ -3009,7 +3003,7 @@ class RemoteKeyOverlay(QWidget):
         self._qr_label.setStyleSheet(
             "color: #00ff88; background: #001a0d; border-radius: 10px;"
         )
-        self._timer_lbl.setText("Phone connected — JARVIS ready")
+        self._timer_lbl.setText(f"Phone connected — {current_name()} ready")
         self._timer_lbl.setStyleSheet(f"color: {C.GREEN}; background: transparent;")
 
     def _refresh_key(self):
@@ -3154,7 +3148,8 @@ class ChatMessageWidget(QFrame):
         self._role = role  # "user" | "assistant" | "system"
         self._content = content
         self._timestamp = timestamp or time.strftime("%H:%M:%S")
-        self._assistant_name = assistant_name.upper()
+        self._assistant_name = assistant_name
+        self._orb_mode = False
         self.setProperty("role", role)          # lets a skin style user / assistant cards (ultimate/claude_skin.py)
         self._init_ui()
 
@@ -3212,9 +3207,11 @@ class ChatMessageWidget(QFrame):
             name_lbl.setStyleSheet(f"color: {C.TEXT_MED}; background: transparent; border: none;")
             hdr.addWidget(name_lbl)
 
+        self._name_lbl = name_lbl
+        name_lbl.setTextFormat(Qt.TextFormat.PlainText)
         hdr.addStretch()
 
-        ts_lbl = QLabel(self._timestamp)
+        ts_lbl = self._time_lbl = QLabel(self._timestamp)
         ts_lbl.setFont(hud_font(8, spacing=1.0))
         ts_lbl.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent; border: none;")
         hdr.addWidget(ts_lbl)
@@ -3238,11 +3235,38 @@ class ChatMessageWidget(QFrame):
         self._body_widgets: list = []
         self._render_body()
 
+    def rename(self, name):
+        self._assistant_name = name
+        if self._role == "assistant":
+            self._name_lbl.setText(name if self._orb_mode else "◈  " + name)
+
+    def _open_source(self, url):
+        from PyQt6.QtGui import QDesktopServices
+        from core.web_reader import validate
+        try:
+            address = bytes(url.toEncoded()).decode("ascii")
+            validate(address)
+        except (ValueError, UnicodeError):
+            return
+        if QMessageBox.question(self, "Open source", "Open this page in your browser?\n\n" + address,
+                                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+                                QMessageBox.StandardButton.No) == QMessageBox.StandardButton.Yes:
+            QDesktopServices.openUrl(url)
+
     def _make_text_block(self, val: str) -> QTextEdit:
-        txt = QTextEdit(self)
+        from PyQt6.QtWidgets import QTextBrowser
+        if self._role == "assistant" and " of 3 sites using " in self._content:
+            txt = QTextBrowser(self)
+            txt.setOpenLinks(False)
+            txt.setOpenExternalLinks(False)
+            txt.anchorClicked.connect(self._open_source)
+        else:
+            txt = QTextEdit(self)
         txt.setReadOnly(True)
         txt.setFont(QFont("Segoe UI", 9))
         txt.setMarkdown(val)
+        if self._orb_mode:
+            txt.setFont(QFont("Segoe UI", 11))
         txt.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         txt.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         txt.setStyleSheet(f"""
@@ -3261,15 +3285,30 @@ class ChatMessageWidget(QFrame):
         return txt
 
     def _render_body(self):
-        for w in self._body_widgets:
+        """Show self._content. While an answer streams in this runs about 9 times a second: it used to delete and
+        rebuild every block (new widgets, stylesheets and Markdown for the whole answer each time), so a long reply
+        made the window slower and slower. Unchanged blocks now stay, and the text block that grew is updated in
+        place; only new or changed code blocks are built."""
+        chunks = [tuple(c) for c in parse_markdown_chunks(self._content)]
+        browser = self._role == "assistant" and " of 3 sites using " in self._content
+        old = getattr(self, "_chunks", []) if getattr(self, "_browser", None) == browser else []
+        widgets = self._body_widgets
+        keep, n = 0, min(len(old), len(chunks), len(widgets))
+        while keep < n and old[keep] == chunks[keep]:
+            keep += 1
+        if keep < n and chunks[keep][0] != "code" and old[keep][0] != "code":
+            widgets[keep].setMarkdown(chunks[keep][2])     # the streaming case: the last text block grew
+            keep += 1
+        for w in widgets[keep:]:
             self._body_lay.removeWidget(w)
             w.setParent(None)
             w.deleteLater()
-        self._body_widgets = []
-        for ctype, lang, val in parse_markdown_chunks(self._content):
+        self._body_widgets = widgets[:keep]
+        for ctype, lang, val in chunks[keep:]:
             w = CodeBlockWidget(lang, val, self) if ctype == "code" else self._make_text_block(val)
             self._body_lay.addWidget(w)
             self._body_widgets.append(w)
+        self._chunks, self._browser = chunks, browser
 
     def set_content(self, content: str):
         """Replace the message text (used while an answer streams in)."""
@@ -3304,7 +3343,7 @@ class ComposerTextEdit(QTextEdit):
 
     def _adjust_height(self):
         h = int(self.document().size().height()) + 10
-        self.setFixedHeight(min(max(h, 38), 120))
+        self.setFixedHeight(min(max(h, getattr(self, "rest_height", 38)), 160))
 
     def keyPressEvent(self, event):
         if event.key() in (Qt.Key.Key_Return, Qt.Key.Key_Enter):
@@ -3382,6 +3421,7 @@ class MessageComposer(QFrame):
         row.setSpacing(8)
 
         # Attachment button
+        self._controls = row
         self._attach_btn = QPushButton("📎")
         self._attach_btn.setFixedSize(32, 32)
         self._attach_btn.setFont(QFont("Segoe UI", 12))
@@ -3449,6 +3489,7 @@ class MessageComposer(QFrame):
 
         # Bottom status bar: voice status pill and audio waveform meter
         stat_row = QHBoxLayout()
+        self._status_row = stat_row
         stat_row.setContentsMargins(6, 0, 6, 0)
         stat_row.setSpacing(8)
 
@@ -3511,6 +3552,11 @@ class MessageComposer(QFrame):
         self._update_mic_btn_style()
 
     def _update_mic_btn_style(self):
+        if getattr(self, "_orb_mode", False):
+            muted = self._voice_state == "MUTED"
+            self._mic_btn.setText("Mic off" if muted else "Mic on")
+            self._mic_btn.setToolTip("Unmute microphone [F4]" if muted else "Mute microphone [F4]")
+            return
         if self._voice_state == "MUTED":
             self._mic_btn.setStyleSheet(f"""
                 QPushButton {{
@@ -3554,12 +3600,20 @@ class ChatAreaWidget(QWidget):
     Preserves continuous persistent chat history from memory/conversation_history.json.
     """
     HISTORY_PAGE = 32
+    message_added = pyqtSignal(object)
+    stream_changed = pyqtSignal(object)
+    history_loaded = pyqtSignal()
+    history_changed = pyqtSignal()
+    reply_finished = pyqtSignal()
 
     def __init__(self, parent=None):
         super().__init__(parent)
         self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
         self._message_widgets: list[ChatMessageWidget] = []
         self._older = {}
+        self._thread_id = ""
+        self._pending_replies = 0
+        self.reply_finished.connect(self._reply_finished)
         self._loaded_rows = []
         self._query = ""
         self._assistant_name = "JARVIS"
@@ -3634,6 +3688,7 @@ class ChatAreaWidget(QWidget):
         self._older_btn.clicked.connect(self._load_earlier)
         self._older_btn.hide()
         self._msg_lay.addWidget(self._older_btn)
+        self._bottom_aligned = False
         self._msg_lay.addStretch(1)
 
         self._scroll.setWidget(self._container)
@@ -3644,7 +3699,9 @@ class ChatAreaWidget(QWidget):
         "connected":    ("●  GEMINI LIVE · ACTIVE",            "GREEN"),
         "connecting":   ("◌  GEMINI LIVE · CONNECTING…",       "ACC2"),
         "reconnecting": ("↻  GEMINI LIVE · RECONNECTING…",     "ACC2"),
-        "offline":      ("●  OFFLINE · WAITING FOR NETWORK",   "RED"),
+        "offline":      ("●  CLOUD OFFLINE",   "RED"),
+        "preparing":    ("◌  STARTING LOCAL AI", "ACC2"),
+        "local":        ("●  OFFLINE · LOCAL AI", "GREEN"),
     }
 
     def set_connection(self, state: str):
@@ -3654,14 +3711,24 @@ class ChatAreaWidget(QWidget):
             badge.setText(text)
             badge.setStyleSheet(f"color: {getattr(C, colour)}; background: transparent;")
 
-    def load_persistent_history(self, assistant_name: str = "JARVIS"):
+    def _reply_finished(self):
+        self._pending_replies = max(0, self._pending_replies - 1)
+
+    def reply_in_progress(self):
+        return self._stream_w is not None or self._pending_replies > 0
+
+    def load_persistent_history(self, assistant_name: str = "JARVIS", thread_id=""):
         self._assistant_name = assistant_name
         messages = load_conversation()
+        self._thread_id = thread_id
+        if thread_id:
+            messages = threads(messages).get(thread_id, [])
+        self._query = ""
         self.clear_chat_view()
         if not messages:
             # Welcoming message for fresh thread
             welcome = f"Good day. I am {self._assistant_name}, your personal desktop assistant. Ready when you are."
-            self.add_message("assistant", welcome)
+            self.add_message("assistant", welcome, persist=False, welcome=True)
         else:
             previous = None
             for index, msg in enumerate(messages):
@@ -3690,12 +3757,16 @@ class ChatAreaWidget(QWidget):
             position = bisect_left(self._loaded_rows, index)
             self._loaded_rows.insert(position, index)
             self._message_widgets.insert(position, w)
-            self._msg_lay.insertWidget(position + 1, w)  # after the paging button
+            self._msg_lay.insertWidget(position + 1 + int(self._bottom_aligned), w)
         self._older_btn.setVisible(len(matches) > self.HISTORY_PAGE)
+        self.history_loaded.emit()
 
-    def add_message(self, role: str, content: str, timestamp: str = "", persist: bool = True):
+    def add_message(self, role: str, content: str, timestamp: str = "", persist: bool = True, *, welcome=False):
         if not content or not content.strip():
             return
+        if persist and role == "user" and not self._thread_id and self._loaded_rows and not self._stream_w:
+            self.clear_chat_view()
+            self._query = ""
         if not timestamp:
             timestamp = time.strftime("%H:%M:%S")
 
@@ -3706,17 +3777,25 @@ class ChatAreaWidget(QWidget):
                 return
 
         w = ChatMessageWidget(role, content, timestamp, self._assistant_name, self._container)
+        w.welcome = welcome
         self._message_widgets.append(w)
-        # Insert before stretch
-        idx = max(0, self._msg_lay.count() - 1)
+        idx = self._msg_lay.count() - int(not self._bottom_aligned)
         self._msg_lay.insertWidget(idx, w)
         w.setVisible(self._query in content.lower())
 
         if persist and role in ("user", "assistant"):
-            append_message(role, content)
+            self._save_message(role, content)
 
+        self.message_added.emit(w)
         # Smooth auto-scroll to bottom
         QTimer.singleShot(50, self._scroll_to_bottom)
+
+    def _save_message(self, role, content):
+        if not self._thread_id:
+            self._thread_id = new_thread_id()
+        saved = append_message(role, content, thread_id=self._thread_id)
+        if saved:
+            self.history_changed.emit()
 
     def _scroll_to_bottom(self):
         sb = self._scroll.verticalScrollBar()
@@ -3730,8 +3809,9 @@ class ChatAreaWidget(QWidget):
         """Start a live-updating assistant bubble (typed-chat answers stream into it)."""
         w = ChatMessageWidget("assistant", "…", time.strftime("%H:%M:%S"), self._assistant_name, self._container)
         self._message_widgets.append(w)
-        self._msg_lay.insertWidget(max(0, self._msg_lay.count() - 1), w)
+        self._msg_lay.insertWidget(self._msg_lay.count() - int(not self._bottom_aligned), w)
         self._stream_w = w
+        self.message_added.emit(w)
         QTimer.singleShot(50, self._scroll_to_bottom)
 
     def stream_update(self, text: str):
@@ -3741,6 +3821,7 @@ class ChatAreaWidget(QWidget):
         sb = self._scroll.verticalScrollBar()
         stick = sb.value() >= sb.maximum() - 60
         w.set_content(text or "…")
+        self.stream_changed.emit(w)
         if stick:
             QTimer.singleShot(30, self._scroll_to_bottom)
 
@@ -3751,7 +3832,8 @@ class ChatAreaWidget(QWidget):
             return
         if text and text.strip():
             w.set_content(text)
-            append_message("assistant", text)
+            self.stream_changed.emit(w)
+            self._save_message("assistant", text)
         else:
             self._message_widgets.remove(w)
             w.hide()
@@ -3762,7 +3844,8 @@ class ChatAreaWidget(QWidget):
         self._query = (query or "").strip().lower()
         visible = 0
         for w in self._message_widgets:
-            match = not self._query or self._query in w._content.lower()
+            match = (not self._query or self._query in w._content.lower()) and not (
+                w._orb_mode and getattr(w, "welcome", False))
             w.setVisible(match)
             visible += match
         if self._query and visible < self.HISTORY_PAGE:
@@ -3776,9 +3859,17 @@ class ChatAreaWidget(QWidget):
         self._older_btn.hide()
         self._stream_w = None
         for w in self._message_widgets:
+            self._msg_lay.removeWidget(w)
             w.hide()
             w.deleteLater()
         self._message_widgets.clear()
+
+    def align_bottom(self, enabled):
+        if enabled == self._bottom_aligned:
+            return
+        self._msg_lay.takeAt(1 if self._bottom_aligned else self._msg_lay.count() - 1)
+        self._bottom_aligned = enabled
+        self._msg_lay.insertStretch(1 if enabled else -1, 1)
 
 
 class SidebarWidget(QWidget):
@@ -3817,10 +3908,12 @@ class SidebarWidget(QWidget):
         logo.setStyleSheet(f"color: {C.PRI}; background: transparent;")
         hdr.addWidget(logo)
 
-        title = QLabel("JARVIS")
+        title = self._brand = QLabel("JARVIS")
+        title.setTextFormat(Qt.TextFormat.PlainText)
+        title.setSizePolicy(QSizePolicy.Policy.Ignored, QSizePolicy.Policy.Preferred)
         title.setFont(hud_font(13, bold=True, spacing=5.0))
         title.setStyleSheet(f"color: {C.WHITE}; background: transparent; letter-spacing: 2px;")
-        hdr.addWidget(title)
+        hdr.addWidget(title, 1)
 
         ver = QLabel(APP_PROTOCOL)
         ver.setFont(QFont(F_HUD, 7))
@@ -3907,7 +4000,7 @@ class SidebarWidget(QWidget):
         tc_dot.setStyleSheet(f"color: {C.GREEN}; background: transparent;")
         tc_top.addWidget(tc_dot)
 
-        tc_title = QLabel("Primary Session")
+        tc_title = QLabel("Chat history")
         tc_title.setFont(QFont("Segoe UI", 8, QFont.Weight.Bold))
         tc_title.setStyleSheet(f"color: {C.WHITE}; background: transparent;")
         tc_top.addWidget(tc_title)
@@ -3919,9 +4012,9 @@ class SidebarWidget(QWidget):
         tc_top.addWidget(tc_badge)
         tc_lay.addLayout(tc_top)
 
-        tc_sub = QLabel("General AI Computer-Use")
-        tc_sub.setFont(QFont("Segoe UI", 7))
-        tc_sub.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent;")
+        tc_sub = self.manage_chats = QPushButton("Manage chats…")
+        tc_sub.setCursor(Qt.CursorShape.PointingHandCursor)
+        tc_sub.setStyleSheet(f"color: {C.PRI}; background: transparent; text-align:left; border:none;")
         tc_lay.addWidget(tc_sub)
         lay.addWidget(self._thread_card)
 
@@ -4072,7 +4165,7 @@ class SettingsHubModal(QWidget):
         self._tab_btns: list[QPushButton] = []
         tabs_meta = [
             ("🧠  Chat Memory", 0),
-            ("⚙  Customise Assistant", 1),
+            ("⚙  Customize AI", 1),
             ("🎧  Audio Devices", 2),
             ("🎙  Wake Word", 3),
             ("🌅  Briefing && Startup", 4),
@@ -4339,7 +4432,7 @@ class SettingsHubModal(QWidget):
         hdr.setStyleSheet(f"color: {C.PRI};")
         lay.addWidget(hdr)
 
-        desc = QLabel("Control offline voice activation ('Hey Jarvis'). When enabled, Jarvis listens passively in the background without transmitting audio to the server until the wake phrase is spoken.")
+        desc = QLabel("The offline detector uses the fixed phrase ‘Hey Jarvis’, even after a rename. Once awake, the assistant responds to the name in Customize AI.")
         desc.setFont(QFont("Segoe UI", 8))
         desc.setStyleSheet(f"color: {C.TEXT_MED};")
         desc.setWordWrap(True)
@@ -4605,8 +4698,8 @@ class MainWindow(QMainWindow):
 
         # Load customization from config
         _cfg = _read_full_config()
-        self._assistant_name: str = (_cfg.get("assistant_name") or "JARVIS").strip()
-        _display = self._assistant_name.upper()
+        self._assistant_name = display_name(_cfg.get("assistant_name"))
+        _display = self._assistant_name
 
         # Apply the saved UI colour BEFORE panels/stylesheets are built
         _ui_color = (_cfg.get("ui_color") or "").strip()
@@ -4657,7 +4750,7 @@ class MainWindow(QMainWindow):
         self._scan_rule = _ScanRule(central)
         root.addWidget(self._scan_rule)
 
-        body = QHBoxLayout()
+        body = self._body_layout = QHBoxLayout()
         body.setContentsMargins(0, 0, 0, 0)
         body.setSpacing(0)
 
@@ -4858,9 +4951,10 @@ class MainWindow(QMainWindow):
 
         from ultimate.panel import Panel
         self._ultimate = Panel(self, self._ultimate_button)
+        self._refresh_identity()
         self._apply_connection("connecting")
         if self._muted:
-            self._render_microphone_state()
+            self._render_microphone_state(startup=True)
         else:
             self._apply_state("IDLE")
 
@@ -4895,10 +4989,10 @@ class MainWindow(QMainWindow):
             return
         from core.prime.registry import VERSIONS
         command = text.strip().rstrip(".!?").casefold()
-        if command == "return to jarvis" or (command.startswith("talk to ") and command[8:] in VERSIONS):
+        if command in ("return to jarvis", "return to " + self._assistant_name.casefold()) or (command.startswith("talk to ") and command[8:] in VERSIONS):
             agent = command[8:] if command.startswith("talk to ") else None
             self._prime_agent, self._prime_scope = agent, None
-            label = agent.upper() if agent else "JARVIS"
+            label = agent.upper() if agent else self._assistant_name
             self._composer.edit.setPlaceholderText("Message " + label)
             self._chat_area.add_message("system", "Chatting with " + label + ".")
             return
@@ -4908,8 +5002,7 @@ class MainWindow(QMainWindow):
             scope = getattr(self, "_prime_scope", None)
             self._prime_scope = None
             self._apply_state("THINKING")
-            threading.Thread(target=self.on_text_command, args=(text,), kwargs={
-                "specialist": specialist, "scope": scope}, daemon=True).start()
+            self._send_typed(text, specialist=specialist, scope=scope)
             return
         from core.presentation import current_task_progress, is_task_progress_question
         from core.prime.router import PREFIX, PROJECT_LIST
@@ -4919,7 +5012,23 @@ class MainWindow(QMainWindow):
             return
         self._apply_state("THINKING")
         if self.on_text_command:
-            threading.Thread(target=self.on_text_command, args=(text,), daemon=True).start()
+            self._send_typed(text)
+
+    def _send_typed(self, text, **options):
+        # Cover the gap between submitting a prompt and the first streaming event.
+        callback, chat = self.on_text_command, self._chat_area
+        chat._pending_replies += 1
+
+        def run():
+            try:
+                callback(text, **options)
+            finally:
+                try:
+                    chat.reply_finished.emit()
+                except RuntimeError:
+                    pass  # Application closed during the request.
+
+        threading.Thread(target=run, daemon=True).start()
 
     def _browse_attach_file(self):
         fn, _ = QFileDialog.getOpenFileName(self, "Attach File for Analysis", "", "All Files (*.*)")
@@ -4928,14 +5037,21 @@ class MainWindow(QMainWindow):
             self._composer.set_attached_file(fn)
 
     def _start_new_chat(self):
+        if self._chat_area.reply_in_progress():
+            self._ultimate.notify("Finish or stop the current reply first.")
+            return
+        self._chat_area._thread_id = new_thread_id()
         if getattr(self, "_prime_agent", None):
             self._prime_agent = self._prime_scope = None
-            self._composer.edit.setPlaceholderText("Message JARVIS")
+            self._composer.edit.setPlaceholderText("Message " + self._assistant_name)
+        self._sidebar._search_box.clear()
+        if self._ultimate.orb.active:
+            self._ultimate.orb.new_chat()
+            return
         self._chat_area.clear_chat_view()
         self._chat_area.add_message(
-            "assistant",
-            f"Good day. I am {self._assistant_name}. How can I assist you?",
-            persist=False,
+            "assistant", f"Good day. I am {self._assistant_name}. How can I assist you?",
+            persist=False, welcome=True,
         )
 
     def _on_search_changed(self, query: str):
@@ -5490,7 +5606,7 @@ class MainWindow(QMainWindow):
         lay.addStretch()
 
         mid = QVBoxLayout(); mid.setSpacing(1)
-        _disp = self._assistant_name.upper()
+        _disp = self._assistant_name
         self._title_lbl = QLabel(_disp)
         self._title_lbl.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self._title_lbl.setFont(hud_font(18, bold=True, spacing=9.0))
@@ -5601,7 +5717,7 @@ class MainWindow(QMainWindow):
         self._autostart_btn.clicked.connect(self._toggle_autostart)
         lay.addWidget(self._autostart_btn)
 
-        cust_btn = QPushButton("⚙  CUSTOMISE ASSISTANT")
+        cust_btn = QPushButton("⚙  Customize AI")
         cust_btn.setFixedHeight(26)
         cust_btn.setFont(QFont(F_HUD, 7))
         cust_btn.setCursor(Qt.CursorShape.PointingHandCursor)
@@ -6113,53 +6229,65 @@ class MainWindow(QMainWindow):
         if apply_ui_accent(hex_color):
             retheme_all_widgets(old, current_palette())
 
-    def _apply_name_update(self, name: str, user_name: str, ui_color: str = "",
-                           voice: str = ""):
-        """Update all name/theme-dependent UI elements and persist to config."""
-        self._assistant_name = name.strip() or "JARVIS"
-        display = self._assistant_name.upper()
-        self.setWindowTitle(f"{display} — {APP_VERSION}")
-        self._title_lbl.setText(display)
-        if display in ("JARVIS", "J.A.R.V.I.S"):
-            self._sub_lbl.setText("Just A Rather Very Intelligent System")
-        else:
-            self._sub_lbl.setText("Personal AI Assistant")
-        self._log._ai_name_lc = self._assistant_name.lower()
-        self.hud._assistant_name = display
+    def _refresh_identity(self):
+        name = self._assistant_name
+        self.setWindowTitle(f"{name} — {APP_VERSION}")
+        self._title_lbl.setText(name)
+        self._title_lbl.setToolTip(name)
+        self._title_lbl.setMinimumWidth(0)
+        self._title_lbl.setMaximumWidth(390)
+        self._sub_lbl.setText("Just A Rather Very Intelligent System" if name.upper() in ("JARVIS", "J.A.R.V.I.S")
+                              else "Personal AI Assistant")
+        self._log._ai_name_lc = name.lower()
+        self.hud._assistant_name = name
+        self._sidebar._brand.setText(name)
+        self._sidebar._brand.setToolTip(name)
+        self._ultimate_button.setToolTip(f"{name} tools and experience settings")
+        self._chat_area._assistant_name = name
+        for message in self._chat_area._message_widgets:
+            message.rename(name)
+            if getattr(message, "welcome", False):
+                message.set_content(f"Good day. I am {name}. How can I assist you?")
+        agent = getattr(self, "_prime_agent", None)
+        self._composer.edit.setPlaceholderText(f"Ask {agent.upper()} · Return to {name}" if agent else f"Ask {name} anything…")
+        self._composer._intr_btn.setToolTip(f"Interrupt {name} [Esc]")
+        self._ultimate.orb.rename(name)
+        if self._evt_router:
+            if self._evt_router.popup:
+                popup = self._evt_router.popup
+                popup.setWindowTitle(f"{name} — Answer")
+                popup._title.setText(name + " · " + popup._title.text().partition(" · ")[2])
+            if self._evt_router.files:
+                self._evt_router.files.setWindowTitle(f"{name} — Files")
+        center = self._ultimate._dialogs.get("agents")
+        if center:
+            center.rename(name)
 
-        color_changed = False
+    def _apply_name_update(self, name: str, user_name: str, ui_color: str = "", voice: str = ""):
+        from memory import config_manager as config
+        name = display_name(name)
+        data = config.load_api_keys()
+        previous = (self._assistant_name, data.get("user_name", ""), config.get_voice())
+        data.update(assistant_name=name, user_name=user_name.strip())
+        if voice in config.AVAILABLE_VOICES:
+            data["voice_name"] = voice
         if ui_color:
-            old = current_palette()
-            if apply_ui_accent(ui_color):
-                # Live-paint the whole interface (panels, buttons, borders, HUD)
-                retheme_all_widgets(old, current_palette())
-                color_changed = old["PRI"] != C.PRI
-
-        # Voice change → persist and, if it actually changed, rebuild the Live
-        # session so the new voice takes effect (it's fixed at connect time).
-        voice_changed = False
-        if voice:
-            from memory.config_manager import get_voice, save_voice
-            if voice != get_voice():
-                save_voice(voice)
-                voice_changed = True
-
+            data["ui_color"] = ui_color.strip().lower()
         try:
-            data = _read_full_config()
-            data["assistant_name"] = self._assistant_name
-            data["user_name"] = user_name.strip()
-            if ui_color:
-                data["ui_color"] = ui_color.strip().lower()
-            API_FILE.write_text(json.dumps(data, indent=4), encoding="utf-8")
-            self._log.append_log(f"SYS: Identity updated — {display}")
-            if color_changed:
-                self._log.append_log(f"SYS: UI colour applied — {ui_color}")
-            if voice_changed:
-                self._log.append_log(f"SYS: Voice set — {voice}")
-        except Exception as e:
-            self._log.append_log(f"ERR: Config save failed — {e}")
-
-        if voice_changed and self.on_voice_change:
+            config._write_config(data)
+        except OSError:
+            QMessageBox.warning(self, "Customize AI", "Couldn’t save your settings. Check write access and try again.")
+            return
+        self._assistant_name = name
+        self._refresh_identity()
+        if ui_color:
+            self._preview_ui_color(ui_color)
+        if self._customize_overlay:
+            self._customize_overlay.hide()
+        if self._settings_modal.isVisible():
+            self._settings_modal.close_modal()
+        self._log.append_log(f"SYS: Identity updated — {name}")
+        if self.on_voice_change and previous != (name, data["user_name"], config.get_voice()):
             self.on_voice_change()
 
     def _centre_overlay(self, ov) -> None:
@@ -6323,7 +6451,7 @@ class MainWindow(QMainWindow):
                     self._log_sig.emit("SYS: Muted for this session. The mute setting could not be saved for the next launch.")
         self._mute_changed_sig.emit()
 
-    def _render_microphone_state(self):
+    def _render_microphone_state(self, startup=False):
         self.hud.muted = self._muted
         ultimate = getattr(self, "_ultimate", None)
         if ultimate:
@@ -6333,7 +6461,10 @@ class MainWindow(QMainWindow):
         self._style_mute_btn()
         if self._muted:
             self._apply_state("MUTED")
-            self._log.append_log("SYS: Microphone muted. Press F4 or click the microphone to resume.")
+            # A mute is saved across restarts: say so, or a muted start looks like a broken microphone.
+            self._log.append_log("SYS: Microphone is still muted from last time, so JARVIS cannot hear you. "
+                                 "Press F4 or click the microphone to resume." if startup else
+                                 "SYS: Microphone muted. Press F4 or click the microphone to resume.")
         else:
             self._apply_state("LISTENING")
             self._log.append_log("SYS: Microphone active.")
@@ -6472,7 +6603,7 @@ class MainWindow(QMainWindow):
         ov = SetupOverlay(self.centralWidget())
         cw = self.centralWidget()
         ow = 480
-        oh = max(300, min(590, cw.height() - 16))
+        oh = max(300, min(680, cw.height() - 16))
         ov.setGeometry((cw.width() - ow) // 2, max(4, (cw.height() - oh) // 2), ow, oh)
         ov.done.connect(self._on_setup_done)
         ov.show()
@@ -6485,7 +6616,7 @@ class MainWindow(QMainWindow):
         from memory import config_manager as cm
         data = data if isinstance(data, dict) else {"gemini": str(data or "")}
         cm.save_provider_keys(gemini=data.get("gemini"), deepseek=data.get("deepseek"), openai=data.get("openai"),
-                              anthropic=data.get("anthropic"))
+                              anthropic=data.get("anthropic"), nvidia=data.get("nvidia"), kimi=data.get("kimi"))
         os_name = data.get("os") or "windows"
         cm.save_pref("os_system", os_name)
         cm.mark_keys_setup_done()
@@ -6499,10 +6630,11 @@ class MainWindow(QMainWindow):
             self._overlay.hide()
             self._overlay = None
         self._apply_state("LISTENING")
-        self._assistant_name = _read_full_config().get("assistant_name", "JARVIS") or "JARVIS"
+        self._assistant_name = display_name(_read_full_config().get("assistant_name"))
+        self._refresh_identity()
         have = ", ".join(f"{n} {'✓' if cm.get_api_key(k) else '✗'}" for k, n in (("gemini", "Gemini"), ("deepseek", "DeepSeek"), ("openai", "OpenAI")))
         self._log.append_log(f"SYS: Initialised. OS={os_name.upper()}. Keys: {have}. {self._assistant_name} online.")
-        self._check_saved_keys([p for p in ("openai", "gemini", "deepseek", "anthropic") if str(data.get(p) or "").strip()])
+        self._check_saved_keys([p for p in ("openai", "gemini", "deepseek", "anthropic", "nvidia", "kimi") if str(data.get(p) or "").strip()])
 
     def _check_saved_keys(self, providers: list) -> None:
         """Saving a key used to say nothing, so a wrong key looked like a save that did not work. Check each key the user

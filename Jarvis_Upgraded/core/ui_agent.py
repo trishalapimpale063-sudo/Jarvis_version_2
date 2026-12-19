@@ -83,14 +83,21 @@ def run_locally(goal: str, app: str = "") -> dict | None:
     if kind == "search":
         res = app_driver.search_in_app(intent["query"], app)
     elif kind == "click":
-        res = app_driver.click_on_screen(intent["target"], app, double=intent.get("double", False))
+        role = re.search(r"\s+(button|link|tab|field|switch|checkbox)[.!?]?\s*$", goal, re.I)
+        target = intent["target"]
+        if role and not target.casefold().endswith(" " + role[1].casefold()):
+            target += " " + role[1]
+        res = app_driver.click_on_screen(target, app, double=intent.get("double", False))
     elif kind == "type":
         res = app_driver.type_in_app(intent["text"], app)
     elif kind == "key":
         res = app_driver.press_in_app(intent["keys"], app)
     else:
         res = app_driver.scroll_app(intent["direction"], app=app)
-    return {"ok": bool(res["ok"]), "summary": res["summary"]}
+    result = {"ok": bool(res["ok"]), "summary": res["summary"]}
+    if res.get("needs_review"):
+        result["needs_review"] = True
+    return result
 
 
 def _decide(goal: str, history: list[str], shot: vision.Shot, stuck: bool, screen_text: str = "") -> dict | None:
@@ -115,7 +122,7 @@ def _verify(goal: str, shot: vision.Shot) -> dict:
     out = vision.extract_json(router.chat(msgs, need_vision=True, tier="fast", timeout=25).text)
     if not isinstance(out, dict):
         return {"achieved": False, "evidence": "", "missing": "could not parse the check"}
-    out["achieved"] = bool(out.get("achieved"))
+    out["achieved"] = out.get("achieved") is True and bool(str(out.get("evidence") or "").strip())
     return out
 
 
@@ -123,11 +130,17 @@ def _point(act: dict, shot: vision.Shot) -> tuple[int, int]:
     pt = act.get("point")
     if isinstance(pt, dict):
         y, x = pt.get("y"), pt.get("x")
+    elif isinstance(pt, (list, tuple)) and len(pt) == 2:
+        y, x = pt
     else:
-        y, x = (pt or [None, None])[:2]
-    if x is None or y is None:
-        raise ValueError("the action had no point")
-    return shot.to_screen(float(x), float(y))
+        raise ValueError("the action has no valid point in this image")
+    if not all(type(v) in (float, int) and 0 <= v <= 1000 for v in (x, y)):
+        raise ValueError("the action has no valid point in this image")
+    px, py = shot.to_screen(float(x), float(y))
+    if isinstance(shot, vision.Shot) and not (shot.left <= px < shot.left + shot.region_w and
+                                             shot.top <= py < shot.top + shot.region_h):
+        raise ValueError("the point is outside this window")
+    return px, py
 
 
 def _execute(act: dict, shot: vision.Shot) -> tuple[str, float]:
@@ -135,6 +148,10 @@ def _execute(act: dict, shot: vision.Shot) -> tuple[str, float]:
     a = str(act.get("action", "")).lower()
     if a in ("click", "double_click", "right_click"):
         x, y = _point(act, shot)
+        if shot.observation is not None:
+            from core import screen_reader as sr
+            if not sr.target_current(shot.observation, x, y):
+                raise ValueError("the target changed or is covered, so no click was sent")
         inputs.click(x, y, button="right" if a == "right_click" else "left", clicks=2 if a == "double_click" else 1)
         return f"{a} at ({x},{y}) — {str(act.get('thought', ''))[:70]}", 1.0
     if a == "type":
@@ -168,9 +185,15 @@ def click_is_blocked(goal: str, act: dict, shot: vision.Shot) -> str:
         return ""
     from core import permissions
     try:
-        label = label_at(*_point(act, shot))
+        x, y = _point(act, shot)
+        if isinstance(shot, vision.Shot):
+            view = shot.observation
+            label = " ".join(ln.text for ln in view.lines
+                             if ln.l - 14 <= x <= ln.r + 14 and ln.t - 10 <= y <= ln.b + 10) if view else ""
+        else:
+            label = label_at(x, y)
     except Exception:
-        return ""
+        return "The target position could not be verified."
     if permissions.consequential(label) and not permissions.consequential(goal):
         return f"That point is labelled '{label[:50]}', which the goal did not ask for."
     return ""
@@ -182,6 +205,10 @@ def _ocr_text() -> str:
         return sr.perceive(with_controls=False).text(1600)
     except Exception:
         return ""
+
+
+UI_TASK_SECONDS = 60.0
+SHOT_QUALITY = 85                # JPEG quality of each screenshot sent to the vision model (was 93)
 
 
 def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide_own=None, show_own=None,
@@ -208,6 +235,8 @@ def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide
         log(f"[UIAgent] local: {'OK' if local['ok'] else 'no'} — {local['summary'][:120]}")
         if local["ok"]:
             return {"ok": True, "summary": local["summary"], "steps": 1}
+        if local.get("needs_review"):
+            return {"ok": False, "summary": local["summary"], "steps": 1}
         local_note = local["summary"]
         if not router.provider_order(need_vision=True):
             return {"ok": False, "summary": local_note, "steps": 1}
@@ -216,7 +245,9 @@ def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide
         time.sleep(0.8)
     history: list[str] = [f"tried directly: {local_note}"] if local_note else []
     last_hash, stuck = "", False
-    deadline = time.monotonic() + 100.0
+    # 60 s, not 100: successful runs finish in about 5 s (9 in 10 within 41 s, audit log of 17 Dec 2026), while runs
+    # that could not confirm the result took a median 75 s. A hopeless attempt now says so 40 s sooner.
+    deadline = time.monotonic() + UI_TASK_SECONDS
     for step in range(1, max_steps + 1):
         if cancel is not None and cancel.is_set():
             return {"ok": False, "summary": "Stopped on request.", "steps": step - 1}
@@ -224,11 +255,17 @@ def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide
             break
         if status:
             status(f"Step {step}: looking at the screen…")
-        shot = vision.capture("active", max_edge=1600, quality=80, hide_own=hide_own, show_own=show_own)
+        try:
+            shot = vision.capture("window", max_edge=2100, quality=SHOT_QUALITY, with_evidence=True,
+                                  hide_own=hide_own, show_own=show_own)
+        except (OSError, RuntimeError, ValueError):
+            return {"ok": False, "summary": "I couldn’t see the app. Bring its window to the front and try again.",
+                    "steps": step - 1}
         stuck = bool(last_hash) and vision.hash_distance(shot.hash, last_hash) <= 2
         last_hash = shot.hash
         try:
-            act = _decide(goal, history, shot, stuck, _ocr_text())
+            text = shot.observation.text(1600) if shot.observation is not None else _ocr_text()
+            act = _decide(goal, history, shot, stuck, text)
         except router.LLMError as e:
             return {"ok": False, "summary": (local_note + " " if local_note else "") + f"The vision model is unavailable right now ({str(e)[:120]}).", "steps": step - 1}
         if not act:
@@ -241,13 +278,15 @@ def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide
         if kind == "done":
             time.sleep(0.5)
             try:
-                check = _verify(goal, vision.capture("active", max_edge=1600, quality=80, hide_own=hide_own, show_own=show_own))
-            except router.LLMError as e:
+                check = _verify(goal, vision.capture("window", max_edge=2100, quality=SHOT_QUALITY, hide_own=hide_own, show_own=show_own))
+            except (router.LLMError, RuntimeError, ValueError, OSError) as e:
                 return {"ok": False, "summary": f"I acted but could not confirm the result ({str(e)[:100]}).", "steps": step}
             if check["achieved"]:
                 return {"ok": True, "summary": f"Done and verified on screen: {check.get('evidence', '')}".strip(), "steps": step}
             history.append(f"step {step}: said done but the check failed — {check.get('missing', '')}")
             continue
+        if cancel is not None and cancel.is_set():
+            return {"ok": False, "summary": "Stopped on request.", "steps": step - 1}
         blocked = click_is_blocked(goal, act, shot)
         if blocked:
             log(f"[UIAgent] click refused: {blocked}")

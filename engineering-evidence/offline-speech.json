@@ -1,0 +1,25 @@
+{
+  "source": "Synthetic Windows voice in memory. No mic or speaker used.",
+  "rows": [
+    {
+      "input": "What is the capital of France?",
+      "transcribed": "What is the capital of France",
+      "seconds": 0.453
+    },
+    {
+      "input": "What color is the sky?",
+      "transcribed": "What color is this guy",
+      "seconds": 0.444
+    },
+    {
+      "input": "What is your name?",
+      "transcribed": "What is your name",
+      "seconds": 0.462
+    },
+    {
+      "input": "Why do leaves look green?",
+      "transcribed": "Why do leaves look green",
+      "seconds": 0.473
+    }
+  ]
+}

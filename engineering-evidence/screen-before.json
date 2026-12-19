@@ -1,0 +1,493 @@
+{
+  "targets": {
+    "Skydive": {
+      "correct_target": 17,
+      "correct_pause": 19,
+      "wrong_target": 1,
+      "missed": 41,
+      "total": 78,
+      "failures": [
+        [
+          "left Open button",
+          1,
+          null
+        ],
+        [
+          "Open on the right",
+          0,
+          null
+        ],
+        [
+          "second Open button",
+          2,
+          null
+        ],
+        [
+          "Open at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Open button",
+          1,
+          null
+        ],
+        [
+          "Open next to Notes",
+          2,
+          null
+        ],
+        [
+          "Open button",
+          1,
+          null
+        ],
+        [
+          "Open link",
+          0,
+          null
+        ],
+        [
+          "Open below Status",
+          0,
+          null
+        ],
+        [
+          "Open above Status",
+          2,
+          null
+        ],
+        [
+          "left Details button",
+          1,
+          null
+        ],
+        [
+          "Details on the right",
+          0,
+          null
+        ],
+        [
+          "second Details button",
+          2,
+          null
+        ],
+        [
+          "Details at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Details button",
+          1,
+          null
+        ],
+        [
+          "Details next to Notes",
+          2,
+          null
+        ],
+        [
+          "Details button",
+          1,
+          null
+        ],
+        [
+          "Details link",
+          0,
+          null
+        ],
+        [
+          "Details below Status",
+          0,
+          null
+        ],
+        [
+          "Details above Status",
+          2,
+          null
+        ],
+        [
+          "left Preview button",
+          1,
+          null
+        ],
+        [
+          "Preview on the right",
+          0,
+          null
+        ],
+        [
+          "second Preview button",
+          2,
+          null
+        ],
+        [
+          "Preview at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Preview button",
+          1,
+          null
+        ],
+        [
+          "Preview next to Notes",
+          2,
+          null
+        ],
+        [
+          "Preview button",
+          1,
+          null
+        ],
+        [
+          "Preview link",
+          0,
+          null
+        ],
+        [
+          "Preview below Status",
+          0,
+          null
+        ],
+        [
+          "Preview above Status",
+          2,
+          null
+        ],
+        [
+          "left Options button",
+          1,
+          null
+        ],
+        [
+          "Options on the right",
+          0,
+          null
+        ],
+        [
+          "second Options button",
+          2,
+          null
+        ],
+        [
+          "Options at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Options button",
+          1,
+          null
+        ],
+        [
+          "Options next to Notes",
+          2,
+          null
+        ],
+        [
+          "Options button",
+          1,
+          null
+        ],
+        [
+          "Options link",
+          0,
+          null
+        ],
+        [
+          "Options below Status",
+          0,
+          null
+        ],
+        [
+          "Options above Status",
+          2,
+          null
+        ],
+        [
+          "Save",
+          null,
+          0
+        ],
+        [
+          "Zoom +",
+          1,
+          null
+        ]
+      ]
+    },
+    "Desktop": {
+      "correct_target": 21,
+      "correct_pause": 10,
+      "wrong_target": 21,
+      "missed": 26,
+      "total": 78,
+      "failures": [
+        [
+          "Open",
+          null,
+          0
+        ],
+        [
+          "left Open button",
+          1,
+          null
+        ],
+        [
+          "Open on the right",
+          0,
+          null
+        ],
+        [
+          "second Open button",
+          2,
+          null
+        ],
+        [
+          "Open at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Open button",
+          1,
+          null
+        ],
+        [
+          "Open next to Notes",
+          2,
+          null
+        ],
+        [
+          "Open button",
+          1,
+          0
+        ],
+        [
+          "Open below Status",
+          0,
+          null
+        ],
+        [
+          "Open above Status",
+          2,
+          null
+        ],
+        [
+          "Details",
+          null,
+          0
+        ],
+        [
+          "left Details button",
+          1,
+          0
+        ],
+        [
+          "Details on the right",
+          0,
+          null
+        ],
+        [
+          "second Details button",
+          2,
+          null
+        ],
+        [
+          "Details at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Details button",
+          1,
+          0
+        ],
+        [
+          "Details next to Notes",
+          2,
+          null
+        ],
+        [
+          "Details button",
+          1,
+          0
+        ],
+        [
+          "Details below Status",
+          0,
+          null
+        ],
+        [
+          "Details above Status",
+          2,
+          null
+        ],
+        [
+          "Preview",
+          null,
+          0
+        ],
+        [
+          "left Preview button",
+          1,
+          0
+        ],
+        [
+          "Preview on the right",
+          0,
+          null
+        ],
+        [
+          "second Preview button",
+          2,
+          null
+        ],
+        [
+          "Preview at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Preview button",
+          1,
+          0
+        ],
+        [
+          "Preview next to Notes",
+          2,
+          null
+        ],
+        [
+          "Preview button",
+          1,
+          0
+        ],
+        [
+          "Preview below Status",
+          0,
+          null
+        ],
+        [
+          "Preview above Status",
+          2,
+          null
+        ],
+        [
+          "Options",
+          null,
+          0
+        ],
+        [
+          "left Options button",
+          1,
+          0
+        ],
+        [
+          "Options on the right",
+          0,
+          null
+        ],
+        [
+          "second Options button",
+          2,
+          null
+        ],
+        [
+          "Options at the bottom",
+          0,
+          null
+        ],
+        [
+          "top Options button",
+          1,
+          0
+        ],
+        [
+          "Options next to Notes",
+          2,
+          null
+        ],
+        [
+          "Options button",
+          1,
+          0
+        ],
+        [
+          "Options below Status",
+          0,
+          null
+        ],
+        [
+          "Options above Status",
+          2,
+          null
+        ],
+        [
+          "Page 2",
+          null,
+          0
+        ],
+        [
+          "5",
+          null,
+          0
+        ],
+        [
+          "File 10",
+          null,
+          0
+        ],
+        [
+          "Play",
+          null,
+          0
+        ],
+        [
+          "Do",
+          null,
+          0
+        ],
+        [
+          "Save",
+          null,
+          0
+        ],
+        [
+          "Zoom +",
+          1,
+          0
+        ]
+      ]
+    }
+  },
+  "rendered": [
+    {
+      "text_size": 13,
+      "theme": "light",
+      "exact_labels": 8,
+      "total": 8
+    },
+    {
+      "text_size": 10,
+      "theme": "dark",
+      "exact_labels": 6,
+      "total": 8
+    },
+    {
+      "text_size": 9,
+      "theme": "mixed",
+      "exact_labels": 4,
+      "total": 8
+    },
+    {
+      "text_size": 8,
+      "theme": "mixed",
+      "exact_labels": 1,
+      "total": 8
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-c7mvhopz
+Accessible buttons [('Preview', 'Button', (63, 341, 255, 373)), ('Preview', 'Button', (263, 341, 454, 373))]
+Skydive paused on duplicate and selected the right-hand Preview (263, 341, 454, 373)
+Desktop paused on duplicate and selected the second Preview (263, 341, 454, 373)
+Final tab and zoom label 0 Zoom in
+
+Verified real UI Automation labels and positions in a separate synthetic app. No click issued.

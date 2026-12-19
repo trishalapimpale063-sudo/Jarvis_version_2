@@ -55,6 +55,10 @@ class TestMicrophoneLoopForReal(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         FakeStream.made, FakeStream.fail_devices = [], set()
         self.ui = DummyUI()
+        # JarvisLive configures a process-wide tool bus. Restore the previous tool schemas after each fixture.
+        restore_bus = patch.dict(vars(main._BUS))
+        restore_bus.start()
+        self.addCleanup(restore_bus.stop)
         self.jarvis = JarvisLive(self.ui)
         self.jarvis._loop = asyncio.get_running_loop()
         self.task = None

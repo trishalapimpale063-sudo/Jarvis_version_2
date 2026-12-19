@@ -233,14 +233,18 @@ def click_on_screen(target: str, app: str = "", double: bool = False) -> dict:
         return _fail(f"I found {w.title} but {_no_input_reason()}.")
     time.sleep(0.2)
     view = sr.perceive(w)
-    hit = sr.locate(view, target)
+    hit, issue = sr.locate_checked(view, target)
+    if issue:
+        return _fail(issue, view=view, needs_review=True)
     if hit is None:
         return _fail(f"I read the window '{view.title}' but '{target}' is not visible in it.", view=view)
+    if not sr.target_current(view, hit.x, hit.y):
+        return _fail("The target changed or is covered. Bring it into view and try again.", needs_review=True)
     inputs.click(hit.x, hit.y, clicks=2 if double else 1)
     time.sleep(1.0)
     after = sr.perceive(w.hwnd, with_ocr=False, with_controls=False)
     if sr.hash_distance(view.hash, after.hash) < 3:
-        return _fail(f"I clicked '{hit.label}' but the window did not change.", found=hit)
+        return _fail(f"I clicked '{hit.label}' but the window did not change.", found=hit, needs_review=True)
     return _ok(f"Clicked '{hit.label}' and the window changed.", found=hit)
 
 

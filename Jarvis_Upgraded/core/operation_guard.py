@@ -5,6 +5,7 @@ import threading
 
 _gate = threading.RLock()
 _stop = ContextVar("operation_stop", default=None)
+_progress = ContextVar("operation_progress", default=None)
 
 
 def cancelled():
@@ -17,12 +18,20 @@ def stop_event():
     return _stop.get()
 
 
+def report_progress(message):
+    callback = _progress.get()
+    if callback and not cancelled():
+        callback(message)
+
+
 @contextmanager
-def interruptible(event):
+def interruptible(event, progress=None):
     marker = _stop.set(event)
+    channel = _progress.set(progress)
     try:
         yield
     finally:
+        _progress.reset(channel)
         _stop.reset(marker)
 
 

@@ -21,21 +21,41 @@ _COUNCIL = re.compile(
     r"(?:(?P<quick>quick\s+)?(?:llm|ai|model)\s+council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
     r"|(?P<quick2>quick\s+)council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
     r"|council\s*:\s*)(?P<q>\S.*)$", re.I | re.S)
+# A tag before the prompt (17 Dec 2026): "#council …", "@council …", "/council …", "/llm-council …", "[council] …",
+# and "LLM council: …" / "AI council - …" at the very start.
+_COUNCIL_TAG = re.compile(
+    r"^\s*(?:[#@/]\s*(?:(?P<quick>quick)[-_ ]?)?(?:llm[-_ ]?|ai[-_ ]?)?council\b(?!-)"
+    r"|\[\s*(?:(?P<quick2>quick)\s+)?(?:llm\s+|ai\s+)?council\s*\]"
+    r"|(?:llm|ai)\s+council\s*[:,;-])[\s:,;-]*(?P<q>\S.*)$", re.I | re.S)
+# "Make LLM council …", "make an AI council on …", "start the LLM council: …", "run a quick LLM council about …".
+_COUNCIL_MAKE = re.compile(
+    _PRE + r"(?:make|start|run|create|form|hold|call|convene|open)\s+(?:an?\s+|the\s+|my\s+)?(?:(?P<quick>quick)\s+)?"
+    r"(?:llm|ai|model)s?\s+council\b(?!-)(?:\s+(?:on|about|for|over)\b)?[\s:,;-]*(?P<q>\S.*)$", re.I | re.S)
 
 
 def council_match(text: str):
     """("llm_council", args) when the text asks the LLM Council, with the question exactly as typed (line breaks and
     indentation kept); otherwise None."""
-    match = _COUNCIL.match((text or "").strip())
+    text = (text or "").strip()
+    match = _COUNCIL_TAG.match(text) or _COUNCIL_MAKE.match(text) or _COUNCIL.match(text)
     if not match:
         return None
     question = match.group("q").strip()
     if len(question.split()) < 2 and "?" not in question:        # "ask the council about" is not a question
         return None
     args = {"question": question}
-    if match.group("quick") or match.group("quick2"):
+    if match.groupdict().get("quick") or match.groupdict().get("quick2"):
         args["quick"] = True
     return "llm_council", args
+# Freefall mode (core/freefall_agent.py): "initialize my free fall", "stop free fall", "free fall status",
+# "cancel this task". Tasks themselves reach Freefall through the tool runtime while the mode is on.
+def freefall_match(text: str):
+    """("freefall", args) for a Freefall control phrase; otherwise None."""
+    from core.freefall_agent import AGENT, command
+    found = command(text)
+    if not found or (found[0] == "cancel" and not AGENT.active):     # "cancel this task" means Freefall only while it is on
+        return None
+    return "freefall", {"action": found[0]}
 _FILLER_TAIL = re.compile(r"\s+(?:song|songs|music|track|video|videos)$", re.I)
 
 _WHERE = {"chrome": "chrome", "google chrome": "chrome", "edge": "edge", "microsoft edge": "edge",
@@ -545,7 +565,20 @@ def route(text: str):
     council = council_match(text)                # before the length limit: a council question may be long
     if council:
         return council
+    freefall = freefall_match(text)              # before "start <app>": Freefall is not an app to launch
+    if freefall:
+        return freefall
+    from core import silent
+    quiet = silent.command(text)                 # "please be silent and work as I say" / "you can talk again"
+    if quiet is not None and len(text) <= 120:
+        return "silent_mode", {"action": "on" if quiet else "off", "source": "chat"}
     t = _norm(text)
+    from core.work_queue import research_topic, has_extra_action
+    topic = research_topic(t)
+    if topic:
+        return "web_search", {"query": topic, "mode": "research"}
+    if has_extra_action(t):
+        return None
     if not t or len(t) > 300:
         return None
     skill = _route_skills(t)

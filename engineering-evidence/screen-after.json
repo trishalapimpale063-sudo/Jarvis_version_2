@@ -1,0 +1,46 @@
+{
+  "targets": {
+    "Skydive": {
+      "correct_target": 58,
+      "correct_pause": 20,
+      "wrong_target": 0,
+      "missed": 0,
+      "total": 78,
+      "failures": []
+    },
+    "Desktop": {
+      "correct_target": 58,
+      "correct_pause": 20,
+      "wrong_target": 0,
+      "missed": 0,
+      "total": 78,
+      "failures": []
+    }
+  },
+  "rendered": [
+    {
+      "text_size": 13,
+      "theme": "light",
+      "exact_labels": 8,
+      "total": 8
+    },
+    {
+      "text_size": 10,
+      "theme": "dark",
+      "exact_labels": 7,
+      "total": 8
+    },
+    {
+      "text_size": 9,
+      "theme": "mixed",
+      "exact_labels": 4,
+      "total": 8
+    },
+    {
+      "text_size": 8,
+      "theme": "mixed",
+      "exact_labels": 2,
+      "total": 8
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-4ex_gkxc
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Asus\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-4ex_gkxc
+plugins: anyio-4.16.0
+collecting ... collected 31 items / 28 deselected / 3 selected
+
+tests/test_skydive.py::test_identical_labels_pick_reference_and_reconfirm PASSED
+tests/test_skydive.py::test_read_window_filters_points_and_clears 
