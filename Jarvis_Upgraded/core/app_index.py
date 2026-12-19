@@ -281,6 +281,7 @@ class AppIndex:
         self._built = 0.0
         self._lock = threading.Lock()
         self._warming = False
+        self._miss_refresh = 0.0
 
     def refresh(self, force: bool = False) -> None:
         with self._lock:
@@ -307,10 +308,17 @@ class AppIndex:
         self.refresh()
         return list(self._entries)
 
-    def find(self, query: str, limit: int = 5) -> list[tuple[float, AppEntry]]:
+    MISS_REFRESH_GAP = 120.0
+
+    def find(self, query: str, limit: int = 5, refresh_on_miss: bool = True) -> list[tuple[float, AppEntry]]:
         res = rank(query, self.entries, limit)
-        if not res and self._entries and time.time() - self._built > 30:
-            self.refresh(force=True)                         # maybe it was just installed
+        # A miss may mean the app was just installed, so the catalogue is scanned again (about 3 s). Not for names that
+        # are websites ("YouTube", "Instagram"), and not more than once every two minutes.
+        now = time.time()
+        if (not res and refresh_on_miss and self._entries and now - self._built > 30
+                and now - self._miss_refresh > self.MISS_REFRESH_GAP):
+            self._miss_refresh = now
+            self.refresh(force=True)
             res = rank(query, self._entries, limit)
         return res
 
@@ -413,12 +421,61 @@ def choose_browser(preferred: str = "auto") -> tuple[str, str | None]:
     return "", None
 
 
-def open_url(url: str, browser: str = "auto") -> tuple[bool, str]:
+# Chromium browsers with several profiles open on a "Who's using Chrome?" picker. Until someone clicks a face, nothing
+# JARVIS opened is on screen (on 18 Dec 2026 the screen agent spent 141 s clicking at that picker). Naming the profile
+# on the command line skips the picker: the last one used, or the one the user asked for.
+_PROFILE_ROOTS = {"chrome": r"%LocalAppData%\Google\Chrome\User Data", "edge": r"%LocalAppData%\Microsoft\Edge\User Data",
+                  "brave": r"%LocalAppData%\BraveSoftware\Brave-Browser\User Data"}
+
+
+def browser_profiles(name: str) -> tuple[list[tuple[str, str]], str]:
+    """([(folder, display name), ...], last used folder) for a Chromium browser; ([], '') when unknown."""
+    root = _PROFILE_ROOTS.get(_BROWSER_ALIASES.get((name or "").lower(), (name or "").lower()))
+    if not root or not _WIN:
+        return [], ""
+    try:
+        state = json.loads((Path(os.path.expandvars(root)) / "Local State").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return [], ""
+    prof = state.get("profile") or {}
+    out = []
+    for folder, info in (prof.get("info_cache") or {}).items():
+        info = info or {}
+        label = str(info.get("gaia_given_name") or info.get("name") or folder)
+        out.append((folder, label))
+        if info.get("name") and info.get("name") != label:
+            out.append((folder, str(info["name"])))
+    return out, str(prof.get("last_used") or "")
+
+
+def profile_folder(browser: str, wanted: str = "") -> str:
+    """The profile folder to start the browser in. '' = let the browser decide (one profile, or nothing known).
+    With `wanted`, only a profile whose display name matches it; '' if none does."""
+    profiles, last = browser_profiles(browser)
+    if wanted:
+        w = re.sub(r"\s+", " ", wanted.strip().lower())
+        exact = [f for f, label in profiles if label.lower() == w]
+        loose = [f for f, label in profiles if w and (w in label.lower() or label.lower() in w)]
+        hits = list(dict.fromkeys(exact or loose))
+        return hits[0] if len(hits) == 1 else ""
+    folders = {f for f, _ in profiles}
+    if len(folders) < 2:
+        return ""
+    return last if last in folders else ""
+
+
+def browser_command(name: str, path: str, *extra: str, profile: str = "") -> list[str]:
+    folder = profile_folder(name, profile) if (profile or name in _PROFILE_ROOTS) else ""
+    return [path, *( [f"--profile-directory={folder}"] if folder else []), *extra]
+
+
+def open_url(url: str, browser: str = "auto", profile: str = "") -> tuple[bool, str]:
     """Open a URL in the chosen browser. -> (ok, browser name used)."""
     name, path = choose_browser(browser)
     try:
         if path:
-            subprocess.Popen([path, url], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **_NOWIN)
+            subprocess.Popen(browser_command(name, path, url, profile=profile),
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **_NOWIN)
             return True, name
         return bool(webbrowser.open(url)), "default browser"
     except Exception as e:

@@ -561,6 +561,31 @@ def _route_learned(t: str):
     return "desktop_skill", args
 
 
+_SEARCH_SITE_FOR = re.compile(_PRE + r"search\s+(?:on\s+|in\s+)?(?:the\s+)?(?P<site>[\w.]+(?:\s+[\w.]+)?)\s+for\s+(?P<q>.+?)[.!?]*$", re.I)
+_GO_TO = re.compile(_PRE + r"(?:go\s+to|visit|navigate\s+to|take\s+me\s+to)\s+(?:the\s+)?(?P<w>[\w.:/ -]+?)[.!?]*$", re.I)
+_OPEN_BROWSER_AS = re.compile(_PRE + r"(?:open|launch|start)\s+(?P<b>(?:google\s+)?chrome|(?:microsoft\s+)?edge|brave)\s+"
+                              r"(?P<rest>(?:with|in|as|using|on|for|from)\s+.+?|.+?\s+(?:profile|account))[.!?]*$", re.I)
+
+
+def _route_web(t: str):
+    """Websites by name or address (core/sites.py), and a browser on a named profile. No model needed."""
+    from core import sites
+    m = _SEARCH_SITE_FOR.match(t)                 # "search flipkart for running shoes"
+    if m:
+        site, q = sites.find(m.group("site")), _clean(m.group("q"))
+        if site is not None and site.search and q:
+            return "ui_task", {"goal": f"search for '{q}'", "app": site.label}
+    m = _GO_TO.match(t)                           # "go to github.com", "visit amazon"
+    if m:
+        w = _clean(m.group("w"))
+        if sites.direct_url(w) or sites.find(w):
+            return "open_app", {"app_name": w}
+    m = _OPEN_BROWSER_AS.match(t)                 # "open chrome with rohan profile", "open edge in incognito"
+    if m:
+        return "open_app", {"app_name": f"{_clean(m.group('b'))} {_clean(m.group('rest'))}"}
+    return None
+
+
 def route(text: str):
     council = council_match(text)                # before the length limit: a council question may be long
     if council:
@@ -626,6 +651,10 @@ def route(text: str):
             elif kind in _KIND_EXT:
                 args["file_type"] = _KIND_EXT[kind]
             return "search_files", args
+
+    web = _route_web(t)
+    if web:
+        return web
 
     m = _OPEN.match(t)
     if m:

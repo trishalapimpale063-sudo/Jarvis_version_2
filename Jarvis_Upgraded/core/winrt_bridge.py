@@ -275,8 +275,9 @@ def ocr_file(path: str, timeout: float = 15.0) -> list[dict]:
         return []
 
 
-def media_sessions(timeout: float = 10.0) -> list[dict]:
-    """-> [{'app','title','artist','status','pos','end'}]. status: Playing | Paused | Stopped | Closed | Changing."""
+def media_sessions(timeout: float = 10.0, strict: bool = False) -> list[dict]:
+    """-> [{'app','title','artist','status','pos','end'}]. status: Playing | Paused | Stopped | Closed | Changing.
+    strict: raise when the sessions could not be read, instead of answering "none" (an empty list)."""
     if not _WIN:
         return []
     try:
@@ -284,4 +285,6 @@ def media_sessions(timeout: float = 10.0) -> list[dict]:
         return [data] if isinstance(data, dict) else list(data or [])
     except Exception as e:
         print(f"[Media] session read failed: {type(e).__name__}: {str(e)[:120]}")
+        if strict:
+            raise
         return []

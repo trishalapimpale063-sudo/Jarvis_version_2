@@ -1,0 +1,27 @@
+{
+ "measured": "2026-12-19, on the owner's Windows laptop, Chrome (4 profiles) as the browser, through the code JARVIS runs (tools/task_speed_check.py and actions.media_player.play_media). The contact's name is replaced by <contact>.",
+ "before_from_logs": {
+  "source": "Jarvis_Upgraded/logs/jarvis.log and logs/actions.jsonl, 19 Dec 2026 16:46-17:11",
+  "play_media YouTube 'Barsaat'": {"seconds": 10.5, "status": "verification_required"},
+  "send_message WhatsApp (cold start)": {"seconds": 14.2, "status": "verification_required", "result": "NOT VERIFIED: Whatsapp is not installed or did not open."},
+  "send_message WhatsApp (window still loading)": {"seconds": 13.0, "status": "verification_required", "result": "search text not visible after the ctrl+f shortcut"},
+  "open_app 'YouTube'": {"seconds": 1.2, "status": "failed"},
+  "ui_task median, 11 Nov - 19 Dec": {"seconds": 26.0, "runs": 51}
+ },
+ "after_live": [
+  {"task": "open YouTube (website)", "seconds": 0.89, "status": "success"},
+  {"task": "ui_task: search for 'lofi music' [youtube]", "seconds": 2.17, "status": "success"},
+  {"task": "ui_task: search wireless headphones on amazon", "seconds": 1.18, "status": "success"},
+  {"task": "ui_task: search for 'running shoes' [Flipkart]", "seconds": 1.43, "status": "success"},
+  {"task": "ui_task: search for 'how rainbows form' [google]", "seconds": 0.91, "status": "success"},
+  {"task": "open github.com (address)", "seconds": 1.64, "status": "success"},
+  {"task": "WhatsApp: search for <contact> (window already open, search only)", "seconds": 2.17, "status": "success"},
+  {"task": "play_media YouTube 'Barsaat Banjaare' (an ad played first)", "seconds": 3.37, "status": "success"},
+  {"task": "play_media YouTube 'Kesariya Brahmastra'", "seconds": 4.96, "status": "success", "confirmed_by": "Windows media controls"}
+ ],
+ "not_measured": [
+  "WhatsApp cold start (WhatsApp was not closed for this check); covered by tests/test_fast_tasks.py with a simulated 18 s start",
+  "Sending a WhatsApp message (no message was sent or typed into a chat)",
+  "Voice turns end to end (Gemini Live adds its own time before and after each tool)"
+ ]
+}

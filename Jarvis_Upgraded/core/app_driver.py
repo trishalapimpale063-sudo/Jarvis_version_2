@@ -73,15 +73,29 @@ def front(hwnd: int) -> bool:
         return False
 
 
-def ensure_app(app: str, wait: float = 14.0):
+# WhatsApp's current Windows app (a web view) was measured taking more than 14 s to show its window on a cold start
+# (19 Dec 2026: "not installed or did not open" while it was still starting). The wait ends as soon as the window shows.
+LAUNCH_WAIT = 30.0
+
+
+def ensure_app(app: str, wait: float = LAUNCH_WAIT):
     """The app's window, launching the installed app if it is not open yet. None if it never appeared."""
     w = sr.target_window(app)
     if w is None:
         from actions import open_app as oa
+        from core import app_index, sites
+        site = sites.find(app)
+        if site is not None and not app_index.INDEX.find(app, limit=1, refresh_on_miss=False):
+            # "YouTube", "Amazon": a website, not a program. Its tab is the window to work in.
+            res = sites.open_page(site.home, site=site, wait=min(wait, 10.0))
+            print(f"[AppDriver] {res['summary'][:120]}")
+            return wait_for(lambda: sr.target_window(app), 2.0, 0.25) if res.get("title") else None
         # Use the same window matcher before and after launch. The generic app opener's own wait
         # can expire on a window this driver already recognizes, then we would have to check again.
         msg = oa.open_app({"app_name": app, "allow_web": False}, wait_for_window=False)
         print(f"[AppDriver] {msg[:120]}")
+        if not str(msg).startswith("Launch requested"):    # not installed, or Windows refused: no window is coming
+            return None
         w = wait_for(lambda: sr.target_window(app), wait, 0.25)
     return w
 
@@ -98,12 +112,17 @@ class SearchProfile:
     keys: tuple = ()              # shortcuts that focus this app's search box, in order of preference
     submit: bool = True           # press Enter afterwards?
     look: tuple | None = None     # the part of the window that holds the search box (fractions), when it is known
+    ready: str = ""               # text this app shows only once it has finished loading (regex, case-insensitive)
 
+
+# WhatsApp's loading screen ("WhatsApp", "Loading your chats", "End-to-end encrypted") is three lines of text, which
+# passed for a drawn window; Ctrl+F then went nowhere (19 Dec 2026). Its chat list header is the real sign.
+_WHATSAPP_READY = r"search or start a new chat|ask meta ai|^\W*(?:all|unread(?:\s+\d+)?|favou?rites|groups)\W*$"
 
 _BROWSERS = ("chrome", "msedge", "firefox", "brave", "opera", "vivaldi")
 _APP_PROFILES = [
     ("spotify",   SearchProfile(("ctrl+k", "ctrl+l"))),
-    ("whatsapp",  SearchProfile(("ctrl+f",), submit=False, look=(0.0, 0.0, 0.55, 0.30))),
+    ("whatsapp",  SearchProfile(("ctrl+f",), submit=False, look=(0.0, 0.0, 0.55, 0.30), ready=_WHATSAPP_READY)),
     ("telegram",  SearchProfile(("esc",), submit=False)),
     ("discord",   SearchProfile(("ctrl+k",), submit=False)),
     ("slack",     SearchProfile(("ctrl+k",))),
@@ -160,6 +179,19 @@ def _look(hwnd: int, prof: SearchProfile) -> sr.View:
     return sr.perceive(hwnd, with_controls=False, region=sr.frac_rect(hwnd, *prof.look)) if prof.look else sr.perceive(hwnd)
 
 
+LOADING_WAIT = 20.0              # how long an app that shows its loading screen gets to finish drawing
+
+
+def _is_ready(view: sr.View, prof: SearchProfile) -> bool:
+    if sr.find_search_field(view) is not None:
+        return True
+    if prof.ready:
+        rx = re.compile(prof.ready, re.I)
+        return any(rx.search(ln.text or "") for ln in view.lines)
+    # Text on screen means it has drawn; a missing placeholder then only means old text in the box.
+    return len(view.lines) >= 3
+
+
 def search_in_app(query: str, app: str = "", submit=None, ready_wait: float = 0.0) -> dict:
     """Type a search into the app's own search box and confirm on screen that it went there.
     ready_wait: how long to keep looking for the search box in an app that is still drawing itself."""
@@ -176,10 +208,15 @@ def search_in_app(query: str, app: str = "", submit=None, ready_wait: float = 0.
 
     def app_has_drawn():
         seen["v"] = _look(w.hwnd, prof)
-        # Text on screen means it has drawn; a missing placeholder then only means old text in the box.
-        return sr.find_search_field(seen["v"]) is not None or len(seen["v"].lines) >= 3
+        return _is_ready(seen["v"], prof)
 
-    wait_for(app_has_drawn, ready_wait, 0.12)
+    ready = wait_for(app_has_drawn, ready_wait, 0.12)
+    if not ready and prof.ready:
+        # An app with a known loading screen (WhatsApp) is still starting: wait for its real interface instead of
+        # typing into the splash. A window that is already drawn passes on the first look, so this costs it nothing.
+        ready = wait_for(app_has_drawn, LOADING_WAIT, 0.25)
+        if ready and not front(w.hwnd):
+            return _fail(f"{w.title} lost focus while it was loading, so I stopped before typing anything.")
     view = seen["v"]
     field = sr.find_search_field(view)
     if not prof.look:

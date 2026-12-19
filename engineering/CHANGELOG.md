@@ -1,5 +1,14 @@
 # Engineering changelog
 
+## 19 Dec 2026 · Faster everyday tasks (working tree, not committed)
+
+- Websites by name or address go straight to the site's own page (`core/sites.py`), instead of waiting for an app window and then the vision agent. Live: 0.9–2.2 s.
+- Chrome and Edge start on a profile, so the picker no longer blocks a task. Named profiles and incognito are supported.
+- WhatsApp: a 30 s start allowance, no wait when an app isn't installed, and no typing into its loading screen.
+- YouTube play no longer pauses a video it has just started. Live: 3.4–5.0 s, against 10.5 s and unverified before.
+- Details and evidence: `CHANGELOG.md` (19 Dec entry) and `engineering-evidence/task-speed-20261219.json`.
+- Tests: `tests/test_fast_tasks.py`, 68 cases.
+
 ## 10 Dec 2026 · Safety layer, local AI chat, document memory, routines, API server and traces ported from OpenJarvis (branch `feature/openjarvis-port`)
 
 **Added (ADR-015; guide: `engineering/OPENJARVIS_PORT.md`)**

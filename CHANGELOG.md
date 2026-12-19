@@ -2,6 +2,19 @@
 
 Paths are relative to Jarvis_Upgraded. The original engineering work began at outer revision 722d8ef. The later interface work was applied to a checkout with newer routing, provider, safety and specialist changes. This record covers the work described in the reports. The checkout also contains unrelated changes.
 
+## Faster everyday tasks (19 Dec 2026)
+
+From the 19 Dec log: WhatsApp was reported "not installed" while it was still starting, its search typed into the loading screen, "open YouTube" failed, and YouTube play took 10.5 s and ended unverified. Measured before/after: [task-speed-20261219.json](engineering-evidence/task-speed-20261219.json).
+
+- **Websites by name or address** (`core/sites.py`, new): 35 known sites (YouTube, Google, Amazon.in, Flipkart, GitHub, Gmail, Maps, Instagram…). "Search X on YouTube / Amazon / Flipkart / Google" opens the site's own results page and checks the browser tab title: 0.9–2.2 s live, with no screenshot and no model call. Before, it waited up to 14 s for a "YouTube app" window and then used the vision agent. "Open YouTube", "go to github.com" and "visit amazon" open the site. A website opened because no app has that name now reads as done, not failed.
+- **Chrome profile picker** (`core/app_index.py`, `actions/open_app.py`): with several profiles, Chrome and Edge start on the last-used one. "Open Chrome with rohan profile" picks that one, an unknown name is asked about, and "in incognito" opens a private window. On 18 Dec the screen agent spent 141 s on the picker.
+- **WhatsApp** (`core/app_driver.py`): it gets up to 30 s to show its window (it took more than 14 s) and is not waited for at all when it isn't installed. Search starts only once the chat list shows, not on the loading screen. Live search with the window open: 2.2 s.
+- **YouTube play** (`actions/media_player.py`): Windows' media state is polled instead of fixed sleeps. "k" is pressed only when Windows says this video is paused; before, it could pause a video that had just started. A browser that starts playing after the open (often an ad) counts as started. Live: 3.4 s and 5.0 s, both playing.
+- **App index**: a name that isn't installed no longer rescans the whole catalogue (about 3 s) more than once every two minutes, and never for website names.
+- **Typed commands** (`core/command_router.py`): "search flipkart for running shoes", "go to github.com", "open chrome with rohan profile" run without a model.
+- **Tools**: `tools/task_speed_check.py` times these tasks on this PC and closes the tabs it opened, without sending anything. `tools/whatsapp_perf.py` runs again after the screen-reader changes.
+- **Tests**: `tests/test_fast_tasks.py` (68 cases, no real screen). A deliberate return of the old "pause by mistake" and "wait for an app that is not installed" behaviour fails 3 of them.
+
 ## Freefall mode fix from real use (18 Dec 2026)
 
 - “Freefall is on. Tell me what to do…” was read as a failed tool call, because “tell me” is on JARVIS's list of failure words. The voice model was told the start had failed and called it twice more. Freefall replies now carry their own outcome (`core/freefall_agent.Reply` and `result`). A task handed to Freefall is never re-read for failure words.

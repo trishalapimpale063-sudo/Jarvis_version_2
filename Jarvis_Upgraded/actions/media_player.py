@@ -431,7 +431,14 @@ def _play_spotify(query: str, kind: str, where: str, player) -> str:
 def _play_youtube(query: str, where: str, player) -> str:
     from core import app_index
     from memory import config_manager as cfg
+    # What was already playing, read while the video is looked up (both take about a second), so that a browser
+    # that starts playing after the open can be told apart from music that was already on.
+    snap: dict = {}
+    reader = threading.Thread(target=lambda: snap.update(keys=_snapshot()), daemon=True)
+    reader.start()
     res = resolve_youtube(query)
+    reader.join(3.0)
+    before = snap.get("keys")
     if not res:
         url, want = "https://www.youtube.com/results?search_query=" + urllib.parse.quote(query), query
     else:
@@ -459,7 +466,7 @@ def _play_youtube(query: str, where: str, player) -> str:
         opened_in = used
     if _SYSTEM != "Windows":
         return f"Opened '{want}' on YouTube in {opened_in}. (I cannot verify playback on this OS.)"
-    t_end = time.time() + 18
+    t_end = time.time() + 15
     while time.time() < t_end:
         for w in _windows(visible_only=True):
             t = w.title or ""
@@ -467,24 +474,69 @@ def _play_youtube(query: str, where: str, player) -> str:
                 suffix = f" — {res['channel']}" if res and res.get("channel") else ""
                 if not res:
                     return f"Opened YouTube search results for '{query}' in {opened_in}. The user can pick a video."
-                time.sleep(2.5)
-                sessions = _sessions()
-                if not sessions:                         # Windows reports no media state here, so judge by the window
-                    return f"Now playing on YouTube in {opened_in}: {want}{suffix}. (The window is open on that video.)"
-                if _session_confirms(want):
+                state = _youtube_state(want, YT_SESSION_WAIT, before=before)
+                if state == "Playing":
                     return f"Now playing on YouTube in {opened_in}: {want}{suffix}. (Confirmed by Windows' media controls.)"
-                try:
-                    from core import app_driver, inputs
-                    if app_driver.front(w.hwnd):
-                        inputs.press("k")                # YouTube's play shortcut, for when autoplay was blocked
-                        time.sleep(2.0)
-                        if _session_confirms(want):
-                            return f"Now playing on YouTube in {opened_in}: {want}{suffix}. (Pressed Play; confirmed by Windows' media controls.)"
-                except Exception as e:
-                    print(f"[media] youtube play key failed: {type(e).__name__}: {e}")
-                return f"I opened '{want}' on YouTube in {opened_in}, but could NOT confirm that it started playing. Tell the user honestly."
-        time.sleep(0.8)
-    return f"I opened '{want}' on YouTube in {opened_in}, but the window did not show that video within 18 seconds. Tell the user honestly."
+                if state == "Started":
+                    return (f"Now playing on YouTube in {opened_in}: {want}{suffix}. (Windows shows the browser playing since I "
+                            f"opened it; YouTube may be showing an ad first.)")
+                if state == "Paused":
+                    # Windows itself says THIS video is paused (autoplay was blocked), so "k" can only start it.
+                    try:
+                        from core import app_driver, inputs
+                        if app_driver.front(w.hwnd):
+                            inputs.press("k")
+                            if _youtube_state(want, 3.0, until="Playing") == "Playing":
+                                return f"Now playing on YouTube in {opened_in}: {want}{suffix}. (Pressed Play; confirmed by Windows' media controls.)"
+                    except Exception as e:
+                        print(f"[media] youtube play key failed: {type(e).__name__}: {e}")
+                    return (f"Not verified: I opened '{want}' on YouTube in {opened_in}, but it is paused and did not start when "
+                            f"I pressed Play. Tell the user honestly.")
+                # No media state for this video yet. The tab is on it and YouTube starts videos by itself; a blind "k"
+                # here used to PAUSE a video that had just begun (19 Dec 2026).
+                return f"Now playing on YouTube in {opened_in}: {want}{suffix}. (The window is open on that video.)"
+        time.sleep(0.3)
+    return f"Not verified: I opened '{want}' on YouTube in {opened_in}, but the window did not show that video within 15 seconds. Tell the user honestly."
+
+
+YT_SESSION_WAIT = 4.0
+_BROWSER_APPS = ("chrome", "msedge", "edge", "firefox", "brave", "opera", "vivaldi")
+
+
+def _playing_keys(sessions: list[dict]) -> set:
+    return {(str(s.get("app", "")).lower(), s.get("title", "")) for s in sessions if s.get("status") == "Playing"}
+
+
+def _snapshot() -> set | None:
+    """What is playing right now, or None when Windows could not be asked (then nothing counts as newly started)."""
+    try:
+        from core import winrt_bridge
+        return _playing_keys(winrt_bridge.media_sessions(strict=True))
+    except Exception:
+        return None
+
+
+def _youtube_state(want: str, wait: float, until: str = "", before: set | None = None) -> str:
+    """'Playing' / 'Paused' when Windows' media controls show this video, '' when they never do within `wait`.
+    'Started': a browser began playing something else since the video was opened. That is this tab: YouTube's ads
+    report their own title (measured 19 Dec 2026: "Antigravity | Genzbestie" before the requested song).
+    Returns as soon as the answer is known: Playing at once, Paused only if it stays paused (autoplay may be starting)."""
+    end = time.monotonic() + wait
+    seen = ""
+    while True:
+        for s in _sessions():
+            if title_matches(f"{s.get('title', '')} {s.get('artist', '')}", want):
+                if s.get("status") == "Playing":
+                    return "Playing"
+                if s.get("status") == "Paused":
+                    seen = "Paused"
+            elif (before is not None and s.get("status") == "Playing" and not until
+                  and any(b in str(s.get("app", "")).lower() for b in _BROWSER_APPS)
+                  and (str(s.get("app", "")).lower(), s.get("title", "")) not in before):
+                return "Started"
+        if time.monotonic() >= end:
+            return "" if until and seen != until else seen
+        time.sleep(0.3)
 
 
 # ═════════════════════════════════════════════════════════════════════════════

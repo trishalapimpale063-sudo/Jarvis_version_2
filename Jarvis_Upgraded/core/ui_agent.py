@@ -74,6 +74,49 @@ def parse_intent(goal: str) -> dict | None:
     return None
 
 
+# The LAST "on / in <site>" of a sentence names the site: "search songs in hindi on youtube" -> youtube.
+_ON_SITE = re.compile(r"^(?P<head>.*)\b(?:on|in|at|from|using)\s+(?:the\s+|my\s+)?(?P<s>[\w.]+(?:\s+[\w.]+){0,2})"
+                      r"\s*[.!?]*$", re.I | re.S)
+
+
+def _named_site(text: str):
+    from core import sites
+    m = _ON_SITE.match((text or "").strip())
+    if not m:
+        return None, text
+    site = sites.find(m.group("s"))
+    return (site, m.group("head").strip()) if site is not None else (None, text)
+
+
+def site_search(goal: str, app: str = "") -> dict | None:
+    """'search for X' on a website (YouTube, Amazon, Flipkart, Google...): open the site's own results page for X in the
+    browser and confirm the tab shows it. One step, no screen reading, no model. None when this is not such a request,
+    or when a desktop app of that name is installed (it has its own search box)."""
+    from core import app_index, sites
+    intent = parse_intent(goal)
+    if not intent or intent["kind"] != "search":
+        return None
+    query = intent["query"]
+    if app:
+        site, name = sites.find(app), app
+    else:
+        site, _rest = _named_site(goal)
+        name = site.key if site else ""
+    if site is None or not site.search:
+        return None
+    named, rest = _named_site(query)              # "headphones on amazon" -> "headphones"
+    if named is site and rest:
+        query = rest
+    try:
+        for score, entry in app_index.INDEX.find(name, limit=2, refresh_on_miss=False):
+            if score >= 90 and not entry.pwa:
+                return None
+    except Exception:
+        pass
+    res = sites.open_site(site.key, query)
+    return {"ok": bool(res and res["ok"]), "summary": res["summary"] if res else "I could not open that site."}
+
+
 def run_locally(goal: str, app: str = "") -> dict | None:
     """Carry out a recognised request without any cloud model. None when the goal is not one of them."""
     intent = parse_intent(goal)
@@ -220,6 +263,10 @@ def run_goal(goal: str, *, app: str = "", max_steps: int = 10, cancel=None, hide
         from core import screen_reader as sr
         if sr.is_locked():
             return {"ok": False, "summary": "The PC is locked, so I can't operate it until it is unlocked.", "steps": 0}
+        web = site_search(goal, app)
+        if web is not None:
+            log(f"[UIAgent] site search: {'OK' if web['ok'] else 'no'} — {web['summary'][:120]}")
+            return {"ok": web["ok"], "summary": web["summary"], "steps": 1}
         if app:
             from core import app_state
             state = app_state.assess(app)
