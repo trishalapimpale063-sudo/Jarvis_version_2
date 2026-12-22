@@ -1,0 +1,502 @@
+{
+  "revision": "722d8ef449259a987bb86b8ba94e612946c4c72a",
+  "before": [
+    {
+      "kind": "ui",
+      "iteration": 1,
+      "ready_ms": 3679.9257999955444,
+      "peak_process_mib": 84.97265625,
+      "rss_mib": 82.0625,
+      "idle_cpu_percent_one_core": 10.9,
+      "tree_sampled_peak_mib": 84.97265625,
+      "tree_sampled_cpu_seconds": 1.359375,
+      "tree_cpu_percent_one_core": 26.819569301788864
+    },
+    {
+      "kind": "single",
+      "iteration": 1,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 1097.7,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1094.5,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.20703125,
+      "tree_sampled_cpu_seconds": 1.125,
+      "tree_cpu_percent_one_core": 75.35257974382014
+    },
+    {
+      "kind": "review",
+      "iteration": 1,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "Task partial.\n\n-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\nSpecialist package differs from the reviewed source\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "partial",
+      "elapsed_ms": 1025.5,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [
+        {
+          "agent": "nexus",
+          "code": "incompatible",
+          "message": "Specialist package differs from the reviewed source"
+        }
+      ],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1006.3,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.09375,
+      "tree_sampled_cpu_seconds": 1.359375,
+      "tree_cpu_percent_one_core": 84.8912682976366
+    },
+    {
+      "kind": "ui",
+      "iteration": 2,
+      "ready_ms": 507.05280000693165,
+      "peak_process_mib": 88.55078125,
+      "rss_mib": 82.37109375,
+      "idle_cpu_percent_one_core": 6.2,
+      "tree_sampled_peak_mib": 88.5390625,
+      "tree_sampled_cpu_seconds": 0.984375,
+      "tree_cpu_percent_one_core": 48.89896300666595
+    },
+    {
+      "kind": "single",
+      "iteration": 2,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 922.8,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 920.2,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 102.75390625,
+      "tree_sampled_cpu_seconds": 1.1875,
+      "tree_cpu_percent_one_core": 91.60625218286548
+    },
+    {
+      "kind": "review",
+      "iteration": 2,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "Task partial.\n\n-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\nSpecialist package differs from the reviewed source\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "partial",
+      "elapsed_ms": 1002.1,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [
+        {
+          "agent": "nexus",
+          "code": "incompatible",
+          "message": "Specialist package differs from the reviewed source"
+        }
+      ],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 981.0,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.2578125,
+      "tree_sampled_cpu_seconds": 1.15625,
+      "tree_cpu_percent_one_core": 78.18219978769088
+    },
+    {
+      "kind": "ui",
+      "iteration": 3,
+      "ready_ms": 575.5481999949552,
+      "peak_process_mib": 88.49609375,
+      "rss_mib": 82.23828125,
+      "idle_cpu_percent_one_core": 10.7,
+      "tree_sampled_peak_mib": 88.49609375,
+      "tree_sampled_cpu_seconds": 1.0,
+      "tree_cpu_percent_one_core": 52.445219001889775
+    },
+    {
+      "kind": "single",
+      "iteration": 3,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 1040.7,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1037.6,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 104.07421875,
+      "tree_sampled_cpu_seconds": 1.265625,
+      "tree_cpu_percent_one_core": 82.66315085234375
+    },
+    {
+      "kind": "review",
+      "iteration": 3,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "Task partial.\n\n-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\nSpecialist package differs from the reviewed source\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "partial",
+      "elapsed_ms": 1103.2,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [
+        {
+          "agent": "nexus",
+          "code": "incompatible",
+          "message": "Specialist package differs from the reviewed source"
+        }
+      ],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1079.3,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 104.078125,
+      "tree_sampled_cpu_seconds": 1.328125,
+      "tree_cpu_percent_one_core": 92.05300395473866
+    }
+  ],
+  "after": [
+    {
+      "kind": "ui",
+      "iteration": 1,
+      "ready_ms": 613.9076999970712,
+      "peak_process_mib": 87.77734375,
+      "rss_mib": 83.0234375,
+      "idle_cpu_percent_one_core": 24.7,
+      "tree_sampled_peak_mib": 87.77734375,
+      "tree_sampled_cpu_seconds": 1.359375,
+      "tree_cpu_percent_one_core": 60.99174016517804
+    },
+    {
+      "kind": "single",
+      "iteration": 1,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 1009.3,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1005.0,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.546875,
+      "tree_sampled_cpu_seconds": 1.046875,
+      "tree_cpu_percent_one_core": 75.18216256496517
+    },
+    {
+      "kind": "review",
+      "iteration": 1,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nReviewed 1 specialist report(s) \u2014 ATHENA: supported with limitations.\n\n[Review] ATHENA report (8b39af465bfe-athena) \u2014 objective: Check the academic derivation and units for this question. Find angular momentum for I=2 kg*m^2 and angular velocity -3\u2026: overall SUPPORTED_WITH_LIMITATIONS. 4 finding(s): 4 supported with limitations. It rests on 1 stated assumption(s), e.g. 'Rigid body rotating about a fixed principal axis.'. Stated limitations: 0. [NEXUS/task-input, NEXUS/nexus-method]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 1: \u00ab-6 kg*m^2/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 2: \u00abL = I*omega\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 3: \u00abConvert to SI: I = 2 kg*m^2, omega = -3 rad/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\nRigid body rotating about a fixed principal axis.\nNEXUS reviewed the reports as supplied; it did not re-run the specialists' tools or re-fetch their sources.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method\nNEXUS/nexus-method \u00b7 NEXUS deterministic analytical methods (reports/DECISION_METHODS.md)\nNEXUS/athena/athena-method \u00b7 ATHENA source: ATHENA original lesson or deterministic academic method\nNEXUS/athena/task-input \u00b7 ATHENA source: Current delegated academic task\nNEXUS/kb-independence \u00b7 Surowiecki, J. (2004). The Wisdom of Crowds. Doubleday.\nNEXUS/kb-informal-logic \u00b7 Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University Press.",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 2092.2,
+      "usage": {
+        "activations": 2,
+        "tool_calls": 2,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1079.2,
+          "status": "completed"
+        },
+        {
+          "agent": "nexus",
+          "ms": 1007.5,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 104.6796875,
+      "tree_sampled_cpu_seconds": 2.234375,
+      "tree_cpu_percent_one_core": 86.63698032146115
+    },
+    {
+      "kind": "ui",
+      "iteration": 2,
+      "ready_ms": 592.5502999889432,
+      "peak_process_mib": 89.53515625,
+      "rss_mib": 85.7109375,
+      "idle_cpu_percent_one_core": 20.0,
+      "tree_sampled_peak_mib": 89.53515625,
+      "tree_sampled_cpu_seconds": 1.0,
+      "tree_cpu_percent_one_core": 52.12125426008783
+    },
+    {
+      "kind": "single",
+      "iteration": 2,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 1258.2,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1253.0,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.10546875,
+      "tree_sampled_cpu_seconds": 1.421875,
+      "tree_cpu_percent_one_core": 86.75815107072081
+    },
+    {
+      "kind": "review",
+      "iteration": 2,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nReviewed 1 specialist report(s) \u2014 ATHENA: supported with limitations.\n\n[Review] ATHENA report (7e72e4d8b39e-athena) \u2014 objective: Check the academic derivation and units for this question. Find angular momentum for I=2 kg*m^2 and angular velocity -3\u2026: overall SUPPORTED_WITH_LIMITATIONS. 4 finding(s): 4 supported with limitations. It rests on 1 stated assumption(s), e.g. 'Rigid body rotating about a fixed principal axis.'. Stated limitations: 0. [NEXUS/task-input, NEXUS/nexus-method]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 1: \u00ab-6 kg*m^2/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 2: \u00abL = I*omega\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 3: \u00abConvert to SI: I = 2 kg*m^2, omega = -3 rad/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\nRigid body rotating about a fixed principal axis.\nNEXUS reviewed the reports as supplied; it did not re-run the specialists' tools or re-fetch their sources.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method\nNEXUS/nexus-method \u00b7 NEXUS deterministic analytical methods (reports/DECISION_METHODS.md)\nNEXUS/athena/athena-method \u00b7 ATHENA source: ATHENA original lesson or deterministic academic method\nNEXUS/athena/task-input \u00b7 ATHENA source: Current delegated academic task\nNEXUS/kb-independence \u00b7 Surowiecki, J. (2004). The Wisdom of Crowds. Doubleday.\nNEXUS/kb-informal-logic \u00b7 Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University Press.",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 2108.6,
+      "usage": {
+        "activations": 2,
+        "tool_calls": 2,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 1147.3,
+          "status": "completed"
+        },
+        {
+          "agent": "nexus",
+          "ms": 957.1,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 104.625,
+      "tree_sampled_cpu_seconds": 2.21875,
+      "tree_cpu_percent_one_core": 89.99777961484585
+    },
+    {
+      "kind": "ui",
+      "iteration": 3,
+      "ready_ms": 570.1682999933837,
+      "peak_process_mib": 89.41015625,
+      "rss_mib": 85.7578125,
+      "idle_cpu_percent_one_core": 17.0,
+      "tree_sampled_peak_mib": 89.3671875,
+      "tree_sampled_cpu_seconds": 1.046875,
+      "tree_cpu_percent_one_core": 52.468869890815334
+    },
+    {
+      "kind": "single",
+      "iteration": 3,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotating about a fixed principal axis.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 951.1,
+      "usage": {
+        "activations": 1,
+        "tool_calls": 1,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 946.8,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 103.17578125,
+      "tree_sampled_cpu_seconds": 1.0,
+      "tree_cpu_percent_one_core": 76.3988690211398
+    },
+    {
+      "kind": "review",
+      "iteration": 3,
+      "input": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+      "expected": "signed angular momentum -6 kg m\u00b2/s",
+      "actual": "-6 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 2 kg*m^2, omega = -3 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain -6 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nReviewed 1 specialist report(s) \u2014 ATHENA: supported with limitations.\n\n[Review] ATHENA report (332aaa38451d-athena) \u2014 objective: Check the academic derivation and units for this question. Find angular momentum for I=2 kg*m^2 and angular velocity -3\u2026: overall SUPPORTED_WITH_LIMITATIONS. 4 finding(s): 4 supported with limitations. It rests on 1 stated assumption(s), e.g. 'Rigid body rotating about a fixed principal axis.'. Stated limitations: 0. [NEXUS/task-input, NEXUS/nexus-method]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 1: \u00ab-6 kg*m^2/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 2: \u00abL = I*omega\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\n[Review] SUPPORTED_WITH_LIMITATIONS \u2014 ATHENA finding 3: \u00abConvert to SI: I = 2 kg*m^2, omega = -3 rad/s\u00bb. Reason: derived from task input or calculation, not independent evidence. [NEXUS/athena/athena-method, NEXUS/athena/task-input]\n\nRigid body rotating about a fixed principal axis.\nNEXUS reviewed the reports as supplied; it did not re-run the specialists' tools or re-fetch their sources.\n\nSources\nATHENA/athena-method \u00b7 ATHENA original lesson or deterministic academic method\nNEXUS/nexus-method \u00b7 NEXUS deterministic analytical methods (reports/DECISION_METHODS.md)\nNEXUS/athena/athena-method \u00b7 ATHENA source: ATHENA original lesson or deterministic academic method\nNEXUS/athena/task-input \u00b7 ATHENA source: Current delegated academic task\nNEXUS/kb-independence \u00b7 Surowiecki, J. (2004). The Wisdom of Crowds. Doubleday.\nNEXUS/kb-informal-logic \u00b7 Walton, D. (2008). Informal Logic: A Pragmatic Approach (2nd ed.). Cambridge University Press.",
+      "meets_numeric_rubric": true,
+      "status": "completed",
+      "elapsed_ms": 1958.5,
+      "usage": {
+        "activations": 2,
+        "tool_calls": 2,
+        "model_calls": 0,
+        "reported_calls": 0,
+        "reported_input_tokens": 0,
+        "reported_output_tokens": 0,
+        "reserved_input_tokens": 0,
+        "reserved_output_tokens": 0,
+        "reserved_usd": 0.0,
+        "estimated_usd_from_reported_usage": 0.0
+      },
+      "errors": [],
+      "workers": [
+        {
+          "agent": "athena",
+          "ms": 965.2,
+          "status": "completed"
+        },
+        {
+          "agent": "nexus",
+          "ms": 988.1,
+          "status": "completed"
+        }
+      ],
+      "tree_sampled_peak_mib": 104.7578125,
+      "tree_sampled_cpu_seconds": 2.015625,
+      "tree_cpu_percent_one_core": 87.52131557870834
+    }
+  ]
+}

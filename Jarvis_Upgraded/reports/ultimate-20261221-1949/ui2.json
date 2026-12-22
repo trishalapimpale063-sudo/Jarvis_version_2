@@ -1,0 +1,83 @@
+{
+  "startup_with_350ms_event_pump_ms": 3514,
+  "registered": false,
+  "dashboard_hidden": false,
+  "host_bound": true,
+  "standby": true,
+  "cpu_count": 14,
+  "idle": [
+    {
+      "n": 12,
+      "median": 1.639,
+      "p95": 2.079
+    },
+    {
+      "n": 12,
+      "median": 167.459,
+      "p95": 169.57
+    },
+    {
+      "n": 12,
+      "median": 36.0,
+      "p95": 36
+    },
+    {
+      "n": 12,
+      "median": 0.0,
+      "p95": 0
+    }
+  ],
+  "idle_input_calls": 0,
+  "settings": true,
+  "first_offscreen_ms": 1.981,
+  "warm_offscreen_ms": {
+    "n": 99,
+    "median": 1.087,
+    "p95": 1.542
+  },
+  "dispatch_count": 15,
+  "speak_count": 0,
+  "compound": [
+    "open_app",
+    "search_files"
+  ],
+  "last_reply": "**2 of 2 tasks completed.**\n\nDry run\n\nDry run",
+  "metrics": {
+    "show_ms": {
+      "n": 80,
+      "median": 0.13,
+      "p95": 0.211
+    },
+    "cancel_ms": {
+      "n": 39,
+      "median": 0.206,
+      "p95": 0.48
+    },
+    "submit_ms": {
+      "n": 16,
+      "median": 0.21,
+      "p95": 0.326
+    },
+    "agent_selection_ms": {
+      "n": 16,
+      "median": 0.01,
+      "p95": 0.013
+    },
+    "route_ms": {
+      "n": 16,
+      "median": 0.343,
+      "p95": 1.272
+    },
+    "tool_ms": {
+      "n": 17,
+      "median": 0.047,
+      "p95": 0.059
+    },
+    "task_ms": {
+      "n": 16,
+      "median": 2.703,
+      "p95": 7.748
+    }
+  },
+  "rss_after": 181.92
+}

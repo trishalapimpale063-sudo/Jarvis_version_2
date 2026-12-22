@@ -16,6 +16,11 @@ os.environ.setdefault("JARVIS_VAULT_DIR", os.path.join(_SCRATCH, "vault"))      
 os.environ.setdefault("JARVIS_INTEGRATIONS_FILE", os.path.join(_SCRATCH, "integrations.json"))
 os.environ.setdefault("JARVIS_RECOVERY_DIR", os.path.join(_SCRATCH, "recovery"))  # self-healing memory and incident log
 os.environ.setdefault("JARVIS_RECOVERY_LOG", os.path.join(_SCRATCH, "recovery.jsonl"))
+os.environ.setdefault("JARVIS_KNOWLEDGE_DB", os.path.join(_SCRATCH, "knowledge.db"))       # document index
+os.environ.setdefault("JARVIS_ROUTINES_DB", os.path.join(_SCRATCH, "routines.db"))         # scheduled routines
+os.environ.setdefault("JARVIS_TRACES_FILE", os.path.join(_SCRATCH, "traces.jsonl"))       # model-call traces
+os.environ.setdefault("JARVIS_DISABLE_ROUTINES", "1")                                     # no background runs in tests
+os.environ.setdefault("JARVIS_LOCAL_AI_DISCOVERY", "0")      # never use an Ollama/LM Studio that happens to run here
 ROOT = str(Path(__file__).resolve().parent.parent)
 if not (Path(ROOT) / ".jarvis-test-workspace").is_file():
     import pytest
@@ -38,15 +43,21 @@ def _confirmation_cards(request, monkeypatch):
 
 
 def pytest_configure(config):
-    """JARVIS writes the same files while it runs, so the tests and the live app must never overlap."""
+    """Refuse a live instance sharing this copy. Other installations have their own settings."""
     config.addinivalue_line("markers", "cards: the on-screen confirmation cards are switched on for this test")
     try:
         import psutil
         for p in psutil.process_iter(["cmdline"]):
             cmd = [str(c).lower() for c in (p.info["cmdline"] or [])]
-            if any(c.endswith("main.py") for c in cmd) and any("python" in c for c in cmd[:1]):
-                import pytest
-                pytest.exit("Close JARVIS before running the tests: both write to the same settings and chat files.", returncode=3)
+            if not cmd or "python" not in cmd[0]:
+                continue
+            for arg in cmd[1:]:
+                if Path(arg).name != "main.py":
+                    continue
+                path = Path(arg)
+                if path.is_absolute() and path.resolve().parent != Path(ROOT).resolve():
+                    continue
+                pytest.exit("Close JARVIS in this test workspace before running the tests.", returncode=3)
     except ImportError:
         pass
 

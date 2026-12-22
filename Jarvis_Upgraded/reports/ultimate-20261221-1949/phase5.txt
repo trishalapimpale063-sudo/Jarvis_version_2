@@ -1,0 +1,4 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-rn5m94_i
+........................................................................ [ 67%]
+..................................                                       [100%]
+106 passed in 4.98s

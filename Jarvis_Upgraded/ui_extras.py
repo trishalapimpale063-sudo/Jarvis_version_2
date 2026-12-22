@@ -19,6 +19,7 @@ from PyQt6.QtWidgets import (QApplication, QFrame, QGraphicsDropShadowEffect, QH
                              QLineEdit, QPushButton, QTextBrowser, QVBoxLayout, QWidget)
 
 from core import emotion
+from core.assistant_identity import current_name
 
 
 def _pal() -> dict:
@@ -254,7 +255,7 @@ class AnswerPopup(_FloatingCard):
 
     def __init__(self, speak_on: bool = True):
         super().__init__(480, 440)
-        self.setWindowTitle("JARVIS — Answer")
+        self.setWindowTitle(f"{current_name()} — Answer")
         self.setMinimumSize(320, 210)
         self._hist, self._cur, self._streaming, self._pending = "", "", False, False
         P = _pal()
@@ -269,7 +270,7 @@ class AnswerPopup(_FloatingCard):
         hl.setSpacing(4)
         self._mood = QLabel("🙂")
         self._mood.setStyleSheet("font-size: 17px; background: transparent;")
-        self._title = QLabel("JARVIS · Answer")
+        self._title = QLabel(f"{current_name()} · Answer")
         _tf = QFont("Bahnschrift", 10, QFont.Weight.DemiBold)
         _tf.setLetterSpacing(QFont.SpacingType.AbsoluteSpacing, 1.5)
         self._title.setFont(_tf)
@@ -378,7 +379,7 @@ class AnswerPopup(_FloatingCard):
         else:
             self._hist = ""
         self._cur, self._streaming = "", True
-        self._title.setText(f"JARVIS · {title}")
+        self._title.setText(f"{current_name()} · {title}")
         shown = (question or "").strip().replace("\n", " ")
         self._question.setText(("❝ " + (shown[:230] + ("…" if len(shown) > 230 else "")) + " ❞") if shown and not append else "")
         self._question.setVisible(bool(self._question.text()))
@@ -424,7 +425,7 @@ class ConfirmCard(_FloatingCard):
 
     def __init__(self, title: str, detail: str):
         super().__init__(440, 300)
-        self.setWindowTitle("JARVIS — Confirm")
+        self.setWindowTitle(f"{current_name()} — Confirm")
         self.setMinimumSize(320, 200)
         P = _pal()
         self.set_border(P["red"])
@@ -480,7 +481,7 @@ class FileChoicePopup(_FloatingCard):
 
     def __init__(self):
         super().__init__(500, 120)
-        self.setWindowTitle("JARVIS — Files")
+        self.setWindowTitle(f"{current_name()} — Files")
         self._lay = QVBoxLayout(self.card)
         self._lay.setContentsMargins(14, 8, 14, 12)
         self._lay.setSpacing(6)

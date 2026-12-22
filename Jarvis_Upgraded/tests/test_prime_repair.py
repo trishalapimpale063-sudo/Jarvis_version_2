@@ -3,6 +3,7 @@
 import asyncio
 from dataclasses import replace
 import json
+import os
 from pathlib import Path
 import threading
 import time
@@ -174,3 +175,33 @@ def test_build_from_composer_appears_in_project_controls(service, monkeypatch):
         assert checked(service.root / key, row["artifacts"]["interface.html"])
     finally:
         window.close()
+
+
+def test_project_save_waits_for_a_file_another_program_is_reading(service):
+    """Antivirus and the search indexer open a new file for a moment. Windows then refuses to replace it
+    (WinError 5), and the project used to stop with its remaining steps not run."""
+    ident = service.submit(Route("heavy", ("atlas",), "Explain compound interest."))
+    row = wait(service, ident)
+    state = service.root / ident / "state.json"
+    reader = state.open("rb")  # as another program would: reading allowed, replacing refused
+    release = threading.Timer(0.3, reader.close)
+    release.start()
+    try:
+        service.save(row, reason="saved while the file was in use")
+    finally:
+        release.join()
+        reader.close()
+    assert json.loads(state.read_bytes())["reason"] == "saved while the file was in use"
+
+
+@pytest.mark.skipif(os.name != "nt", reason="only Windows refuses to replace an open file")
+def test_project_save_gives_up_on_a_file_that_stays_locked(service):
+    ident = service.submit(Route("heavy", ("atlas",), "Explain compound interest."))
+    row = wait(service, ident)
+    state = service.root / ident / "state.json"
+    before, files = state.read_bytes(), sorted(state.parent.iterdir())
+    started = time.monotonic()
+    with state.open("rb"), pytest.raises(PermissionError):
+        service.save(row, reason="never written")
+    assert time.monotonic() - started < 5
+    assert state.read_bytes() == before and sorted(state.parent.iterdir()) == files

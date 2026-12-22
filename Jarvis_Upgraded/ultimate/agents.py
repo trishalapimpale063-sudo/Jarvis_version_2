@@ -25,7 +25,6 @@ class AgentCenter(QDialog):
     def __init__(self, panel, parent=None):
         super().__init__(parent)
         self.panel, self.window, self.host = panel, parent, coordinator()
-        self.setWindowTitle("Agents · JARVIS Prime")
         self.resize(820, 535)
         self.setStyleSheet(STYLE)
         self.file_scope = None
@@ -75,7 +74,8 @@ class AgentCenter(QDialog):
         self.chat = QPushButton("Chat with specialist")
         self.chat.clicked.connect(self.open_chat)
         buttons.addWidget(self.chat)
-        back = QPushButton("Return to JARVIS chat")
+        back = self.return_button = QPushButton()
+        self.rename(getattr(parent, "_assistant_name", "JARVIS"))
         back.clicked.connect(self.reset_chat)
         buttons.addWidget(back)
         layout.addLayout(buttons)
@@ -342,6 +342,10 @@ class AgentCenter(QDialog):
             self.file_scope = None
             self.message.setText(str(exc))
 
+    def rename(self, name):
+        self.setWindowTitle(f"Agents · {name}")
+        self.return_button.setText(f"Return to {name} chat")
+
     def open_chat(self):
         agent = self.agent
         self.window._prime_agent = agent
@@ -349,13 +353,13 @@ class AgentCenter(QDialog):
                                     else self.file_scope)
         self.file_scope = None
         self.online.setChecked(False)
-        self.window._composer.edit.setPlaceholderText("Ask " + agent.upper() + " · Agents menu to return to JARVIS")
+        self.window._composer.edit.setPlaceholderText(f"Ask {agent.upper()} · Return to {self.window._assistant_name}")
         self.hide()
         self.window._composer.edit.setFocus()
 
     def reset_chat(self):
         self.window._prime_agent = self.window._prime_scope = None
-        self.window._composer.edit.setPlaceholderText("Message JARVIS")
+        self.window._composer.edit.setPlaceholderText(f"Ask {self.window._assistant_name} anything…")
         self.hide()
         self.window._composer.edit.setFocus()
 

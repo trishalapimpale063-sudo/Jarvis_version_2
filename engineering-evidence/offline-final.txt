@@ -1,0 +1,29 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-8y6kkzkm
+........................................................................ [ 12%]
+...................................................................... [ 24%]
+........................................................ [ 34%]
+........................................................................ [ 47%]
+.....................FF................................................. [ 59%]
+........................................................................ [ 72%]
+........................................................................ [ 84%]
+........................................................................ [ 97%]
+................                                                         [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert 'JARVIS' == 'Nova'
+      
+      - Nova
+      + JARVIS
+---------------------------- Captured stdout call -----------------------------
+[Brain] instant answer (no model)
+[Brain] instant answer (no model)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-8y6kkzkm\tests\test_orb_chat.py:80: AssertionError: assert 'JARVIS' == 'Nova'
+E   AssertionError: assert [] == ['Explain rec...alls itself.']
+      
+      Right contains 2 more items, first extra item: 'Explain recursion.'
+      Use -v to get more diff
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-8y6kkzkm\tests\test_orb_chat.py:109: AssertionError: assert [] == ['Explain rec...alls itself.']
+=========================== short test summary info ===========================
+FAILED tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart
+FAILED tests/test_orb_chat.py::test_send_transition_stream_and_new_chat - Ass...
+2 failed, 572 passed, 12 warnings, 18 subtests passed in 88.08s (0:01:28)
+Could not fully remove test workspace (a file is still in use): D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-8y6kkzkm

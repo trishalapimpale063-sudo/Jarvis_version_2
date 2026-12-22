@@ -1,0 +1,46 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sdbh2cb9
+........................................................................ [  4%]
+........................................................................ [  8%]
+........................................................................ [ 12%]
+........................................................................ [ 16%]
+........................................................................ [ 21%]
+........................................................................ [ 25%]
+........................................................................ [ 29%]
+........................................................................ [ 33%]
+........................................................................ [ 37%]
+........................................................................ [ 42%]
+................................F....................................... [ 46%]
+........................................................................ [ 50%]
+....................................F................................... [ 54%]
+........................................................................ [ 58%]
+........................................................................ [ 63%]
+........................................................................ [ 67%]
+........................................................................ [ 71%]
+.........F..........................F................................... [ 75%]
+........................................................................ [ 79%]
+........................................................................ [ 84%]
+......................................s................................. [ 88%]
+........................................................................ [ 92%]
+........................................................ [ 95%]
+...................................................................... [ 99%]
+.                                                                        [100%]
+================================== FAILURES ===================================
+E   UnicodeEncodeError: 'charmap' codec can't encode character '\u03b8' in position 46: character maps to <undefined>
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\encodings\cp1252.py:19: UnicodeEncodeError: 'charmap' codec can't encode character '\u03b8' in position 46: character maps to <undefined>
+E   AssertionError: assert 'Luna �' == 'Luna Rae'
+      
+      - Luna Rae
+      + Luna �
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sdbh2cb9\tests\test_orb_chat.py:55: AssertionError: assert 'Luna �' == 'Luna Rae'
+E   AssertionError: assert False
+     +  where False = <function outside_allowed at 0x00000227C1CB4CC0>('/etc/hosts', ['D:\\JARVIS_ECOSYSTEM\\Jarvis_Upgraded\\reports\\artifacts\\test-workspace-sdbh2cb9\\test-temp\\test_allowed_folders0\\work'])
+     +    where <function outside_allowed at 0x00000227C1CB4CC0> = file_policy.outside_allowed
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sdbh2cb9\tests\test_safety_layer.py:50: AssertionError: assert False
+E   AssertionError: assert (True and not True)
+     +  where True = ToolResult(tool='file_controller', status=<Status.SUCCESS: 'success'>, output='done', error_kind=<ErrorKind.NONE: ''>,...961944297, data={'status_source': 'legacy_text'}, exit_code=None, verification_status='unverified', changed_state=None).ok
+     +  and   True = ToolResult(tool='file_controller', status=<Status.SUCCESS: 'success'>, output='done', error_kind=<ErrorKind.NONE: ''>,...032944605, data={'status_source': 'legacy_text'}, exit_code=None, verification_status='unverified', changed_state=None).ok
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sdbh2cb9\tests\test_safety_layer.py:219: AssertionError: assert (True and not True)
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_straight_quick_screen.py:260: 13 Nov 2026: this test itself aborts the pytest process (Qt fatal error), although the same steps pass when run as a plain script. Not resolved; the guard in ui.py is covered by test_voice_mute_and_transcription.py.
+4 failed, 1706 passed, 1 skipped, 21 warnings, 18 subtests passed in 286.13s (0:04:46)
+Could not fully remove test workspace (a file is still in use): D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sdbh2cb9

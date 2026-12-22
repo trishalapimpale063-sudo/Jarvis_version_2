@@ -38,7 +38,7 @@ _TIMEOUTS = {
     "task_executor": 600.0, "dev_agent": 600.0, "code_helper": 300.0, "code_workspace": 300.0, "file_processor": 300.0,
     "flight_finder": 240.0, "game_updater": 600.0, "screen_process": 90.0, "system_status": 30.0, "ui_task": 300.0,
     "play_media": 150.0, "search_files": 150.0, "open_found_file": 40.0, "answer_question": 240.0, "browser_control": 180.0,
-    "desktop_skill": 300.0,
+    "desktop_skill": 300.0, "llm_council": 360.0,
 }
 DEFAULT_TIMEOUT = 120.0
 
@@ -132,6 +132,7 @@ def invoke(name: str, args: dict | None, call: Callable[[dict], object], decl: d
     if error:
         return ToolResult.failure(name, f"I did not run {name}: {error} Please specify valid arguments.", ErrorKind.VALIDATION)
     level, reason = permissions.classify(name, params)
+    call = _filtered(name, call)                 # core/safety: keys redacted, orders hidden in content labelled
     held = teach_gate(name, params)
     if held:                                     # Teach Mode is recording the user's own demonstration: watch, do not act
         return ToolResult(tool=name, status=Status.NEEDS_INPUT, output=held, error_kind=ErrorKind.PERMISSION, level=int(level))
@@ -143,6 +144,23 @@ def invoke(name: str, args: dict | None, call: Callable[[dict], object], decl: d
         return res
 
     fp = audit.fingerprint(name, params)
+    verdict = _safety_verdict(name, params, level)
+    if verdict.action == "refuse":
+        res = ToolResult.failure(name, verdict.reason, ErrorKind.PERMISSION, level=int(level))
+        audit.record(name, level, res.status.value, 0.0, params, "safety: refused")
+        return res
+    if verdict.action == "ask":                  # asked even with confirmation cards off: the user did not ask for this
+        def approved() -> str:
+            started = time.monotonic()
+            done = _run_checked(name, params, call, level, fp)
+            done.duration = time.monotonic() - started
+            audit.record(name, level, done.status.value, done.duration, params, "safety: after confirmation")
+            return done.output
+        msg = confirm.request(key=f"safety:{name}:{fp}", title=_title(name, params),
+                              detail=f"{verdict.reason}\n\n{_detail(params)}", run=approved, always=True)
+        res = ToolResult.from_output(name, msg, level=int(level))
+        audit.record(name, level, res.status.value, 0.0, params, "safety: asked for confirmation")
+        return res
     if permissions.needs_runtime_gate(name, params):
         if _is_duplicate(fp):
             res = ToolResult.failure(name, f"Not done again: this exact {name} action already ran moments ago. [ASK_USER] Ask whether it should really be repeated.",
@@ -218,12 +236,40 @@ def _run(name: str, params: dict, call, level) -> ToolResult:
         with exclusive(name in UI_TOOLS or (name != "task_executor" and level >= Level.MODIFY)):
             if cancelled():
                 return ToolResult.failure(name, "Cancelled before dispatch.", ErrorKind.CANCELLED, Status.CANCELLED)
-            return ToolResult.from_output(name, call(params), level=int(level))
+            from core.delivery import once
+            with once(audit.fingerprint(name, params), level >= Level.MODIFY) as first:
+                if not first:
+                    return ToolResult.failure(name, "Earlier attempt recorded. Verify its outcome before retrying.",
+                                              ErrorKind.DUPLICATE, Status.VERIFICATION_REQUIRED)
+                return ToolResult.from_output(name, call(params), level=int(level))
     except BlockingIOError as exc:
         return ToolResult.failure(name, str(exc), ErrorKind.LOCKED, Status.VERIFICATION_REQUIRED)
     except Exception as e:
         print(f"[ToolRuntime] {name} crashed: {type(e).__name__}: {e}")
         return ToolResult.failure(name, f"Tool '{name}' failed: {e}", ErrorKind.CRASH, level=int(level))
+
+
+def _safety_verdict(name: str, params: dict, level):
+    """core/safety's decision. A crash in the safety layer refuses the call rather than letting it through unchecked."""
+    try:
+        from core import safety
+        return safety.check(name, params, int(level))
+    except Exception as e:
+        print(f"[ToolRuntime] safety check failed for {name}: {type(e).__name__}: {e}")
+        from core.safety.guard import Verdict
+        return Verdict("refuse", f"I did not run {name}: the safety check failed ({type(e).__name__}).")
+
+
+def _filtered(name: str, call: Callable[[dict], object]) -> Callable[[dict], object]:
+    def run(params: dict):
+        out = call(params)
+        try:
+            from core import safety
+            return safety.filter_output(name, out)
+        except Exception as e:                   # the result itself is still returned; only the filter is skipped
+            print(f"[ToolRuntime] safety filter failed for {name}: {type(e).__name__}: {e}")
+            return out
+    return run
 
 
 def _title(name: str, params: dict) -> str:

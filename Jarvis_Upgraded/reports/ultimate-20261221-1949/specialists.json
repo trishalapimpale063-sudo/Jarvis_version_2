@@ -1,0 +1,443 @@
+{
+  "atlas": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Explain compound interest.",
+        "status": "completed",
+        "ms": 1030.3,
+        "errors": [],
+        "checks": 1,
+        "agent": "atlas",
+        "tools": 8,
+        "summary": "Simple interest accrues on the original principal. With compounding, interest enters the balance used for later periods. A projection needs the starting amount, rate, time and compounding frequency.",
+        "evidence": true
+      },
+      {
+        "task": "Explain photosynthesis.",
+        "status": "needs_clarification",
+        "ms": 1010.8,
+        "errors": [],
+        "checks": 0,
+        "agent": "atlas",
+        "tools": 8,
+        "summary": "No matching reference is available. Specify the concept, series or analytical inputs.",
+        "evidence": false
+      },
+      {
+        "task": "Explain Newton's second law.",
+        "status": "needs_clarification",
+        "ms": 940.1,
+        "errors": [],
+        "checks": 0,
+        "agent": "atlas",
+        "tools": 8,
+        "summary": "No matching reference is available. Specify the concept, series or analytical inputs.",
+        "evidence": false
+      }
+    ]
+  },
+  "titan": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Evaluate a startup idea for a homework planner.",
+        "status": "needs_clarification",
+        "ms": 1080.8,
+        "errors": [],
+        "checks": 3,
+        "agent": "titan",
+        "tools": 14,
+        "summary": "Overall: Insufficient information: neither the customer nor the problem is defined, so viability cannot be assessed.",
+        "evidence": true
+      },
+      {
+        "task": "Evaluate a startup idea for local tutoring.",
+        "status": "needs_clarification",
+        "ms": 1002.7,
+        "errors": [],
+        "checks": 3,
+        "agent": "titan",
+        "tools": 14,
+        "summary": "Overall: Insufficient information: neither the customer nor the problem is defined, so viability cannot be assessed.",
+        "evidence": true
+      },
+      {
+        "task": "Evaluate a business idea for a solar lamp.",
+        "status": "needs_clarification",
+        "ms": 1175.6,
+        "errors": [],
+        "checks": 3,
+        "agent": "titan",
+        "tools": 14,
+        "summary": "Overall: Insufficient information: neither the customer nor the problem is defined, so viability cannot be assessed.",
+        "evidence": true
+      }
+    ]
+  },
+  "forge": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Review this code.",
+        "status": "completed",
+        "ms": 750.5,
+        "errors": [],
+        "checks": 0,
+        "agent": "forge",
+        "tools": 9,
+        "summary": "Recorded 2 observations. 0 displayed private symbols have no identified reference.",
+        "evidence": true
+      },
+      {
+        "task": "Review this code for input validation.",
+        "status": "completed",
+        "ms": 723.7,
+        "errors": [],
+        "checks": 0,
+        "agent": "forge",
+        "tools": 9,
+        "summary": "Recorded 11 observations. 0 displayed private symbols have no identified reference.",
+        "evidence": true
+      },
+      {
+        "task": "Review the function for correctness.",
+        "status": "completed",
+        "ms": 724.6,
+        "errors": [],
+        "checks": 0,
+        "agent": "forge",
+        "tools": 9,
+        "summary": "Recorded 131 observations. 0 displayed private symbols have no identified reference.",
+        "evidence": true
+      }
+    ]
+  },
+  "oracle": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "What does the bulletin say about indexing?",
+        "status": "completed",
+        "ms": 872.1,
+        "errors": [],
+        "checks": 0,
+        "agent": "oracle",
+        "tools": 13,
+        "summary": "[Source claim, full_text] Orchid indexes notes offline. (line 1) [s-a1301dbd3f536ddd9461]",
+        "evidence": true
+      },
+      {
+        "task": "What does the bulletin say about caching?",
+        "status": "completed",
+        "ms": 852.0,
+        "errors": [],
+        "checks": 0,
+        "agent": "oracle",
+        "tools": 13,
+        "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 1) [s-a1301dbd3f536ddd9461]",
+        "evidence": true
+      },
+      {
+        "task": "Summarize the bulletin on backup.",
+        "status": "completed",
+        "ms": 1053.7,
+        "errors": [],
+        "checks": 0,
+        "agent": "oracle",
+        "tools": 13,
+        "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 27) [s-a1301dbd3f536ddd9461]",
+        "evidence": true
+      }
+    ]
+  },
+  "nexus": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Compare two development strategies.",
+        "status": "completed",
+        "ms": 979.3,
+        "errors": [],
+        "checks": 5,
+        "agent": "nexus",
+        "tools": 25,
+        "summary": "Objective: Compare two development strategies.. Decomposed (decision template) into 6 workstreams.",
+        "evidence": true
+      },
+      {
+        "task": "Compare two study strategies.",
+        "status": "completed",
+        "ms": 998.5,
+        "errors": [],
+        "checks": 5,
+        "agent": "nexus",
+        "tools": 25,
+        "summary": "Objective: Compare two study strategies.. Decomposed (learning goal template) into 5 workstreams.",
+        "evidence": true
+      },
+      {
+        "task": "Compare two software architectures.",
+        "status": "completed",
+        "ms": 1082.2,
+        "errors": [],
+        "checks": 5,
+        "agent": "nexus",
+        "tools": 25,
+        "summary": "Objective: Compare two software architectures.. Decomposed (software system template) into 7 workstreams.",
+        "evidence": true
+      }
+    ]
+  },
+  "athena": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Find angular momentum for I=2 kg*m^2 and angular velocity -3 rad/s",
+        "status": "completed",
+        "ms": 998.7,
+        "errors": [],
+        "checks": 1,
+        "agent": "athena",
+        "tools": 34,
+        "summary": "-6 kg*m^2/s",
+        "evidence": true
+      },
+      {
+        "task": "Calculate force for mass 12 kg and acceleration 3 m/s^2.",
+        "status": "needs_clarification",
+        "ms": 2312.8,
+        "errors": [],
+        "checks": 0,
+        "agent": "athena",
+        "tools": 34,
+        "summary": "Check the input format and supported operations.",
+        "evidence": false
+      },
+      {
+        "task": "Find angular momentum for I=4 kg*m^2 and angular velocity 5 rad/s",
+        "status": "completed",
+        "ms": 1003.6,
+        "errors": [],
+        "checks": 1,
+        "agent": "athena",
+        "tools": 34,
+        "summary": "20 kg*m^2/s",
+        "evidence": true
+      }
+    ]
+  },
+  "quantum": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Analyze this CSV dataset.",
+        "status": "completed",
+        "ms": 4176.7,
+        "errors": [],
+        "checks": 8,
+        "agent": "quantum",
+        "tools": 19,
+        "summary": "Data quality: 1 issue(s) (0 critical, 0 high). Descriptive statistics for 2 column(s). No correlations computed.",
+        "evidence": true
+      },
+      {
+        "task": "Analyze the CSV for missing values.",
+        "status": "completed",
+        "ms": 4302.1,
+        "errors": [],
+        "checks": 7,
+        "agent": "quantum",
+        "tools": 19,
+        "summary": "Data quality: 0 issue(s) (0 critical, 0 high). 0 of 100 rows have at least one missing value.",
+        "evidence": true
+      },
+      {
+        "task": "Analyze the CSV dataset and summarize units.",
+        "status": "completed",
+        "ms": 4158.7,
+        "errors": [],
+        "checks": 8,
+        "agent": "quantum",
+        "tools": 19,
+        "summary": "'units': mean 14.9802, median 15, SD 8.94994 (n = 5000). Strongest association: 'day' and 'units' (r = 0.002); correlation, not causation.",
+        "evidence": true
+      }
+    ]
+  },
+  "muse": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Design a modern website interface.",
+        "status": "completed",
+        "ms": 1047.7,
+        "errors": [],
+        "checks": 1,
+        "agent": "muse",
+        "tools": 17,
+        "summary": "Prepared website design package.",
+        "evidence": true
+      },
+      {
+        "task": "Design a minimal education website interface.",
+        "status": "completed",
+        "ms": 897.7,
+        "errors": [],
+        "checks": 1,
+        "agent": "muse",
+        "tools": 17,
+        "summary": "Prepared website design package.",
+        "evidence": true
+      },
+      {
+        "task": "Design a dark dashboard website interface.",
+        "status": "completed",
+        "ms": 978.3,
+        "errors": [],
+        "checks": 1,
+        "agent": "muse",
+        "tools": 17,
+        "summary": "Prepared dashboard design package.",
+        "evidence": true
+      }
+    ]
+  },
+  "sentinel": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Review this application's permissions.",
+        "status": "completed",
+        "ms": 846.9,
+        "errors": [],
+        "checks": 0,
+        "agent": "sentinel",
+        "tools": 14,
+        "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks.",
+        "evidence": true
+      },
+      {
+        "task": "Review the permissions of this notes application.",
+        "status": "completed",
+        "ms": 783.2,
+        "errors": [],
+        "checks": 0,
+        "agent": "sentinel",
+        "tools": 14,
+        "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks.",
+        "evidence": true
+      },
+      {
+        "task": "Review this application's storage permissions.",
+        "status": "completed",
+        "ms": 871.8,
+        "errors": [],
+        "checks": 0,
+        "agent": "sentinel",
+        "tools": 14,
+        "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks.",
+        "evidence": true
+      }
+    ]
+  },
+  "chronos": {
+    "invalid": true,
+    "cancelled": true,
+    "timeout": true,
+    "missing_gateway": true,
+    "work": [
+      {
+        "task": "Plan the development of a software application.",
+        "status": "completed",
+        "ms": 1579.6,
+        "errors": [],
+        "checks": 1,
+        "agent": "chronos",
+        "tools": 14,
+        "summary": "Project proposal prepared.",
+        "evidence": true
+      },
+      {
+        "task": "Plan the development of an offline homework application.",
+        "status": "completed",
+        "ms": 769.4,
+        "errors": [],
+        "checks": 1,
+        "agent": "chronos",
+        "tools": 14,
+        "summary": "Project proposal prepared.",
+        "evidence": true
+      },
+      {
+        "task": "Plan a science exhibition.",
+        "status": "completed",
+        "ms": 775.4,
+        "errors": [],
+        "checks": 1,
+        "agent": "chronos",
+        "tools": 14,
+        "summary": "Project proposal prepared.",
+        "evidence": true
+      }
+    ]
+  },
+  "concurrency": {
+    "2": {
+      "ms": 4401,
+      "statuses": [
+        "completed",
+        "completed"
+      ]
+    },
+    "3": {
+      "ms": 4309,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    "5": {
+      "ms": 4795,
+      "statuses": [
+        "completed",
+        "completed",
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    "cancel_one": [
+      "cancelled",
+      "completed"
+    ]
+  }
+}

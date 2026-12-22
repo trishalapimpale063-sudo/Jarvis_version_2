@@ -4,29 +4,55 @@ import re
 import threading
 
 from PyQt6.QtCore import pyqtSignal
-from PyQt6.QtWidgets import QComboBox, QDialog, QFileDialog, QHBoxLayout, QLineEdit, QPlainTextEdit, QPushButton, QVBoxLayout
+from PyQt6.QtWidgets import (QComboBox, QDialog, QFileDialog, QHBoxLayout, QInputDialog, QLineEdit, QMessageBox,
+                             QPlainTextEdit, QPushButton, QVBoxLayout)
 from .panel import STYLE, plain
+from .preferences import NEVER_COPILOT, approved_apps
 
 APPROVED_PROCESSES = {"notepad.exe", "code.exe", "code - insiders.exe", "acrord32.exe", "acrobat.exe"}
-SENSITIVE = re.compile(r"\b(password|passphrase|credential|secret|lock screen|sign.in|log.in|2fa|authenticator|incognito|private browsing|vault)\b", re.I)
+SENSITIVE = re.compile(r"\b(passwords?|passphrases?|passkeys?|credentials?|secrets?|lock screen|sign.?in|sign.?on|log.?in|"
+                       r"log.?on|2fa|mfa|two.(?:factor|step)|one.time (?:code|password)|otp|verification code|"
+                       r"authenticator|incognito|inprivate|private (?:browsing|window)|vault)\b", re.I)
 
 
-def allowed(window):
-    return (window.is_visible and not window.is_minimized and window.process_name.casefold() in APPROVED_PROCESSES
+def _readable(window):
+    """Visible, not minimised, not a sign-in or password screen, never a blocked app."""
+    return (window.is_visible and not window.is_minimized and window.process_name.casefold() not in NEVER_COPILOT
             and not SENSITIVE.search(window.title))
 
 
-def approved_windows():
+def allowed(window, extra=()):
+    """The built-in apps plus those the owner approved (extra); the sensitive-screen rules apply to all of them."""
+    return _readable(window) and window.process_name.casefold() in APPROVED_PROCESSES | set(extra)
+
+
+def approved_windows(extra=()):
     from anywhere.desktop import desktop_state
     from core.computer_observer import list_windows
     if desktop_state() != "online":
         return []
-    return [w for w in list_windows() if allowed(w)][:20]
+    return [w for w in list_windows() if allowed(w, extra)][:20]
 
 
-def context_for(selected):
+def candidate_apps(extra=()):
+    """Apps with an open window that could be approved: one entry per process, with a sample window title."""
+    from anywhere.desktop import desktop_state
+    from core.computer_observer import list_windows
+    if desktop_state() != "online":
+        return []
+    seen = {}
+    for w in list_windows():
+        name = w.process_name.casefold()
+        # only names an approval can actually store (psutil may report "unknown" for a protected process)
+        if (_readable(w) and name not in APPROVED_PROCESSES | set(extra) and name not in seen
+                and approved_apps((name,)) == (name,)):
+            seen[name] = w.title[:60]
+    return sorted(seen.items())
+
+
+def context_for(selected, extra=()):
     from core.computer_observer import inspect_window_controls
-    current = next((w for w in approved_windows() if (w.hwnd, w.pid, w.title, w.process_name) ==
+    current = next((w for w in approved_windows(extra) if (w.hwnd, w.pid, w.title, w.process_name) ==
                     (selected.hwnd, selected.pid, selected.title, selected.process_name)), None)
     if current is None:
         return ""
@@ -43,9 +69,10 @@ class Copilot(QDialog):
     observed = pyqtSignal(int, str)
     answered = pyqtSignal()
 
-    def __init__(self, parent, explain):
+    def __init__(self, parent, explain, apps=lambda: (), approve=None, forget=None):
         super().__init__(parent)
         self.explain = explain
+        self.apps, self.approve, self.forget = apps, approve, forget
         self.generation = 0
         self.setWindowTitle("Jarvis Ultimate · Desktop Copilot")
         self.setStyleSheet(STYLE)
@@ -62,6 +89,12 @@ class Copilot(QDialog):
             button.clicked.connect(fn)
             row.addWidget(button)
         lay.addLayout(row)
+        apps_row = QHBoxLayout()
+        for label, fn in (("Approve another app…", self.choose_app), ("Forget added apps", self.forget_apps)):
+            button = QPushButton(label)
+            button.clicked.connect(fn)
+            apps_row.addWidget(button)
+        lay.addLayout(apps_row)
         file_row = QHBoxLayout()
         for title, count in (("Preview document", 1), ("Compare two documents", 2)):
             button = QPushButton(title)
@@ -85,10 +118,48 @@ class Copilot(QDialog):
 
     def refresh(self):
         self.window_box.clear()
-        for win in approved_windows():
+        for win in approved_windows(self.apps()):
             self.window_box.addItem(f"{win.process_name} · {win.title[:80]}", win)
         if not self.window_box.count():
-            self.status.setText("No supported windows are available. Open Notepad, VS Code, or Acrobat and refresh.")
+            self.status.setText("No approved app has an open window. Open Notepad, VS Code or Acrobat, or press "
+                                "'Approve another app…' to add one, then refresh.")
+        else:
+            extra = self.apps()
+            self.status.setText(f"{self.window_box.count()} window(s) ready. Approved: Notepad, VS Code, Acrobat"
+                                + (" and the apps you added: " + ", ".join(extra) + "." if extra else "."))
+
+    def choose_app(self):
+        if self.approve is None:
+            return
+        options = candidate_apps(self.apps())
+        if not options:
+            self.status.setText("No other app has an open window to approve. Open it, then try again.")
+            return
+        labels = [f"{name}  ·  {title}" for name, title in options]
+        picked, ok = QInputDialog.getItem(self, "Approve an app for Desktop Copilot",
+                                          "Desktop Copilot reads only apps you approve. Choose one:", labels, 0, False)
+        if not ok:
+            return
+        name = options[labels.index(picked)][0]
+        sure = QMessageBox.question(self, "Approve this app?",
+            f"Allow Desktop Copilot to read the visible labels of {name} windows when you press 'Read selected "
+            "window'?\n\nIt reads only when you press that button, never in the background. Password, sign-in and "
+            "private-browsing screens stay blocked. You can undo this with 'Forget added apps'.")
+        if sure == QMessageBox.StandardButton.Yes:
+            self.add_app(name)
+
+    def add_app(self, name):
+        """Approve one app (after the owner confirmed). Blocked apps are refused here as well."""
+        if self.approve is None or name.casefold() in NEVER_COPILOT:
+            return False
+        self.approve(name.casefold())
+        self.refresh()
+        return True
+
+    def forget_apps(self):
+        if self.forget is not None:
+            self.forget()
+            self.refresh()
 
     def read(self):
         selected = self.window_box.currentData()
@@ -97,7 +168,8 @@ class Copilot(QDialog):
         self.generation += 1
         token = self.generation
         self.status.setText("Reading the selected window locally…")
-        threading.Thread(target=lambda: self.observed.emit(token, context_for(selected)), daemon=True, name="ultimate-observe").start()
+        extra = self.apps()
+        threading.Thread(target=lambda: self.observed.emit(token, context_for(selected, extra)), daemon=True, name="ultimate-observe").start()
 
     def read_files(self, count):
         if getattr(self, "reading_file", False):

@@ -1,0 +1,44 @@
+{
+  "ask atlas What is inflation?": [
+    [
+      "atlas"
+    ],
+    "A consumer price index tracks changes in prices for a defined basket. An inflation rate compares index levels over a stated interval. Geography, population and seasonal adjustment affect comparisons.\n\nSources\nATLAS/kb-inflation \u00b7 U.S. Bureau of Labor"
+  ],
+  "ask atlas Explain the difference between revenue and profit": [
+    [
+      "atlas"
+    ],
+    "Revenue measures sales before expenses. Net profit is the income left after all expenses for the period. A business can grow sales and still lose money if its expenses rise faster.\n\nSources\nATLAS/kb-revenue-profit \u00b7 SEC \u00b7 Beginners' Guide to Financia"
+  ],
+  "ask atlas Explain GDP": [
+    [
+      "atlas"
+    ],
+    "GDP measures production within an economy. Real GDP adjusts for price changes. Before comparing growth rates, check whether they describe quarter-to-quarter, annualized or year-over-year changes.\n\nSources\nATLAS/kb-growth \u00b7 U.S. Bureau of Economic Ana"
+  ],
+  "ask titan Calculate CAC with marketing spend of INR 50000 and 25 new customers": [
+    [
+      "titan"
+    ],
+    "customer acquisition cost = 2000 INR/customer.\n\n[Calculated] customer acquisition cost = 2000 INR/customer. [TITAN/task-input]\n\n[Supported] Customer acquisition cost is acquisition spend divided by new customers in the same period. A simple lifetime "
+  ],
+  "ask titan Calculate gross margin with revenue of USD 800 and COGS of USD 600": [
+    [
+      "titan"
+    ],
+    "gross margin = 25%.\n\n[Calculated] gross margin = 25%. [TITAN/task-input]\n\n[Supported] A discount removes contribution from every unit sold. With contribution margin m and discount d (both as a share of price), volume must rise by d / (m - d) to keep "
+  ],
+  "ask titan Calculate market share with our sales of INR 20 lakh and market size of INR 5 crore": [
+    [
+      "titan"
+    ],
+    "market share = 4%.\n\n[Calculated] market share = 4%. [TITAN/task-input]\n\n[Supported] TAM is total demand for the product category in a defined scope. SAM is the part your business model, geography and channels can serve. SOM is the part you can realis"
+  ],
+  "ask athena Find angular momentum for I=8 kg*m^2 and angular velocity 6 rad/s": [
+    [
+      "athena"
+    ],
+    "48 kg*m^2/s\n\nL = I*omega [ATHENA/athena-method, ATHENA/task-input]\n\nConvert to SI: I = 8 kg*m^2, omega = 6 rad/s [ATHENA/athena-method, ATHENA/task-input]\n\nSubstitute to obtain 48 kg*m^2/s. [ATHENA/athena-method, ATHENA/task-input]\n\nRigid body rotati"
+  ]
+}

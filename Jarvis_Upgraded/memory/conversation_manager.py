@@ -1,12 +1,13 @@
 """
 Conversation History Manager for JARVIS AI Assistant.
-Provides single continuous persistent main conversation storage across
-application restarts, reconnections, and network interruptions.
+Stores conversations in the existing chronological log, with optional thread IDs.
 Distinct from long-term Chat Memory (long_term.json).
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import sys
 import threading
 import time
@@ -44,7 +45,7 @@ def load_conversation() -> list[dict]:
     with _lock:
         # A damaged history file is moved aside and the last backup is used; it is never silently replaced by an empty one.
         data, _source = safe_store.load(CONV_FILE, valid=lambda d: isinstance(d, (dict, list)),
-                                        log=lambda m: print(f"[ConversationManager] ⚠️ {m}"))
+                                        log=lambda m: print(f"[ConversationManager] {m}"))
     if isinstance(data, dict):
         msgs = data.get("messages", [])
         return msgs if isinstance(msgs, list) else []
@@ -53,7 +54,7 @@ def load_conversation() -> list[dict]:
     return []
 
 
-def save_conversation(messages: list[dict]) -> bool:
+def save_conversation(messages: list[dict], *, refresh_backup=False) -> bool:
     """Save conversation messages list to disk atomically."""
     _ensure_dir()
     with _lock:
@@ -68,14 +69,15 @@ def save_conversation(messages: list[dict]) -> bool:
             }
             # Atomic replace (no moment without a history file), with the previous good file kept as a backup.
             from memory import safe_store
-            safe_store.save(CONV_FILE, payload, valid=lambda d: isinstance(d, (dict, list)))
+            safe_store.save(CONV_FILE, payload, valid=lambda d: isinstance(d, (dict, list)),
+                            refresh_backup=refresh_backup)
             return True
         except Exception as e:
-            print(f"[ConversationManager] ⚠️ Error saving conversation: {e}")
+            print(f"[ConversationManager] Error saving conversation: {e}")
             return False
 
 
-def append_message(role: str, content: str, epoch: float | None = None) -> dict:
+def append_message(role: str, content: str, epoch: float | None = None, *, thread_id="") -> dict:
     """Append a single message to persistent conversation history and save to disk."""
     if not content or not content.strip():
         return {}
@@ -91,18 +93,75 @@ def append_message(role: str, content: str, epoch: float | None = None) -> dict:
         "epoch": epoch,
     }
 
+    if thread_id:
+        msg["thread_id"] = thread_id
     with _append_lock:                      # voice and chat threads append at the same time; one must not overwrite the other
         current = load_conversation()
         # Deduplicate consecutive identical messages if sent within 0.5s
         if current:
             last = current[-1]
-            if last.get("role") == role and last.get("content") == msg["content"]:
+            if (last.get("role") == role and last.get("content") == msg["content"]
+                    and last.get("thread_id", "") == thread_id):
                 if abs(epoch - last.get("epoch", 0)) < 0.5:
                     return last
 
         current.append(msg)
-        save_conversation(current)
+        if not save_conversation(current):
+            return {}
     return msg
+
+
+def new_thread_id():
+    return "chat-" + uuid.uuid4().hex
+
+
+def revision(rows):
+    return hashlib.sha256(json.dumps(rows, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def indexed(rows):
+    """Each old sidebar entry was a user question. Keep its following replies together.
+
+    Derive stable keys on read without rewriting existing users' files at startup.
+    """
+    legacy = ""
+    seen = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            yield "", row
+            continue
+        key = row.get("thread_id")
+        if not isinstance(key, str) or not key:
+            if row.get("role") == "user" or not legacy:
+                base = "legacy-" + (str(row.get("id") or revision(row)))
+                legacy = base
+                i = 1
+                while legacy in seen:
+                    legacy = f"{base}-{i}"
+                    i += 1
+                seen.add(legacy)
+            key = legacy
+        yield key, row
+
+
+def threads(rows):
+    groups = {}
+    for key, row in indexed(rows):
+        if key:
+            groups.setdefault(key, []).append(row)
+            groups[key] = groups.pop(key)  # most recently continued chat last
+    return groups
+
+
+def delete_thread(thread_id, expected):
+    """Delete only the reviewed revision. Serialize with both voice and typed appends."""
+    with _append_lock:
+        pairs = list(indexed(load_conversation()))
+        target = [row for key, row in pairs if key == thread_id]
+        if not thread_id or not target or revision(target) != expected:
+            return False
+        kept = [dict(row, thread_id=key) if key else row for key, row in pairs if key != thread_id]
+        return save_conversation(kept, refresh_backup=True)
 
 
 def clear_conversation() -> bool:

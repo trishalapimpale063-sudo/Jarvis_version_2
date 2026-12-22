@@ -8,6 +8,8 @@ per-task models). These modules describe each provider and, for Anthropic, do th
     openai_provider.py      facade over the router's existing OpenAI path
     gemini_provider.py      facade over the router's existing Gemini path
     deepseek_provider.py    facade over the router's existing DeepSeek path
+    nvidia_provider.py      NVIDIA Nemotron 3 Ultra (OpenAI-compatible, through the router)
+    kimi_provider.py        Kimi K3.1 Pro (Moonshot, or NVIDIA's catalog with an nvapi- key)
 
 Every provider exposes: NAME, LABEL, KEY_FIELD, available(), models(), test() -> (ok, sentence).
 API keys come from config/api_keys.json through memory/config_manager.py, exactly as before. An Anthropic API key is
@@ -17,7 +19,7 @@ from __future__ import annotations
 
 from importlib import import_module
 
-NAMES = ("openai", "gemini", "deepseek", "anthropic")
+NAMES = ("openai", "gemini", "deepseek", "anthropic", "nvidia", "kimi")
 
 
 def get(name: str):

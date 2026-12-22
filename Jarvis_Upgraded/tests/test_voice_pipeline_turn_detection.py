@@ -100,6 +100,45 @@ class TestVoicePipelineTurnDetection(unittest.IsolatedAsyncioTestCase):
         self.jarvis._greeting_in_progress = False
         self.jarvis._awake = True
 
+    async def test_initialize_freefall_starts_the_native_cursor_once(self):
+        self.jarvis._asst_name = "Nova"
+        self.ui.ui_event = lambda ev: None
+        session = FakeSession([_server_event(input_text="Hey Nova, initialize my Free"),
+                               _server_event(input_text="fall."), _server_event(tool_name="freefall"),
+                               _server_event(turn_complete=True)])
+        self.jarvis.session = session
+        with patch("core.freefall_agent.AGENT.control", return_value="Starting") as launch, \
+                patch.object(self.jarvis, "_execute_tool", new=AsyncMock()) as execute:
+            await self.jarvis._receive_audio(session)
+            await asyncio.gather(*self.jarvis._tool_tasks)
+            execute.assert_not_awaited()
+            launch.assert_called_once_with("start")
+
+    async def test_freefall_works_without_a_model_tool_or_connection(self):
+        import threading
+        self.ui.ui_event = lambda ev: None
+        session = FakeSession([_server_event(input_text="Initialize my free fall.", turn_complete=True)])
+        self.jarvis.session = session
+        with patch("core.freefall_agent.AGENT.control", return_value="Starting") as launch, \
+                patch("main.offline_speech.transcribe", return_value="Initialize my freefall"), \
+                patch.object(self.jarvis._brain, "handle") as handle, patch.object(self.jarvis, "interrupt"):
+            await self.jarvis._receive_audio(session)
+            self.jarvis._local_mic = object()
+            await self.jarvis._offline_question(b"", threading.Event(), False)
+            self.jarvis._on_text_command("start Freefall")
+            handle.assert_not_called()
+            self.assertEqual([c.args for c in launch.call_args_list], [("start",)] * 3)
+            self.jarvis._on_text_command("search for how to start freefall")
+            handle.assert_called_once()
+
+    async def test_partial_freefall_in_longer_sentence_does_not_launch(self):
+        session = FakeSession([_server_event(input_text="start freefall"),
+                               _server_event(input_text="tutorial video", turn_complete=True)])
+        self.jarvis.session = session
+        with patch("core.freefall_agent.AGENT.control") as launch:
+            await self.jarvis._receive_audio(session)
+            launch.assert_not_called()
+
     async def test_spoken_mute_closes_turn_and_discards_late_transcription(self):
         for separate_final in (True, False):
             with self.subTest(separate_final=separate_final):
@@ -220,6 +259,44 @@ class TestVoicePipelineTurnDetection(unittest.IsolatedAsyncioTestCase):
         self.assertTrue(any("You:" in line for line in self.ui.logs))
         self.assertTrue(any("JARVIS:" in line or "AI is the field" in line for line in self.ui.logs))
         self.assertFalse(self.jarvis.audio_in_queue.empty())
+
+    async def test_unsupported_transcript_stops_remaining_audio_and_next_turn_recovers(self):
+        session = FakeSession([
+            _server_event(input_text="Speak in French"),
+            _server_event(output_text="Bonjour, comment allez-vous ?"),
+            _server_event(data=b"\x01\x00" * 1200),
+            _server_event(turn_complete=True),
+            _server_event(input_text="Hi"),
+            _server_event(output_text="Hello again."),
+            _server_event(data=b"\x02\x00" * 1200),
+            _server_event(turn_complete=True),
+        ])
+        self.jarvis.session = session
+        await asyncio.wait_for(self.jarvis._receive_audio(session), timeout=2.0)
+        self.assertFalse(any("Bonjour" in line for line in self.ui.logs))
+        self.assertEqual(self.jarvis.audio_in_queue.qsize(), 1)
+        self.assertEqual(self.jarvis.audio_in_queue.get_nowait()[:2], b"\x02\x00")
+
+    async def test_voice_day_view_requires_matching_speech(self):
+        events = []
+        self.ui.ui_event = events.append
+        self.ui._win = SimpleNamespace(_ultimate=SimpleNamespace(prefs=SimpleNamespace(world_dashboard=True)))
+        self.jarvis._asst_name = "Nova"
+        fc = types.FunctionCall(id="day", name="show_daily_priorities", args={})
+        for phrase in ("what is a cloud", "search for brief me"):
+            self.jarvis._prime_voice_question = phrase
+            await self.jarvis._execute_tool_inner(fc)
+        self.assertFalse(events)
+        self.jarvis._prime_voice_question = "Hey Nova brief me"
+        reply = await self.jarvis._execute_tool_inner(fc)
+        self.assertIn("Your World", reply.response["result"])
+        await self.jarvis._execute_tool_inner(fc)
+        self.assertEqual(events, [{"type": "open_world"}])
+        session = FakeSession([_server_event(input_text="Hey Nova, show"),
+                               _server_event(input_text="my day.", turn_complete=True)])
+        self.jarvis.session = session
+        await self.jarvis._receive_audio(session)
+        self.assertEqual(sum(e.get("type") == "open_world" for e in events), 2)
 
     async def test_07_tool_call_dispatch_open_app_protocol(self):
         events = [

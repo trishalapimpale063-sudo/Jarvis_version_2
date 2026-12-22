@@ -1,0 +1,12 @@
+{
+  "import_ms": 5639.45,
+  "cold_route_ms": 62.005,
+  "warm_route_ms": [
+    0.1005,
+    0.3631
+  ],
+  "rss_mb": 108.69,
+  "threads": 23,
+  "child_count": 0,
+  "cpu": 0.0
+}

@@ -30,7 +30,9 @@ EVENTS: list[dict] = []
 
 
 def wrap(mod, name, label, detail=None):
-    orig = getattr(mod, name)
+    orig = getattr(mod, name, None)
+    if orig is None:                      # the screen reader was reorganised since this tool was written
+        return
 
     def inner(*a, **k):
         t0 = pc()

@@ -55,6 +55,10 @@ class TestMicrophoneLoopForReal(unittest.IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
         FakeStream.made, FakeStream.fail_devices = [], set()
         self.ui = DummyUI()
+        # JarvisLive configures a process-wide tool bus. Restore the previous tool schemas after each fixture.
+        restore_bus = patch.dict(vars(main._BUS))
+        restore_bus.start()
+        self.addCleanup(restore_bus.stop)
         self.jarvis = JarvisLive(self.ui)
         self.jarvis._loop = asyncio.get_running_loop()
         self.task = None
@@ -294,6 +298,42 @@ class TestRoomNoiseIsNotTheUser(TestMicrophoneLoopForReal):
         self.assertTrue(self.jarvis._user_speaking)
         self.assertTrue(self.drain())
         self.assertEqual(self.jarvis._pipe_cb_errors, 0)
+
+    async def test_room_noise_waits_while_an_answer_is_on_its_way(self):
+        """20 Dec 2026, exhibition hall: each bit of noise after a request cancelled the answer before it was spoken."""
+        cb = await self.go_live()
+        await self.feed(cb, far(35, 60))
+        self.drain()
+        self.jarvis._reply_due_until = main.time.monotonic() + main.REPLY_WAIT       # Gemini understood a request
+        with patch.object(self.jarvis, "interrupt") as stop:
+            await self.feed(cb, near(1300, 40))                                      # people talking near the laptop
+            self.assertEqual(self.drain(), [])
+            stop.assert_not_called()
+            await self.feed(cb, near(15000, 12))                                     # the user, close and loud
+            stop.assert_called_with("voice_barge_in")
+        self.jarvis.set_speaking(True)                                               # the answer begins: the wait is over
+        self.jarvis.set_speaking(False)
+        self.assertEqual(self.jarvis._reply_due_until, 0)
+        await self.feed(cb, far(35, 30) + near(1300, 12))
+        self.assertTrue(self.drain())
+
+    async def test_a_sentence_still_being_spoken_is_not_cut_by_the_wait(self):
+        cb = await self.go_live()
+        await self.feed(cb, far(35, 60) + near(1300, 10))
+        self.drain()
+        self.jarvis._reply_due_until = main.time.monotonic() + main.REPLY_WAIT
+        await self.feed(cb, near(1300, 20))
+        self.assertGreaterEqual(len(self.drain()), 20)
+        await self.feed(cb, far(35, 30))
+        self.assertEqual(self.drain()[-1]["type"], "vad_end")
+
+    async def test_an_answer_that_never_comes_does_not_leave_jarvis_deaf(self):
+        cb = await self.go_live()
+        await self.feed(cb, far(35, 60))
+        self.drain()
+        self.jarvis._reply_due_until = main.time.monotonic() - 0.01
+        await self.feed(cb, near(1300, 12))
+        self.assertTrue(self.drain())
 
     async def test_mute_discards_preroll_before_listening_resumes(self):
         cb = await self.go_live()

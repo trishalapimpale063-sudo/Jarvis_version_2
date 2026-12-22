@@ -1,0 +1,78 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-u_cod56i
+........................................................................ [ 16%]
+........................................................................ [ 33%]
+........................................................................ [ 50%]
+........................................................................ [ 67%]
+....................F..FFFF...F......................................... [ 84%]
+..........................................................s.......       [100%]
+================================== FAILURES ===================================
+______ test_independent_reads_run_side_by_side_and_screen_tools_never_do ______
+tests\test_agent_core.py:328: in test_independent_reads_run_side_by_side_and_screen_tools_never_do
+    assert peak[0] == 2
+E   assert 0 == 2
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (2 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [web_search]
+[TaskEngine] >> Step 2: step 2 via [search_files]
+_______________ test_failed_step_is_retried_but_a_send_never_is _______________
+tests\test_agent_core.py:361: in test_failed_step_is_retried_but_a_send_never_is
+    assert len(tries) == 1
+E   assert 0 == 1
+E    +  where 0 = len([])
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (1 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [t]
+[TaskEngine] Step 1 failed; retry 1 of 2.
+[TaskEngine] >> Step 1: step 1 via [t]
+[TaskEngine] Starting workflow (1 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [send_email]
+_____ test_gated_step_is_not_counted_done_and_the_task_resumes_after_yes ______
+tests\test_agent_core.py:376: in test_gated_step_is_not_counted_done_and_the_task_resumes_after_yes
+    assert res["status"] == "CONFIRMATION_PENDING" and not res["completed"] and order == ["open_app", "send_email"]
+E   AssertionError: assert ('FAILED' == 'CONFIRMATION_PENDING'
+E     
+E     - CONFIRMATION_PENDING
+E     + FAILED)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (3 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [open_app]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+[TaskEngine] Step 3 not run: a step it depends on did not succeed.
+_______________ test_declining_a_step_stops_what_depends_on_it ________________
+tests\test_agent_core.py:391: in test_declining_a_step_stops_what_depends_on_it
+    assert wait(lambda: reported) and order == ["send_email"] and reported[0][0] is False
+E   assert ([])
+E    +  where [] = wait(<function test_declining_a_step_stops_what_depends_on_it.<locals>.<lambda> at 0x000001AD93EA59E0>)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (2 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [send_email]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+__________________ test_step_flagged_by_the_model_also_parks __________________
+tests\test_agent_core.py:398: in test_step_flagged_by_the_model_also_parks
+    assert res["status"] == "CONFIRMATION_PENDING" and not ran
+E   AssertionError: assert ('FAILED' == 'CONFIRMATION_PENDING'
+E     
+E     - CONFIRMATION_PENDING
+E     + FAILED)
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (2 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [open_app]
+[TaskEngine] Step 2 not run: a step it depends on did not succeed.
+_________ test_unused_screen_look_is_skipped_for_tools_with_no_screen _________
+tests\test_agent_core.py:437: in test_unused_screen_look_is_skipped_for_tools_with_no_screen
+    assert snap.call_count == 1
+E   AssertionError: assert 0 == 1
+E    +  where 0 = <MagicMock name='take_observation_snapshot' id='1845021318448'>.call_count
+---------------------------- Captured stdout call -----------------------------
+[TaskEngine] Starting workflow (1 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [web_search]
+[TaskEngine] Starting workflow (1 steps) for goal: 'g'
+[TaskEngine] >> Step 1: step 1 via [open_app]
+=========================== short test summary info ===========================
+FAILED tests/test_agent_core.py::test_independent_reads_run_side_by_side_and_screen_tools_never_do
+FAILED tests/test_agent_core.py::test_failed_step_is_retried_but_a_send_never_is
+FAILED tests/test_agent_core.py::test_gated_step_is_not_counted_done_and_the_task_resumes_after_yes
+FAILED tests/test_agent_core.py::test_declining_a_step_stops_what_depends_on_it
+FAILED tests/test_agent_core.py::test_step_flagged_by_the_model_also_parks - ...
+FAILED tests/test_agent_core.py::test_unused_screen_look_is_skipped_for_tools_with_no_screen
+6 failed, 419 passed, 1 skipped, 7 warnings in 58.78s

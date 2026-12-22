@@ -1,0 +1,22 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-lc0funzc
+.F....                                                                   [100%]
+================================== FAILURES ===================================
+_________________________ test_no_idle_input_or_voice _________________________
+tests\test_desktop_resources.py:28: in test_no_idle_input_or_voice
+    asyncio.run(run())
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:196: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:119: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.13_3.13.3824.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:725: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+tests\test_desktop_resources.py:22: in run
+    assert all(not t.done() for t in tasks)
+E   assert False
+E    +  where False = all(<generator object test_no_idle_input_or_voice.<locals>.run.<locals>.<genexpr> at 0x0000020762372400>)
+=========================== short test summary info ===========================
+FAILED tests/test_desktop_resources.py::test_no_idle_input_or_voice - assert ...
+1 failed, 5 passed, 1 warning in 2.68s

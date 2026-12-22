@@ -1,0 +1,13 @@
+# Chrome profiles and saved locations
+
+**IMPLEMENTED AND AUTOMATED TESTED** for parsing, profile ordering, launch reservations and saved places. **IMPLEMENTED AND LIVE VERIFIED** for a headless Chrome startup in an isolated directory.
+
+Open Command settings → Places. Assign college to the correct Chrome row, choose an optional default and number the rows from 1 if you want a saved order. Zero leaves a row unnumbered. Remove an alias by clearing it. Map folder remembers a named directory such as coding. Re-enter a name to replace a path, or use Forget selected. Search looks up installed apps, mappings, profiles and existing skills. No college or business association was guessed.
+
+The Chromium reader uses display names and last-use metadata from Local State. It accepts Default and Profile N identifiers only. A complete visible chooser can supply order and a semantic button. Otherwise ordinals need an explicit order. Similar names and unknown aliases require clarification. Supported launches pass a profile-directory argument without a shell. An identifiable existing toolbar can be focused. The browser command does not use browser credentials, cookies, saved passwords or tokens.
+
+[Automated cases](ultimate-20261221-1949/phase5.txt) test similar labels, missing profiles, displayed order, defaults, aliases and 50 competing launch requests. [Real isolated Chrome](ultimate-20261221-1949/isolated-browser.json) ran a blank page with a temporary user-data directory and synthetic metadata. One process launch created the intended Profile 1 directory and exited cleanly. A repeated command did not launch again. No personal browser session was used. A real user's visible toolbar, multiple already-open profiles, chooser control naming and YouTube tab verification remain unverified. An unconfirmed launch returns an unverified result and can pause a dependent queue.
+
+The file index now starts with common user directories and mapped locations. Whole fixed drives are an optional setting effective after restart. Folder mappings are explicit preferences. Installed-app discovery retains its 15-minute cache and refresh on misses. The file list is rebuilt at startup and also checks recent locations at query time. This is not a persistent per-file change journal. [Skills and locations](ultimate-20261221-1949/phase10.txt) exercise the existing recorder, draft review, permissions, replay and versions. “Let me teach you something” enters the same teaching path. No stored workflows or personal mappings were migrated.
+
+[JARVIS Ultimate · 21 December 2026 · Setup and rollback](14_SETUP_AND_ROLLBACK.md) · [Limitations](13_REMAINING_LIMITATIONS.md)

@@ -43,11 +43,38 @@ from memory import config_manager as cfg
 # Sent to stream callbacks when a provider failed half-way and its partial text must be discarded.
 RESET = "\x00RESET"
 
-KNOWN = ("deepseek", "openai", "gemini", "anthropic")
+KNOWN = ("deepseek", "openai", "gemini", "anthropic", "nvidia", "kimi")
+NVIDIA_BASE = "https://integrate.api.nvidia.com/v1"
+MOONSHOT_BASE = "https://api.moonshot.ai/v1"
 ENDPOINTS = {
     "deepseek": {"base": "https://api.deepseek.com",  "chat": "/chat/completions", "models": "/models"},
     "openai":   {"base": "https://api.openai.com/v1", "chat": "/chat/completions", "models": "/models"},
+    "nvidia":   {"base": NVIDIA_BASE,                 "chat": "/chat/completions", "models": "/models"},
+    "kimi":     {"base": MOONSHOT_BASE,               "chat": "/chat/completions", "models": "/models"},
 }
+# Added 17 Dec 2026. Model names as NVIDIA's API catalog lists them (checked that day). A Kimi key that starts "nvapi-"
+# is an NVIDIA key, so Kimi then runs through NVIDIA's catalog; any other Kimi key is a Moonshot key. Override in
+# config/api_keys.json: "provider_models": {"nvidia": "...", "kimi": "..."} and "provider_base_urls": {"kimi": "https://..."}.
+NEMOTRON_ULTRA = "nvidia/nemotron-3-ultra-550b-a55b"
+KIMI_ON_NVIDIA = "moonshotai/kimi-k3.1-pro"
+KIMI_ON_MOONSHOT = "kimi-k3.1-pro"
+NO_VISION = {"deepseek", "nvidia", "kimi"}          # text-only through these APIs here
+
+
+def endpoint(provider: str, key: str | None = None) -> dict:
+    """The OpenAI-compatible endpoint for this provider and key."""
+    ep = dict(ENDPOINTS[provider])
+    if provider == "kimi":
+        k = cfg.clean_key(key if key is not None else cfg.get_api_key("kimi"))
+        if k.startswith("nvapi-"):
+            ep["base"] = NVIDIA_BASE
+    try:
+        override = (cfg.get_pref("provider_base_urls", {}) or {}).get(provider)
+    except Exception:
+        override = None
+    if isinstance(override, str) and override.startswith("https://"):
+        ep["base"] = override.rstrip("/")
+    return ep
 CACHE_TTL = 12 * 3600
 CONNECT_TIMEOUT = 8.0
 _request_deadline = ContextVar("jarvis_model_deadline", default=None)
@@ -60,10 +87,13 @@ def _within_budget(call):
         limit = TASK_PROFILES.get(kwargs.get("task") or "", {}).get("limit")
         if not math.isfinite(seconds) or seconds <= 0:
             raise LLMError("Invalid model request time allowance.", "deadline")
-        end = time.monotonic() + min(seconds, limit or seconds)
+        cap = (cfg.get_pref("desktop_providers", {}) or {}).get("timeout",seconds)
+        end = time.monotonic() + min(seconds, limit or seconds, cap)
         marker = _request_deadline.set(min(end, _request_deadline.get() or end))
         try:
-            return call(*args, **kwargs)
+            from core.delivery import measure
+            with measure("model_ms"):
+                return call(*args, **kwargs)
         finally:
             _request_deadline.reset(marker)
     return bounded
@@ -112,6 +142,16 @@ _bad_key: dict[str, str] = {}          # provider -> the key string that was rej
 
 
 BAD_KEY_MEMORY = 6 * 3600
+BILLING_MEMORY = 3600                 # "no credits remaining": nothing changes until the owner adds credit
+GEMINI_MIN_DEADLINE_MS = 10_000
+_BILLING = re.compile(r"(?i)no credits remaining|insufficient[_ ]quota|insufficient balance|billing|add credits|"
+                      r"exceeded your current quota")
+
+
+def billing_problem(message: str, provider: str = "") -> bool:
+    """An account with no credit or a spent quota: retrying in a minute only adds a failed call to every answer.
+    Never Gemini: its 429 says "quota" and "billing" for an ordinary per-minute, per-model rate limit."""
+    return provider != "gemini" and bool(_BILLING.search(message or ""))
 
 
 def key_fingerprint(key: str) -> str:
@@ -266,7 +306,8 @@ def list_models(provider: str, force: bool = False) -> list[str]:
                 _cache_put(provider, models)
             return models
         if provider in ENDPOINTS:
-            r = requests.get(ENDPOINTS[provider]["base"] + ENDPOINTS[provider]["models"],
+            ep = endpoint(provider, key)
+            r = requests.get(ep["base"] + ep["models"],
                              headers={"Authorization": f"Bearer {key}"}, timeout=(CONNECT_TIMEOUT, 15))
             if r.status_code != 200:
                 raise LLMError(_err_text(r), *_classify(r.status_code, _err_text(r)), provider=provider)
@@ -288,7 +329,7 @@ def list_models(provider: str, force: bool = False) -> list[str]:
     except Exception as e:
         stale = _cache_get(provider, allow_stale=True)
         if not stale:
-            print(f"[LLM] could not list {provider} models: {type(e).__name__}: {str(e)[:120]}")
+            print(f"[LLM] could not list {provider} models: {type(e).__name__}")
         return stale or []
 
 
@@ -348,12 +389,17 @@ def _gemini_rank(name: str, tier: str):
 def pick_models(provider: str, tier: str = "fast", *, cached_only: bool = False) -> list[str]:
     """Ordered candidates, using cached or built-in names when discovery cannot fit the caller's time budget."""
     tier = "smart" if tier in ("smart", "hard") else "fast"
+    if provider == "local":
+        from core.providers import local_provider
+        return [m for m in local_provider.chat_models() if not _model_cooling("local", m)][:3]
     if provider == "anthropic":
         from core.providers import anthropic_provider
         chosen = anthropic_provider.configured_models()
         first = chosen["smart"] if tier == "smart" else chosen["fast"]
         return [first] + [m for m in (chosen["smart"], chosen["fast"]) if m != first]
     found = (_cache_get(provider, allow_stale=True) or []) if cached_only else list_models(provider)
+    if provider in ("nvidia", "kimi"):
+        return catalog_models(provider, found)
     if provider == "deepseek":
         order = _DEEPSEEK_SMART if tier == "smart" else _DEEPSEEK_FAST
         have = [m for m in order if m in found]
@@ -368,6 +414,22 @@ def pick_models(provider: str, tier: str = "fast", *, cached_only: bool = False)
     order = list(dict.fromkeys(proven + ranked[:5] + fb))
     healthy = [m for m in order if not _model_cooling("gemini", m)]
     return (healthy or order)[:8]
+
+
+def catalog_models(provider: str, found=()) -> list[str]:
+    """NVIDIA's catalog lists dozens of unrelated models, so these providers use one chosen model, not a ranking."""
+    try:
+        chosen = str((cfg.get_pref("provider_models", {}) or {}).get(provider) or "").strip()
+    except Exception:
+        chosen = ""
+    if provider == "nvidia":
+        default = NEMOTRON_ULTRA
+    else:
+        default = KIMI_ON_NVIDIA if cfg.get_api_key("kimi").startswith("nvapi-") else KIMI_ON_MOONSHOT
+        listed = [m for m in found if re.search(r"kimi-k3\.1.*pro", m, re.I)]
+        if listed and default not in found:
+            default = listed[0]
+    return list(dict.fromkeys(m for m in (chosen, default) if m))
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -533,7 +595,7 @@ def _parse_full(obj: dict) -> LLMResult:
 
 def _chat_openai_compat(provider, model, messages, tools, stream_cb, tier, hard, cancel, timeout) -> LLMResult:
     key = cfg.get_api_key(provider)
-    ep = ENDPOINTS[provider]
+    ep = endpoint(provider, key)
     stream = stream_cb is not None
     body: dict = {"model": model, "messages": _to_openai_messages(messages), "stream": stream}
     if tools:
@@ -545,6 +607,8 @@ def _chat_openai_compat(provider, model, messages, tools, stream_cb, tier, hard,
             body["reasoning_effort"] = "high"
         else:
             body["thinking"] = {"type": "disabled"}
+    elif provider in ("nvidia", "kimi"):
+        body["max_tokens"] = 4096           # the catalog's default reply limit can cut a plan or council answer short
     else:
         body["reasoning_effort"] = ("high" if _deep() else "medium") if hard else "low"
     headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
@@ -643,7 +707,10 @@ def _chat_gemini(model, messages, tools, stream_cb, tier, hard, cancel, timeout)
         except Exception:
             pass
     config = types.GenerateContentConfig(**gcfg) if gcfg else None
-    client = genai.Client(api_key=key, http_options=types.HttpOptions(timeout=max(1, int(_remaining(timeout) * 1000))))
+    # Gemini refuses any request deadline under 10 s ("Minimum allowed deadline is 10s", log of 17 Dec 2026): a shorter
+    # one failed instantly on every model in turn and put each in cooldown. Never ask for less than its minimum.
+    client = genai.Client(api_key=key, http_options=types.HttpOptions(
+        timeout=max(GEMINI_MIN_DEADLINE_MS, int(_remaining(timeout) * 1000))))
 
     def _wrap(e: Exception) -> LLMError:
         code = getattr(e, "code", None)
@@ -704,8 +771,8 @@ def _chat_gemini(model, messages, tools, stream_cb, tier, hard, cancel, timeout)
 #  Orchestrator
 # ═════════════════════════════════════════════════════════════════════════════
 # OpenAI is the default brain; Gemini, then DeepSeek, answer only when it cannot (the user's choice, 10 and 12 Nov 2026).
-DEFAULT_ORDER = ["openai", "gemini", "deepseek", "anthropic"]     # Claude (16 Nov 2026) is tried last unless chosen
-HARD_ORDER = ["openai", "gemini", "deepseek", "anthropic"]
+DEFAULT_ORDER = ["openai", "gemini", "deepseek", "anthropic", "nvidia", "kimi"]   # Claude (16 Nov), Nemotron and Kimi (17 Dec) last unless chosen
+HARD_ORDER = ["openai", "gemini", "deepseek", "anthropic", "nvidia", "kimi"]
 
 # What each kind of job needs. "hard" picks the stronger models; "limit" caps how long one attempt may take.
 # Override per task in config/api_keys.json:  "task_models": {"code": {"provider": "gemini", "model": "gemini-2.5-flash"}}
@@ -726,8 +793,11 @@ _sticky: dict[tuple, tuple[str, float]] = {}
 
 def _supports(provider: str, model: str, tools: bool, vision: bool) -> bool:
     """Never send a request the model cannot take."""
+    if provider == "local":
+        from core.providers import local_provider
+        return local_provider.supports(model, tools, vision)
     m = model.lower()
-    if vision and provider == "deepseek":
+    if vision and provider in NO_VISION:
         return False
     if tools and provider == "deepseek" and "reasoner" in m:
         return False
@@ -747,7 +817,7 @@ def _task_override(task: str | None) -> tuple[str, str]:
 def provider_order(hard: bool = False, need_vision: bool = False, prefer=None) -> list[str]:
     avail = set(available())
     if need_vision:                          # DeepSeek's API has no image input
-        chosen = [p for p in cfg.get_brain_priority() if p != "deepseek"]
+        chosen = [p for p in cfg.get_brain_priority() if p not in NO_VISION]
         base = chosen + [p for p in ("openai", "gemini") if p not in chosen]
         if not chosen:                       # Claude reads pictures too, but a user-chosen order is kept exactly as chosen
             base.append("anthropic")
@@ -758,10 +828,35 @@ def provider_order(hard: bool = False, need_vision: bool = False, prefer=None) -
         base = list(prefer) + [p for p in base if p not in prefer]
     seen, out = set(), []
     for p in base:
-        if p in avail and p in KNOWN and p not in seen and not (need_vision and p == "deepseek"):
+        if p in avail and p in KNOWN and p not in seen and not (need_vision and p in NO_VISION):
             seen.add(p)
             out.append(p)
     return out
+
+
+def chat_order(hard: bool = False, need_vision: bool = False, prefer=None) -> list[str]:
+    """provider_order() plus AI on this PC (core/providers/local_provider.py): where the owner put "local" in
+    brain_priority, else last as an offline fallback ("local_ai_fallback", default on). Only chat() uses this, so the
+    council and every other caller of provider_order() are unchanged."""
+    from core import offline
+    order = [] if offline.disconnected() else provider_order(hard, need_vision, prefer)
+    base = list(prefer or []) + cfg.get_brain_priority()
+    return _with_local(order, base, need_vision)
+
+
+def _with_local(order: list[str], base: list[str], need_vision: bool) -> list[str]:
+    try:
+        from core.providers import local_provider
+        wanted = "local" in base or bool(cfg.get_pref("local_ai_fallback", True))
+        # Discovery is lazy. A healthy cloud turn should never wait on loopback probes.
+        if not wanted or not local_provider.candidates():
+            return order
+        if "local" in base:                  # the owner's own place for it
+            return list(dict.fromkeys(p for p in base if p in order or p == "local"))
+        return order + ["local"]
+    except Exception as e:
+        print(f"[LLM] local AI unavailable: {type(e).__name__}: {e}")
+        return order
 
 
 def _call(provider, model, messages, tools, stream_cb, tier, hard, cancel, timeout) -> LLMResult:
@@ -770,22 +865,63 @@ def _call(provider, model, messages, tools, stream_cb, tier, hard, cancel, timeo
     elif provider == "anthropic":
         from core.providers import anthropic_provider
         res = anthropic_provider.chat(model, messages, tools, stream_cb, tier, hard, cancel, timeout)
+    elif provider == "local":
+        from core.providers import local_provider
+        res = local_provider.chat(model, messages, tools, stream_cb, tier, hard, cancel, timeout)
     else:
         res = _chat_openai_compat(provider, model, messages, tools, stream_cb, tier, hard, cancel, timeout)
     res.provider, res.model = provider, model
     return res
 
 
+def _traced(call):
+    """core/traces: one metadata-only record per model turn (provider, model, seconds, outcome). Never raises."""
+    @wraps(call)
+    def traced(messages, **kwargs):
+        started = time.monotonic()
+        try:
+            res = call(messages, **kwargs)
+        except LLMError as e:
+            _trace(kwargs, started, ok=False, provider=e.provider or (kwargs.get("only") or ""), error=e.kind)
+            raise
+        except Exception as e:
+            _trace(kwargs, started, ok=False, error=type(e).__name__)
+            raise
+        _trace(kwargs, started, ok=True, provider=res.provider, model=res.model, tool_calls=len(res.tool_calls or []),
+               chars_out=len(res.text or ""))
+        return res
+    return traced
+
+
+def _trace(kwargs: dict, started: float, **fields) -> None:
+    try:
+        from core import traces
+        traces.record(task=kwargs.get("task") or "", tier=kwargs.get("tier") or "fast", tools=bool(kwargs.get("tools")),
+                      stream=kwargs.get("stream_cb") is not None, seconds=round(time.monotonic() - started, 3), **fields)
+    except Exception:
+        pass
+
+
+@_traced
 @_within_budget
 def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "fast",
          hard: bool = False, need_vision: bool = False, stream_cb: Optional[Callable[[str], None]] = None,
-         prefer=None, cancel: threading.Event | None = None, timeout: float = 90.0, task: str | None = None) -> LLMResult:
+         prefer=None, cancel: threading.Event | None = None, timeout: float = 90.0, task: str | None = None,
+         only: str | None = None) -> LLMResult:
     """Run one model turn. `tools` are Gemini-style declarations (uppercase types); they are
-    converted per provider. `task` names the kind of job (see TASK_PROFILES). Raises LLMError when every provider failed."""
-    from core import egress
-    if egress.blocks_cloud():          # refused before any provider is tried; the audit hook backs this up
-        raise LocalOnlyError("Local-only mode is on, so cloud AI providers are switched off. Local tools still work; "
-                             "switch ai_mode to cloud to use them again.", "local_only")
+    converted per provider. `task` names the kind of job (see TASK_PROFILES). Raises LLMError when every provider failed.
+    `only` keeps the turn on that one provider, with no fallback to another and no effect on which provider normal
+    turns stick to (an LLM Council member must be the model it claims to be)."""
+    from core import egress, offline
+    from core.providers import local_provider
+    local_only = egress.blocks_cloud()
+    disconnected = offline.disconnected()
+    if cancel is not None and cancel.is_set():
+        raise LLMError("cancelled", "cancelled")
+    if local_only and only and only != "local":
+        raise LocalOnlyError("Local-only mode is on. Cloud providers are switched off.", "local_only")
+    if disconnected and only and only != "local":
+        raise LLMError("This provider requires an internet connection.", "offline", provider=only)
     profile = TASK_PROFILES.get(task or "", {})
     hard = hard or bool(profile.get("hard"))
     need_vision = need_vision or bool(profile.get("need_vision"))
@@ -794,15 +930,35 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
     if tier == "smart":
         hard = True
     pinned_provider, pinned_model = _task_override(task)
+    from core import provider_policy as policy
+    prefs=policy.settings()
+    route=prefs["routes"].get(policy.role(task, need_vision, tools, hard)) if not only else None
+    if route:
+        pinned_provider, pinned_model = route["provider"],route["model"]
+        if (local_only or disconnected) and prefs["offline"]:
+            only="local"
+        else:
+            only=pinned_provider
     if pinned_provider:
         prefer = [pinned_provider] + [p for p in (prefer or []) if p != pinned_provider]
-    order = provider_order(hard, need_vision, prefer)
+    if local_only or (only == "local" and local_provider.enabled()):
+        order = ["local"]
+    elif disconnected:
+        order = _with_local([], list(prefer or []) + cfg.get_brain_priority(), need_vision)
+    else:
+        order = chat_order(hard, need_vision, prefer)
+    if only:
+        order = [p for p in order if p == only]
+        if not order:
+            raise NoProviderError(f"{only} has no usable key right now.", "auth", provider=only)
     # Stay with the provider that just worked instead of starting from the top of the list on every turn.
     sticky_key = (hard, need_vision)
     held = _sticky.get(sticky_key)
-    if held and not prefer and not cfg.get_brain_priority() and held[0] in order and time.monotonic() - held[1] < STICKY_SECONDS:
+    if held and held[0] != "local" and not prefer and not only and not cfg.get_brain_priority() and held[0] in order and time.monotonic() - held[1] < STICKY_SECONDS:
         order = [held[0]] + [p for p in order if p != held[0]]
     if not order:
+        if disconnected:
+            raise LLMError("No internet connection. Offline chat is unavailable.", "offline")
         if need_vision:
             raise NoProviderError("Reading images needs a Gemini or OpenAI key — add one in Settings → API KEYS.", "auth")
         raise NoProviderError("No AI key is set yet — add a DeepSeek, OpenAI or Gemini key in Settings → API KEYS.", "auth")
@@ -813,10 +969,17 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
     # One slow model must not eat the whole answer: each Gemini model gets a short turn inside an overall budget.
     per_try = min(float(timeout), 45.0 if hard else 20.0)
     deadline = _request_deadline.get()
-    for prov in order:
-        if _is_cooling(prov) and len(order) > 1:
+    pending = order.copy()
+    while pending:
+        prov = pending.pop(0)
+        if prov != "local" and _is_cooling(prov) and len(order) > 1:
             problems.append(f"{prov}: cooling down")
             continue
+        if prov == "local":
+            local_provider.prepare(min(45., _remaining(timeout)), cancel)
+            if cancel is not None and cancel.is_set():
+                raise LLMError("cancelled", "cancelled")
+            _remaining(timeout)
         candidates = pick_models(prov, eff_tier)
         if hard and prov == "openai":                    # the user's chosen reasoning model first, when the key offers it
             try:
@@ -824,9 +987,19 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 candidates = deep_reasoning.prefer(prov, candidates, list_models(prov))
             except Exception:
                 pass
-        if prov == pinned_provider and pinned_model:
+        if prov == pinned_provider and pinned_model and (prov != "local" or pinned_model in candidates):
             candidates = [pinned_model] + [m for m in candidates if m != pinned_model]
+        if route and prov==pinned_provider and pinned_model:
+            candidates=[pinned_model]
         candidates = [m for m in candidates if _supports(prov, m, bool(tools), need_vision)]
+        if prov == "local" and not candidates and not pending:
+            if local_only:
+                raise LocalOnlyError("Local-only mode is on. " + local_provider.setup_hint(), "local_only")
+            if disconnected or only == "local":
+                reason = "No offline model here can read images." if need_vision else local_provider.setup_hint()
+                raise LLMError(reason, "offline", provider="local")
+            if not problems:
+                raise NoProviderError("No AI provider is available.", "auth")
         for model in candidates:
             remaining = deadline - time.monotonic()
             if cancel is not None and cancel.is_set():
@@ -840,6 +1013,11 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 _s.append(1)
                 stream_cb(c)
             try:
+                if prov!="local":
+                    try:
+                        policy.quota(prov)
+                    except Exception:
+                        raise LLMError("Daily cloud limit reached or usage meter unavailable.", "deadline")
                 res = _call(prov, model, messages, oa_tools if prov != "gemini" else tools,
                             _cb if stream_cb else None, eff_tier, hard, cancel,
                             min(per_try, remaining) if prov == "gemini" else min(timeout, remaining))
@@ -848,7 +1026,8 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                     raise LLMError("cancelled", "cancelled")
                 if not res.text and not res.tool_calls:
                     raise LLMError(f"{prov}/{model} returned an empty answer", "server", provider=prov)
-                _sticky[sticky_key] = (prov, time.monotonic())
+                if not only and prov != "local":
+                    _sticky[sticky_key] = (prov, time.monotonic())
                 return res
             except LLMError as e:
                 if e.kind in {"cancelled","deadline"}:
@@ -856,10 +1035,23 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 if streamed_any and stream_cb:
                     stream_cb(RESET)
                 problems.append(f"{prov}/{model}: {e.kind} — {str(e)[:140]}")
-                print(f"[LLM] {problems[-1]}")
+                print(f"[LLM] {prov}/{model}: {e.kind}")
+                if only and only != "local" and e.kind not in ("auth", "model", "quota"):
+                    # A council turn's tight time limit must not put normal chat's models in cooldown: try the same
+                    # provider's next Gemini model (limits are per model there), record nothing.
+                    if prov == "gemini":
+                        continue
+                    break
                 if e.kind == "model":
                     _model_cooldown(prov, model, 24 * 3600)
                     continue                                  # try the next model of the same provider
+                if prov == "local":
+                    if e.kind in ("server", "bad_request"):
+                        continue  # e.g. a larger local model could not fit in available memory
+                    break
+                if "local" in pending and offline.disconnected():
+                    pending = ["local"]
+                    break
                 if prov == "gemini" and e.kind in ("quota", "slow", "server", "bad_request", "unknown"):
                     # Gemini limits are per model: this one being busy says nothing about the next.
                     _model_cooldown(prov, model, {"quota": 300, "slow": 1800, "server": 900}.get(e.kind, 300))
@@ -869,8 +1061,20 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                         _bad_key[prov] = cfg.get_api_key(prov)
                     _cooldown(prov, 600)
                     _model_cooldown(prov, key_fingerprint(cfg.get_api_key(prov)), BAD_KEY_MEMORY)   # do not spend every launch finding this out again
+                elif e.kind == "quota" and billing_problem(str(e), prov):
+                    # No credit: skip this provider for an hour, across restarts (the key's fingerprint cools, as
+                    # for a rejected key), instead of paying a failed call before every answer.
+                    _cooldown(prov, BILLING_MEMORY)
+                    _model_cooldown(prov, key_fingerprint(cfg.get_api_key(prov)), BILLING_MEMORY)
                 elif e.kind == "quota":
                     _cooldown(prov, 600 if e.status == 402 else 90)
+                elif e.kind == "network" and "local" in pending:
+                    # Wi-Fi can disappear mid-stream before Windows updates the hint.
+                    # Prefer the local model immediately and retry cloud normally next turn.
+                    pending.remove("local")
+                    pending.insert(0, "local")
+                    if offline.disconnected():
+                        pending = ["local"]
                 elif e.kind in ("network", "server"):
                     _cooldown(prov, 20)
                 break                                         # next provider
@@ -879,6 +1083,8 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 print(f"[LLM] {problems[-1]}")
                 break
     _remaining(timeout)
+    if disconnected or local_only or only == "local":
+        raise LLMError("The local model couldn't finish this reply. Please try again.", "offline", provider="local")
     kinds = " ".join(problems)
     hint = ""
     if "auth" in kinds:
@@ -905,6 +1111,11 @@ def race(messages: list[dict], *, need_vision: bool = False, tier: str = "fast",
     The next model is started when the one before has not answered within `stagger` seconds, or at once when it fails.
     One stalled model therefore costs a few seconds instead of the whole budget (on 15 Nov 2026 every screen look waited
     16 s for a single stalled model and came back with no understanding at all). No tools, no streaming: for short reads."""
+    from core import egress, offline
+    if egress.blocks_cloud() or offline.disconnected():
+        return chat(messages, need_vision=need_vision, tier=tier, timeout=budget, only="local")
+    if cfg.get_pref("desktop_providers", {}):
+        return chat(messages,need_vision=need_vision,tier=tier,timeout=budget)
     deadline = time.monotonic() + budget
     by_provider: list[list[tuple[str, str]]] = []
     for prov in provider_order(False, need_vision, None):
@@ -934,6 +1145,9 @@ def race(messages: list[dict], *, need_vision: bool = False, tier: str = "fast",
             problems.append(f"{prov}/{model}: {e.kind}")
             if e.kind == "model":
                 _model_cooldown(prov, model, 24 * 3600)
+            elif e.kind == "quota" and billing_problem(str(e), prov):
+                _cooldown(prov, BILLING_MEMORY)
+                _model_cooldown(prov, key_fingerprint(cfg.get_api_key(prov)), BILLING_MEMORY)
             elif e.kind == "quota":
                 _model_cooldown(prov, model, 300)
             elif e.kind == "auth":
@@ -980,8 +1194,9 @@ def ask(prompt: str, *, system: str | None = None, images: list | None = None, t
                 prefer=prefer, cancel=cancel, task=task).text
 
 
-_KEY_SHAPES = {"openai": ("sk-",), "deepseek": ("sk-",), "anthropic": ("sk-ant-",)}
-_KEY_NAMES = {"openai": "OpenAI", "deepseek": "DeepSeek", "gemini": "Gemini", "anthropic": "Anthropic (Claude)"}
+_KEY_SHAPES = {"openai": ("sk-",), "deepseek": ("sk-",), "anthropic": ("sk-ant-",), "nvidia": ("nvapi-",)}
+_KEY_NAMES = {"openai": "OpenAI", "deepseek": "DeepSeek", "gemini": "Gemini", "anthropic": "Anthropic (Claude)",
+              "nvidia": "NVIDIA (Nemotron 3 Ultra)", "kimi": "Kimi (K3.1 Pro)"}
 
 
 def key_shape_problem(provider: str, key: str) -> str:
@@ -1038,7 +1253,8 @@ def check_key(provider: str, key: str) -> tuple[bool, str]:
         return anthropic_provider.check_key(key)
     try:
         if provider in ENDPOINTS:
-            r = requests.get(ENDPOINTS[provider]["base"] + ENDPOINTS[provider]["models"],
+            ep = endpoint(provider, key)
+            r = requests.get(ep["base"] + ep["models"],
                              headers={"Authorization": f"Bearer {key}"}, timeout=(CONNECT_TIMEOUT, 12))
             return (True, "ok") if r.status_code == 200 else (False, _err_text(r))
         from google import genai

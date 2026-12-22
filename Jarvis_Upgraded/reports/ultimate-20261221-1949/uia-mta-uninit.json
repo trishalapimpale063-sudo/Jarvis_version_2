@@ -1,0 +1,34 @@
+{
+  "first_ms": 169.37,
+  "ms": [
+    169.37,
+    162.44,
+    166.8,
+    111.09,
+    93.15,
+    150.45,
+    120.67,
+    125.17,
+    97.55,
+    123.66,
+    151.4,
+    151.8
+  ],
+  "recognized": [
+    "Settings",
+    "Settings",
+    "Settings",
+    "Settings",
+    "Settings",
+    "Settings",
+    "Appearance",
+    "Appearance",
+    "Appearance",
+    "Appearance",
+    "Appearance",
+    "Appearance"
+  ],
+  "retained": 2,
+  "cpu": 0.55,
+  "rss": 81.04296875
+}

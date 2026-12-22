@@ -52,6 +52,18 @@ def _smtp_recipients(item) -> str:
     return " ".join(out).lower()
 
 
+def _open_gmail(url: str, query: str = "") -> str:
+    """Open Gmail in the browser the user is signed in with. Windows' default one was Edge while their Gmail was open in
+    Chrome, and JARVIS spent 94 s reopening and rereading the wrong window (20 Dec 2026)."""
+    from core import sites
+    done = sites.open_page(url, site=sites.find("gmail"))         # Gmail's title never repeats the search words
+    if not done["ok"]:
+        return done["summary"]
+    what = f"Opened the Gmail search for '{query}'" if query else "Opened Gmail"
+    return (f"{what} in {done['browser']}. It is on the screen now. To answer a question about it, call screen_process ONCE "
+            "and answer from that; do not open it again.")
+
+
 def open_inbox(provider: str = "auto") -> str:
     """Opens the user's email client (Outlook Desktop or Webmail)."""
     p = provider.lower().strip()
@@ -69,10 +81,7 @@ def open_inbox(provider: str = "auto") -> str:
 
     # Fallback to webmail or system default mail handler
     if p in ("gmail", "web", "auto"):
-        url = "https://mail.google.com" if p == "gmail" else "https://mail.google.com"
-        import webbrowser
-        webbrowser.open(url)
-        return f"Opened email inbox in browser ({url})."
+        return _open_gmail("https://mail.google.com")
 
     return "No email client could be opened."
 
@@ -162,9 +171,7 @@ def search_email(
     query_str = query or f"from:{sender} {subject} {content}".strip()
     encoded = urllib.parse.quote(query_str)
     gmail_url = f"https://mail.google.com/mail/u/0/#search/{encoded}"
-    import webbrowser
-    webbrowser.open(gmail_url)
-    return f"Opened email search in browser for '{query_str}' ({gmail_url})."
+    return _open_gmail(gmail_url, query_str)
 
 
 def open_email(email_index_or_id: str | int = 1, query: str = "") -> str:
@@ -208,7 +215,8 @@ def open_email(email_index_or_id: str | int = 1, query: str = "") -> str:
         except Exception as e:
             return f"Could not inspect email: {e}"
 
-    return "No email client active to read email."
+    return ("Outlook is not set up on this PC, so a message cannot be read directly. If Gmail is on the screen, call "
+            "screen_process ONCE and answer from that; otherwise use search_email.")
 
 
 def compose_email(to: str, subject: str, body: str) -> str:

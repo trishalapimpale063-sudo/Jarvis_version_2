@@ -26,7 +26,7 @@ from collections import OrderedDict
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from core import winrt_bridge
+from core import screen_targets as targets, winrt_bridge
 
 _WIN = platform.system() == "Windows"
 _SHELL_CLASSES = {"Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd", "EdgeUiInputWndClass",
@@ -34,7 +34,7 @@ _SHELL_CLASSES = {"Progman", "WorkerW", "Shell_TrayWnd", "Shell_SecondaryTrayWnd
 _SHELL_TITLES = {"Program Manager", "Windows Input Experience", "Task Switching", "Battery Meter", "Network Flyout", "Volume Control"}
 _SHELL_PROCS = {"textinputhost.exe", "searchhost.exe", "startmenuexperiencehost.exe", "shellexperiencehost.exe", "lockapp.exe"}
 _KEEP_ROLES = {"Button", "Edit", "ComboBox", "ListItem", "MenuItem", "TabItem", "Hyperlink", "CheckBox", "RadioButton",
-               "DataItem", "TreeItem", "Text", "Document", "SplitButton"}
+               "DataItem", "TreeItem", "Text", "Document", "SplitButton", "Header", "HeaderItem", "Slider"}
 
 _SEARCH_NAME = re.compile(r"\b(search|find|filter|look\s*up|query)\b", re.I)
 # OCR often reads the magnifier icon in front of a placeholder as a stray letter ("Q Search"), so one is allowed.
@@ -111,6 +111,11 @@ class Control:
     r: int
     b: int
     enabled: bool = True
+    automation_id: str = ""
+
+    @property
+    def rect(self):
+        return self.l, self.t, self.r, self.b
 
     @property
     def center(self) -> tuple[int, int]:
@@ -152,9 +157,13 @@ class View:
                 seen.add(k)
                 out.append(ln.text.strip())
         for c in self.controls:
-            if c.role in ("Edit", "Document") and c.value and norm(c.value) not in seen:
-                seen.add(norm(c.value))
-                out.append(c.value.strip())
+            # A document's underlying value may contain paragraphs below the visible area.
+            if c.role not in ("Document", "Edit") and c.enabled and 0 < len(c.name.strip()) <= 100:
+                k = norm(c.name)
+                if k and k not in seen and not any(k in norm(ln.text) and
+                        c.l <= ln.center[0] <= c.r and c.t <= ln.center[1] <= c.b for ln in self.lines):
+                    seen.add(k)
+                    out.append(c.name.strip())
         return "\n".join(out)[:limit]
 
 
@@ -402,23 +411,12 @@ def fix_lookalikes(lines: list[Line]) -> int:
     return changed
 
 
-def ocr_image(img, left: int = 0, top: int = 0, accurate: bool = False) -> list[Line]:
-    """accurate=True: larger enlargement plus look-alike correction. Slower (about 0.1-0.4 s more), so it is used for
-    reading the screen to the user and answering questions, not for the many quick looks while operating an app."""
-    prepared, scale = _prepare_for_ocr(img, accurate)
+def _recognize(prepared, scale, left, top):
     fd, path = tempfile.mkstemp(prefix="jarvis_ocr_", suffix=".png")
     os.close(fd)
     try:
         prepared.save(path, "PNG", compress_level=1)
-        lines = parse_ocr(winrt_bridge.ocr_file(path), scale, left, top)
-        if accurate and lines:
-            try:
-                n = fix_lookalikes(lines)
-                if n:
-                    print(f"[ScreenReader] corrected {n} look-alike word(s)")
-            except Exception as e:
-                print(f"[ScreenReader] look-alike check skipped: {type(e).__name__}: {e}")
-        return lines
+        return parse_ocr(winrt_bridge.ocr_file(path), scale, left, top)
     except Exception as e:
         print(f"[ScreenReader] OCR error: {type(e).__name__}: {e}")
         return []
@@ -429,12 +427,88 @@ def ocr_image(img, left: int = 0, top: int = 0, accurate: bool = False) -> list[
             pass
 
 
+def _alternate(img, left, top):
+    """Remove each label's local background, including light text on a dark panel."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+    grey = np.asarray(img.convert("L"))
+    background = cv2.medianBlur(grey, 19)
+    ink = cv2.convertScaleAbs(cv2.absdiff(grey, background), alpha=1.6)
+    flat = Image.fromarray(255 - ink)
+    scale = 3 if img.width * img.height <= 2_400_000 else 2
+    if max(img.size) * scale > 9600 or img.width * img.height * scale * scale > 24_000_000:
+        return []
+    enhanced = flat.resize((img.width * scale, img.height * scale), Image.Resampling.LANCZOS)
+    return _recognize(enhanced, scale, left, top)
+
+
+def _combine_readings(primary, alternate):
+    """Compare spatially aligned lines. Preserve the first reading for conflicting numbers."""
+    if not primary or not alternate:
+        return primary or alternate
+    from core import spell
+    known = spell.spelled_right(list(dict.fromkeys(w.text for ln in primary + alternate
+                                for w in ln.words if w.text.isascii() and w.text.isalpha()
+                                and 3 <= len(w.text) <= 30))[:4000]) or {}
+
+    def quality(ln):
+        return sum(len(w.text) if known.get(w.text) else -1 if w.text in known else 0 for w in ln.words)
+
+    def intersects(a, b):
+        return (min(a.r, b.r) - max(a.l, b.l) > 0 and
+                min(a.b, b.b) - max(a.t, b.t) >= max(1, min(a.b - a.t, b.b - b.t) * .45))
+
+    result = list(primary)
+    by_y = {}
+    for i, line in enumerate(primary):
+        for row in range(line.t // 16, line.b // 16 + 1):
+            by_y.setdefault(row, []).append(i)
+    for candidate in alternate:
+        indices = {i for row in range(candidate.t // 16, candidate.b // 16 + 1)
+                   for i in by_y.get(row, ()) if intersects(candidate, primary[i])}
+        if not indices:
+            if quality(candidate) >= 3:
+                result.append(candidate)
+            continue
+        if len(indices) != 1:
+            continue
+        i = next(iter(indices))
+        old = result[i]
+        if re.findall(r"[+−-]?\d+(?:[.,]\d+)*%?", old.text) != re.findall(r"[+−-]?\d+(?:[.,]\d+)*%?", candidate.text):
+            continue
+        if quality(candidate) > quality(old) and candidate.r - candidate.l >= .82 * (old.r - old.l):
+            result[i] = candidate
+    return sorted(result, key=lambda line: (line.t, line.l))
+
+
+def ocr_image(img, left: int = 0, top: int = 0, accurate: bool = False) -> list[Line]:
+    """Fast pass for tracking, adaptive second pass for small print in requested readings."""
+    prepared, scale = _prepare_for_ocr(img, accurate)
+    lines = _recognize(prepared, scale, left, top)
+    if not accurate:
+        return lines
+    del prepared
+    sizes = sorted(w.b - w.t for line in lines for w in line.words if w.b > w.t)
+    if (not sizes or sizes[len(sizes) // 4] <= 11) and img.width * img.height <= 6_000_000:
+        try:
+            lines = _combine_readings(lines, _alternate(img, left, top))
+        except Exception:
+            pass  # Optional enhancement. Retain the first reading.
+    if lines:
+        try:
+            fix_lookalikes(lines)
+        except Exception:
+            pass
+    return lines
+
+
 # ═════════════════════════════════════════════════════════════════════════════
 #  UI Automation
 # ═════════════════════════════════════════════════════════════════════════════
 # Some apps expose nothing to UI Automation, so asking again just burns its whole time budget on every look.
 # WhatsApp's WebView2 window measured 0 controls after the full 2.5 s, on every look. Others are learned as they are seen.
-_UIA_RECHECK_SECONDS = 600.0
+_UIA_RECHECK_SECONDS = 12.0
 _UIA_NEVER = ("whatsapp.root",)
 _UIA_EMPTY: dict[str, float] = {}
 
@@ -442,6 +516,26 @@ _UIA_EMPTY: dict[str, float] = {}
 def _uia_is_empty(process: str) -> bool:
     p = (process or "").lower()
     return any(x in p for x in _UIA_NEVER) or time.monotonic() < _UIA_EMPTY.get(p, 0.0)
+
+
+def _visible_control(el, bounds):
+    info = el.element_info
+    role = info.control_type or ""
+    if role not in _KEEP_ROLES:
+        return None
+    r = info.rectangle
+    if (r.width() < 3 or r.height() < 3 or info.element.CurrentIsOffscreen
+            or info.element.CurrentIsPassword or r.left >= bounds.right or r.right <= bounds.left
+            or r.top >= bounds.bottom or r.bottom <= bounds.top):
+        return None
+    val = ""
+    if role in ("Edit", "ComboBox"):
+        try:
+            val = str(el.iface_value.CurrentValue or "")
+        except Exception:
+            pass
+    return Control(role, (info.name or "").strip(), val, r.left, r.top, r.right, r.bottom,
+                   bool(info.enabled), getattr(info, "automation_id", "") or "")
 
 
 def window_controls(hwnd: int, budget: float = 2.5, limit: int = 500) -> list[Control]:
@@ -457,21 +551,17 @@ def window_controls(hwnd: int, budget: float = 2.5, limit: int = 500) -> list[Co
                 pass
             from pywinauto import Desktop
             found = []
-            for el in Desktop(backend="uia").window(handle=hwnd).wrapper_object().descendants()[:limit * 3]:
-                info = el.element_info
-                role = info.control_type or ""
-                if role not in _KEEP_ROLES:
+            root = Desktop(backend="uia").window(handle=hwnd).wrapper_object()
+            bounds = root.element_info.rectangle
+            for el in root.descendants()[:limit * 3]:
+                try:
+                    control = _visible_control(el, bounds)
+                except Exception:
+                    # A single stale element shouldn't discard every other control in the window.
                     continue
-                r = info.rectangle
-                if r.width() < 3 or r.height() < 3:
+                if control is None:
                     continue
-                val = ""
-                if role in ("Edit", "ComboBox", "Document"):
-                    try:
-                        val = str(el.iface_value.CurrentValue or "")
-                    except Exception:
-                        val = ""
-                found.append(Control(role, (info.name or "").strip(), val, r.left, r.top, r.right, r.bottom, bool(info.enabled)))
+                found.append(control)
                 if len(found) >= limit:
                     break
             box["c"] = found
@@ -664,11 +754,108 @@ def find_control(view: View, name: str, roles=None, min_score: float = 0.72) -> 
     return best
 
 
+def word_boxes(lines, label):
+    """All exact word spans, with physical positions. Never join distant columns or split numbers."""
+    hits = []
+    for line in lines:
+        for i, word in enumerate(line.words):
+            group = []
+            for current in line.words[i:i + len(label.split()) + 2]:
+                if group and current.l - group[-1].r > max(24, 2 * (current.b - current.t)):
+                    break
+                group.append(current)
+                text = " ".join(w.text for w in group)
+                k = targets.key(text)
+                if k == label:
+                    if current is word and len(line.words) > 1 and i + 1 < len(line.words):
+                        tail = line.words[i + 1]
+                        if (tail.l - current.r < 14 and re.fullmatch(r"[+\-−]|\d+", tail.text)):
+                            break
+                    hits.append(Control("ScreenText", text, "", min(w.l for w in group), min(w.t for w in group),
+                                        max(w.r for w in group), max(w.b for w in group)))
+                    break
+                if not label.startswith(k):
+                    break
+    return hits
+
+
+def text_targets(lines, description):
+    from dataclasses import replace
+    req = targets.parse(description)
+    candidates = word_boxes(lines, req.label)
+    if req.anchor and req.anchor != req.label:
+        candidates += word_boxes(lines, req.anchor)
+    return targets.match(replace(req, role=""), candidates, strict=True)
+
+
+def locate_checked(view: View, description: str, *, control_type="", allow_ocr=True):
+    """Return the target and an explicit stop reason when a fallback would risk a wrong click."""
+    req = targets.parse(description)
+    controls = [c for c in view.controls if (not view.width or not view.height or
+                view.left <= c.center[0] < view.left + view.width and view.top <= c.center[1] < view.top + view.height)]
+    eligible = [c for c in controls if targets.has_role(c, control_type)]
+    if not description.strip() and control_type.strip():
+        matches = [c for c in eligible if c.enabled]
+    else:
+        matches = targets.match(req, eligible, strict=True)
+    if len(matches) == 1:
+        c = matches[0]
+        return Found(*c.center, c.name, "uia", 1., c.rect), ""
+    if len(matches) > 1:
+        return None, "Several controls match. Specify a position or control type."
+    if any(targets.key(c.name) == req.label for c in controls):
+        return None, "The name is visible but no enabled control matches those details."
+    if not allow_ocr or not req.label:
+        return None, ""
+    words = text_targets(view.lines, description)
+    if len(words) == 1:
+        c = words[0]
+        for line in view.lines:
+            if not (line.l <= c.center[0] <= line.r and line.t <= c.center[1] <= line.b):
+                continue
+            # A single word inside a sentence or a longer command is insufficient for clicking.
+            adjacent = [w for w in line.words if w.r >= c.l - 14 and w.l <= c.r + 14]
+            if any((w.r <= c.l or w.l >= c.r) and targets.key(w.text) != req.label for w in adjacent):
+                return None, "I found this inside a longer phrase. Specify the full label."
+        if any(p.l <= c.center[0] <= p.r and p.t <= c.center[1] <= p.b and
+               (not p.enabled or p.role not in ("Text", "Document", "Edit") and p.name and
+                targets.key(p.name) != req.label) for p in controls):
+            return None, "The visible text and the control at that position disagree."
+        return Found(*c.center, c.name, "ocr", 1., c.rect), ""
+    if len(words) > 1:
+        return None, "That text appears more than once. Specify which copy."
+    if req.order or req.side or req.relation or targets.match(req, controls):
+        return None, "No unique target fits that description."
+    return None, ""
+
+
 def locate(view: View, description: str) -> Optional[Found]:
-    """Find an element by what it says: real controls first, then the visible text."""
-    q = re.sub(r"\b(the|a|an|button|icon|link|tab|option|menu|box|field)\b", " ", description, flags=re.I)
-    q = re.sub(r"\s+", " ", q).strip() or description
-    return find_control(view, q) or find_text(view, q) or find_control(view, description) or find_text(view, description)
+    return locate_checked(view, description)[0]
+
+
+def target_current(view, x, y):
+    """Check ownership and the pixels around the intended point immediately before dispatch."""
+    try:
+        import win32gui
+        from core import computer_observer as co
+        if is_locked() or view.image is None or not view.hwnd:
+            return False
+        live = co._get_window_info(view.hwnd)
+        if (not live or live.pid != view.pid or live.title != view.title or live.is_minimized
+                or not live.is_visible or not (live.rect[0] <= x < live.rect[2] and live.rect[1] <= y < live.rect[3])):
+            return False
+        hit = win32gui.WindowFromPoint((x, y))
+        if hit != view.hwnd and not win32gui.IsChild(view.hwnd, hit):
+            return False
+        l, t = max(view.left, x - 54), max(view.top, y - 17)
+        r, b = min(view.left + view.width, x + 54), min(view.top + view.height, y + 17)
+        if not (l <= x < r and t <= y < b):
+            return False
+        crop = view.image.crop((l - view.left, t - view.top, r - view.left, b - view.top))
+        current, left, top = grab((l, t, r, b))
+        return (left, top) == (l, t) and crop.size == current.size and crop.tobytes() == current.tobytes()
+    except Exception:
+        return False
 
 
 def find_search_field(view: View, *, include_address_bar: bool = False) -> Optional[Found]:

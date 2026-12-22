@@ -87,13 +87,20 @@ def load(path: Path, valid: Optional[Callable[[Any], bool]] = None, log: Callabl
         return None, "missing"
 
 
-def save(path: Path, data: Any, indent: int = 2, valid: Optional[Callable[[Any], bool]] = None) -> None:
+def save(path: Path, data: Any, indent: int = 2, valid: Optional[Callable[[Any], bool]] = None,
+         *, refresh_backup: bool = False) -> None:
     """Write atomically. The file being replaced becomes the backup if it is still good and the backup is stale."""
     path = Path(path)
     text = json.dumps(data, indent=indent, ensure_ascii=False)
     with _lock:
         path.parent.mkdir(parents=True, exist_ok=True)
-        if path.exists():
+        if refresh_backup:
+            # A deleted chat must not be resurrected during automatic recovery.
+            bak = backup_path(path)
+            staging = bak.with_name(bak.name + ".tmp")
+            staging.write_text(text, encoding="utf-8")
+            os.replace(staging, bak)
+        elif path.exists():
             bak = backup_path(path)
             try:
                 stale = not bak.exists() or time.time() - bak.stat().st_mtime >= BACKUP_EVERY_SECONDS

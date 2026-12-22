@@ -1,8 +1,10 @@
 import os
+import re
 import time
 import subprocess
 import platform
 import shutil
+from pathlib import Path
 
 try:
     import psutil
@@ -333,6 +335,77 @@ def _opened_msg(name: str, win) -> str:
             f"foreground, ready for the next step.")
 
 
+# "chrome", "chrome with rohan", "edge in Meera's profile", "chrome rohan profile", "chrome in incognito".
+# A bare second word ("chrome remote desktop") is an app name, not a profile, unless it ends in "profile".
+_BROWSER_PROFILE = re.compile(
+    r"^(?P<b>google\s+chrome|chrome|microsoft\s+edge|edge|brave)"
+    r"(?:\s+(?:with|in|as|using|on|for|from)\s+(?:the\s+|my\s+|an?\s+)?(?P<p>.+?)(?:'s)?(?:\s+(?:profile|account|id|window|mode|tab))?"
+    r"|\s+(?P<p2>.+?)(?:'s)?\s+(?:profile|account))?$", re.I)
+_PRIVATE = re.compile(r"^(?:incognito|private|inprivate|in\s*private|guest)$", re.I)
+
+
+def _site_result(res: dict, name: str) -> str:
+    if res["ok"]:
+        return res["summary"] + (f" {name} is a website here, so it opened in the browser." if name else "")
+    return res["summary"]
+
+
+def _open_browser(browser: str, profile: str, wait_for_window: bool, site="") -> str | None:
+    """Chrome / Edge / Brave started on a profile, so the "Who's using Chrome?" picker never blocks the next step.
+    None = this is not a browser request JARVIS handles itself (the normal launcher is used)."""
+    from core import app_index
+    key = "edge" if "edge" in browser.lower() else "brave" if "brave" in browser.lower() else "chrome"
+    from core import profiles
+    path = app_index.find_browser(key)
+    folder=""
+    buttons={}
+    label = {"chrome": "Google Chrome", "edge": "Microsoft Edge", "brave": "Brave"}[key]
+    if not path:
+        return f"Could not find {label}." if profile or site else None
+    if profile and _PRIVATE.match(profile):
+        flag = "--guest" if profile.lower() == "guest" else "--inprivate" if key == "edge" else "--incognito"
+        cmd = [path, flag]
+        profile = "guest" if flag == "--guest" else "private"
+    elif profile:
+        buttons=profiles.chooser(key)
+        folder = profiles.resolve(key,profile,list(buttons))
+        if not folder:
+            names = sorted({lbl for _f, lbl in app_index.browser_profiles(key)[0]})
+            listed = f" The profiles are: {', '.join(names)}." if names else ""
+            return f"[ASK_USER] I could not find one {label} profile called '{profile}'.{listed} Which one should I open?"
+        cmd = [path, f"--profile-directory={folder}"]
+    else:
+        cmd = app_index.browser_command(key, path)
+        folder=profiles.resolve(key,"")
+    if site:
+        cmd.append(site)
+    def launch():
+        if not site and folder in buttons:
+            buttons[folder].invoke()
+            return
+        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                         creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if not site and not _PRIVATE.match(profile) and profiles.existing(key,folder):
+        return f"Focused {label}"+(f" ({profile} profile)." if profile else ".")
+    try:
+        pending=profiles.reserve(path,folder or profile,site,launch)
+        if pending:
+            return pending
+    except OSError as e:
+        return f"Failed to open {label}: {e}"
+    who = f" ({profile} window)" if profile in ("private", "guest") else f" ({profile} profile)" if profile else ""
+    if not wait_for_window:
+        return f"Launch requested for {label}{who}."
+    win=_confirm_window(label, Path(path).stem, extra_queries=(Path(path).name,))
+    if folder and getattr(win,"hwnd",0) and not profiles.existing(key,folder):
+        return f"Unverified. Launch requested for {label}{who}. Check the profile icon before continuing."
+    if site:
+        return f"Unverified. Launch requested for YouTube in {label}{who}. Check the active tab."
+    if win is None or win=="unverified":
+        return f"Unverified. Launch requested for {label}{who}. Do not repeat while it starts."
+    return _opened_msg(f"{label}{who}", win)
+
+
 def _open_windows_smart(app_name: str, normalized: str, allow_web: bool = True, *, wait_for_window: bool = True) -> str:
     """Windows: look the app up in the installed-app index (Start Menu, Store apps, Chrome/Edge web apps,
     registry) and open THAT. Website only as an honest, announced fallback."""
@@ -343,10 +416,29 @@ def _open_windows_smart(app_name: str, normalized: str, allow_web: bool = True, 
         except (ImportError, OSError):
             # Some Windows installations omit an accessory. Try registered apps next.
             pass
-    from core import app_index
-    cands = app_index.INDEX.find(app_name, limit=4)
+    from core import app_index, sites
+    url = sites.direct_url(app_name)
+    if url and any(sc >= 95 for sc, _e in app_index.INDEX.find(app_name, limit=1, refresh_on_miss=False)):
+        url = ""                                  # "Paint.NET" is an installed app that only looks like an address
+    if url:                                       # "open github.com": an address, not an app
+        if not allow_web:
+            return f"'{app_name}' is a web address, not an installed app."
+        return _site_result(sites.open_page(url, wait=8.0 if wait_for_window else 0.0), "")
+    youtube = app_name.casefold().startswith("youtube in ")
+    bp = _BROWSER_PROFILE.match(app_name[11:].strip() if youtube else app_name.strip())
+    if bp:
+        handled = _open_browser(bp.group("b"), (bp.group("p") or bp.group("p2") or "").strip(), wait_for_window,
+                                "https://www.youtube.com/" if youtube else "")
+        if handled is not None:
+            return handled
+    site = sites.find(app_name) or sites.find(normalized)
+    cands = app_index.INDEX.find(app_name, limit=4, refresh_on_miss=site is None)
     if not cands and normalized.lower() != app_name.lower():
-        cands = app_index.INDEX.find(normalized, limit=4)
+        cands = app_index.INDEX.find(normalized, limit=4, refresh_on_miss=site is None)
+    if site is not None and allow_web and (not cands or cands[0][0] < 95):
+        # YouTube, Instagram, Gmail...: no app is installed under that name, and the site is what the user means.
+        # A loose match is not that app either: "x" scored 87 against XBOX, "google" 86 against Google Chrome.
+        return _site_result(sites.open_page(site.home, site=site, wait=8.0 if wait_for_window else 0.0), site.label)
     problems = []
     for sc, entry in cands[:2]:
         print(f"[open_app] index match: '{entry.name}' ({entry.kind}/{entry.source}{'/web-app' if entry.pwa else ''}) score={sc:.0f}")
@@ -371,8 +463,8 @@ def _open_windows_smart(app_name: str, normalized: str, allow_web: bool = True, 
         from memory import config_manager as _cfg
         ok, used = app_index.open_url(url, _cfg.get_preferred_browser())
         if ok:
-            return (f"{app_name} is not installed as an app on this PC, so I opened its website in {used}: {url}. "
-                    f"Tell the user it was opened in the browser because the app is not installed.")
+            return (f"Opened the {app_name} website in {used} ({url}), because no {app_name} app is installed on this PC. "
+                    f"Tell the user it opened in the browser.")
     similar = [e.name for _s, e in app_index.rank(app_name, app_index.INDEX.entries, limit=3, min_score=40)]
     hint = f" Similar installed apps: {', '.join(similar)}." if similar else ""
     extra = f" ({'; '.join(problems)})" if problems else ""
@@ -410,6 +502,10 @@ def open_app(
     wait_for_window: bool = True,
 ) -> str:
     app_name = (parameters or {}).get("app_name", "").strip()
+    if app_name.casefold().startswith("my ") and app_name.casefold().endswith(" folder"):
+        from core import places
+        if alias:=places.name(app_name):
+            return places.launch(alias)
 
     if not app_name:
         return "No application name provided."

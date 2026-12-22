@@ -64,6 +64,7 @@ pyasn1==0.6.5
 pyasn1_modules==0.4.2
 PyAutoGUI==0.9.54
 pycaw==20260927
+pycld2==0.42
 pycparser==3.12
 pydantic==2.14.2
 pydantic_core==2.50.2

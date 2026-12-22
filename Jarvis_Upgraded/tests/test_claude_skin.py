@@ -38,6 +38,28 @@ def test_claude_presets_are_offered_and_load(tmp_path):
     assert Preferences.load(path).preset == CLAUDE_PRESETS[1]
 
 
+def test_widget_destruction_releases_styles_without_retaining_the_cache():
+    import gc
+    import weakref
+    from PyQt6 import sip
+    from ultimate.claude_skin import _Saved
+
+    app = QApplication.instance() or QApplication([])
+    first, survivor = QWidget(), QWidget()
+    styles = _Saved()
+    styles.keep(first, "first")
+    styles.keep(survivor, "survivor")
+    sip.delete(first)
+    assert styles.items() == [(survivor, "survivor")]
+    old = weakref.ref(styles)
+    styles.clear()
+    del styles
+    gc.collect()
+    assert old() is None
+    sip.delete(survivor)
+    app.processEvents()
+
+
 def test_skin_switches_on_follows_new_widgets_and_restores_exactly(window):
     app = QApplication.instance()
     p = window._ultimate

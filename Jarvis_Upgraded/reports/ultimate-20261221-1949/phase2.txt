@@ -1,0 +1,3 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-by3ybf6v
+....................................................                   [100%]
+52 passed, 1 warning, 2 subtests passed in 17.64s

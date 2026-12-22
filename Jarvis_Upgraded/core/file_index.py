@@ -103,10 +103,25 @@ def parse_query(query: str, file_type: str = "") -> tuple[list[str], set[str]]:
     return tokens, exts
 
 
+def _locations():
+    from memory.config_manager import get_pref
+    folders = get_pref("desktop_folders",{}) or {}
+    return [p for p in folders.values() if isinstance(p,str) and os.path.isabs(p) and
+            not p.startswith(("\\\\","//")) and os.path.isdir(p)]
+
+
+def _whole_disk():
+    from memory.config_manager import get_pref
+    return get_pref("index_fixed_drives",False) is True
+
+
 def _roots() -> list[str]:
     home = os.path.expanduser("~")
     prio = [os.path.join(home, d) for d in ("Desktop", "Documents", "Downloads", "Pictures", "Videos", "Music", "OneDrive")]
     roots = [p for p in prio if os.path.isdir(p)]
+    roots.extend(_locations())
+    if not _whole_disk():
+        return list(dict.fromkeys(roots))
     if _WIN:
         try:
             import ctypes
@@ -222,7 +237,7 @@ class FileIndex:
         info = {"hits": [], "count": len(self._items), "state": self.state, "tokens": tokens, "exts": sorted(exts), "took": 0.0}
         if not tokens and not exts:
             return info
-        hits = self._everything(tokens, exts, kind, limit)
+        hits = self._everything(tokens, exts, kind, limit) if self._roots_override is None and _whole_disk() else []
         if not hits:
             hits = self._scan(tokens, exts, kind, under.lower().strip())
             hits += self._fresh(tokens, exts, kind, under.lower().strip(), {h.path.lower() for h in hits})
@@ -237,6 +252,7 @@ class FileIndex:
         out: list[Hit] = []
         home = os.path.expanduser("~")
         stack = [(os.path.join(home, d), 0) for d in ("Desktop", "Downloads", "Documents", "OneDrive")]
+        stack.extend((p,0) for p in _locations())
         seen = 0
         while stack and seen < 6000:
             cur, depth = stack.pop()

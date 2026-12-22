@@ -1,0 +1,19 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-yp58nic2
+FF                                                                       [100%]
+================================== FAILURES ===================================
+________ test_real_voice_route_uses_transcript_and_does_not_duplicate _________
+tests\test_personal_tasks.py:298: in test_real_voice_route_uses_transcript_and_does_not_duplicate
+    assert "2 of 2" in reply.response["result"]
+E   AssertionError: assert '2 of 2' in 'Opened Calculator'
+---------------------------- Captured stdout call -----------------------------
+[JARVIS] 🔧 open_app
+[JARVIS] Tool completed: open_app
+________________ test_local_research_waits_for_ollama_catalog _________________
+tests\test_personal_tasks.py:315: in test_local_research_waits_for_ollama_catalog
+    assert ready.call_count == 1
+E   AssertionError: assert 0 == 1
+E    +  where 0 = <Mock id='1884707881040'>.call_count
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_real_voice_route_uses_transcript_and_does_not_duplicate
+FAILED tests/test_personal_tasks.py::test_local_research_waits_for_ollama_catalog
+2 failed, 24 deselected in 1.52s

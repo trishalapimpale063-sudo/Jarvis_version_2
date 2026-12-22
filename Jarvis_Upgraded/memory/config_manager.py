@@ -204,7 +204,11 @@ PROVIDER_KEY_FIELDS = {
     "deepseek": "deepseek_api_key",
     "openai":   "openai_api_key",
     "anthropic": "anthropic_api_key",        # Claude through the Anthropic API (console.anthropic.com), not a Claude.ai login
+    "nvidia":   "nvidia_api_key",            # NVIDIA API catalog (build.nvidia.com): Nemotron 3 Ultra, key starts "nvapi-"
+    "kimi":     "kimi_api_key",              # Kimi K3.1 Pro: a Moonshot key (platform.moonshot.ai) or an NVIDIA "nvapi-" key
 }
+# Environment variables also read for a provider, after <PROVIDER>_API_KEY.
+_ENV_ALIASES = {"kimi": ("MOONSHOT_API_KEY",)}
 _PLACEHOLDER_PREFIXES = ("PASTE", "YOUR", "<", "XXX", "ENTER", "INSERT")
 
 
@@ -217,13 +221,18 @@ def clean_key(raw) -> str:
 
 
 def get_api_key(provider: str) -> str:
-    """Key for 'gemini' | 'deepseek' | 'openai'. Config file first, then the usual env var."""
+    """Key for 'gemini' | 'deepseek' | 'openai' | 'anthropic' | 'nvidia' | 'kimi'. Config file first, then the usual env var."""
     field = PROVIDER_KEY_FIELDS.get((provider or "").lower())
     if not field:
         return ""
+    if provider.lower() in (get_pref("desktop_providers", {}) or {}).get("vault", []):
+        from integrations.credential_vault import CredentialVault
+        return clean_key(CredentialVault().get("ai-"+provider.lower()).get("key"))
     k = clean_key(load_api_keys().get(field))
-    if not k:
-        k = clean_key(os.environ.get(f"{provider.upper()}_API_KEY"))
+    for name in (f"{provider.upper()}_API_KEY",) + _ENV_ALIASES.get(provider.lower(), ()):
+        if k:
+            break
+        k = clean_key(os.environ.get(name))
     return k
 
 
@@ -239,11 +248,13 @@ def mask_key(key: str) -> str:
 
 
 def save_provider_keys(gemini: str | None = None, deepseek: str | None = None,
-                       openai: str | None = None, clear: tuple = (), anthropic: str | None = None) -> None:
+                       openai: str | None = None, clear: tuple = (), anthropic: str | None = None,
+                       nvidia: str | None = None, kimi: str | None = None) -> None:
     """Merge keys into the config. A blank/None value KEEPS the stored key, so re-opening the
     setup screen and pressing save can never wipe a key. Pass names in `clear` to remove one."""
     fields: dict = {}
-    for prov, val in (("gemini", gemini), ("deepseek", deepseek), ("openai", openai), ("anthropic", anthropic)):
+    for prov, val in (("gemini", gemini), ("deepseek", deepseek), ("openai", openai), ("anthropic", anthropic),
+                      ("nvidia", nvidia), ("kimi", kimi)):
         v = clean_key(val)
         if v:
             fields[PROVIDER_KEY_FIELDS[prov]] = v

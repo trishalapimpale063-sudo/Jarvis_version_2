@@ -1,0 +1,20 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-dknmkftu
+F.F..................................................................... [ 27%]
+........................................................................ [ 54%]
+........................................................................ [ 82%]
+...............................................                          [100%]
+================================== FAILURES ===================================
+E   AssertionError: assert ('custom::llama3.2:3b' == 'custom::qwen2.5:7b'
+      
+      - custom::qwen2.5:7b
+      + custom::llama3.2:3b)
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-dknmkftu\tests\test_local_ai_chat.py:75: AssertionError: assert ('custom::llama3.2:3b' == 'custom::qwen2.5:7b'
+E   AssertionError: assert ('local' == 'local'
+      
+        local and 'local answer from qwen2.5:7b' in 'local answer from llama3.2:3b')
+     +  where 'local answer from llama3.2:3b' = LLMResult(text='local answer from llama3.2:3b', tool_calls=[], provider='local', model='custom::llama3.2:3b', reasoning='', replay=None).text
+D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-dknmkftu\tests\test_local_ai_chat.py:88: AssertionError: assert ('local' == 'local'
+=========================== short test summary info ===========================
+FAILED tests/test_local_ai_chat.py::test_discovery_ranks_chat_models_and_skips_embeddings
+FAILED tests/test_local_ai_chat.py::test_local_only_mode_answers_with_the_local_model
+2 failed, 261 passed, 1 warning in 40.47s

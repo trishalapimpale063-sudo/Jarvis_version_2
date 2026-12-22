@@ -13,6 +13,51 @@ from __future__ import annotations
 import re
 
 _PRE = r"^(?:(?:hey|ok|okay)\s+)?(?:jarvis[,.\s]+)?(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?"
+# The LLM Council (core/council.py, ADR-013) only when it is clearly meant: "ask the LLM (or AI) council …",
+# "ask the quick council …", or "ask the council: …" with a colon. "Ask the council for planning permission",
+# "ask my council about the bins" and "council-tax" are local government, not this.
+_COUNCIL = re.compile(
+    _PRE + r"(?:ask|consult|convene)\s+(?:the\s+|an?\s+)?"
+    r"(?:(?P<quick>quick\s+)?(?:llm|ai|model)\s+council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
+    r"|(?P<quick2>quick\s+)council\b(?!-)(?:\s*[:,;]\s*|\s+(?:about|on)\s+|\s+)"
+    r"|council\s*:\s*)(?P<q>\S.*)$", re.I | re.S)
+# A tag before the prompt (17 Dec 2026): "#council …", "@council …", "/council …", "/llm-council …", "[council] …",
+# and "LLM council: …" / "AI council - …" at the very start.
+_COUNCIL_TAG = re.compile(
+    r"^\s*(?:[#@/]\s*(?:(?P<quick>quick)[-_ ]?)?(?:llm[-_ ]?|ai[-_ ]?)?council\b(?!-)"
+    r"|\[\s*(?:(?P<quick2>quick)\s+)?(?:llm\s+|ai\s+)?council\s*\]"
+    r"|(?:llm|ai)\s+council\s*[:,;-])[\s:,;-]*(?P<q>\S.*)$", re.I | re.S)
+# "Make LLM council …", "make an AI council on …", "start the LLM council: …", "run a quick LLM council about …".
+_COUNCIL_MAKE = re.compile(
+    _PRE + r"(?:make|start|run|create|form|hold|call|convene|open)\s+(?:an?\s+|the\s+|my\s+)?(?:(?P<quick>quick)\s+)?"
+    r"(?:llm|ai|model)s?\s+council\b(?!-)(?:\s+(?:on|about|for|over)\b)?[\s:,;-]*(?P<q>\S.*)$", re.I | re.S)
+
+
+def council_match(text: str):
+    """("llm_council", args) when the text asks the LLM Council, with the question exactly as typed (line breaks and
+    indentation kept); otherwise None."""
+    text = (text or "").strip()
+    match = _COUNCIL_TAG.match(text) or _COUNCIL_MAKE.match(text) or _COUNCIL.match(text)
+    if not match:
+        return None
+    question = match.group("q").strip()
+    if len(question.split()) < 2 and "?" not in question:        # "ask the council about" is not a question
+        return None
+    args = {"question": question}
+    if match.groupdict().get("quick") or match.groupdict().get("quick2"):
+        args["quick"] = True
+    return "llm_council", args
+
+
+def freefall_match(text: str):
+    """("freefall", args) for a Freefall control phrase; otherwise None."""
+    from core.freefall_agent import command
+    found = command(text)
+    if not found:
+        return None
+    return "freefall", {"action": found[0]}
+
+
 _FILLER_TAIL = re.compile(r"\s+(?:song|songs|music|track|video|videos)$", re.I)
 
 _WHERE = {"chrome": "chrome", "google chrome": "chrome", "edge": "edge", "microsoft edge": "edge",
@@ -125,6 +170,7 @@ _NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "
 _DUR = r"(?P<n>\d+(?:\.\d+)?|an?|one|two|three|four|five|ten|fifteen|twenty|thirty|forty\s+five|half\s+an)\s*(?P<u>seconds?|secs?|minutes?|mins?|hours?|hrs?|h|m)"
 _REMIND_IN = re.compile(_PRE + r"remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)\s+in\s+" + _DUR + r"[.!]?$", re.I)
 _REMIND_IN2 = re.compile(_PRE + r"(?:in\s+" + _DUR + r"\s*,?\s+)remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)[.!]?$", re.I)
+_REMIND_IN3 = re.compile(_PRE + r"remind\s+me\s+in\s+" + _DUR + r"\s+(?:to|about|that)\s+(?P<msg>.+?)[.!]?$", re.I)
 _CLOCK = r"(?P<h>\d{1,2})(?:[:.](?P<mi>\d{2}))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?"
 _REMIND_AT = re.compile(_PRE + r"remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)\s+at\s+" + _CLOCK + r"(?P<tom>\s+tomorrow)?[.!]?$", re.I)
 _TIMER = re.compile(_PRE + r"(?:set\s+(?:a\s+|an\s+)?)?(?:timer|countdown)\s+(?:for\s+)?" + _DUR + r"[.!]?$", re.I)
@@ -268,7 +314,7 @@ def _route_more(t: str):
         if m and _clean(m.group("q")):
             return "web_search", {"query": _clean(m.group("q"))}
 
-    for rx in (_REMIND_IN, _REMIND_IN2):
+    for rx in (_REMIND_IN, _REMIND_IN2, _REMIND_IN3):
         m = rx.match(t)
         if m:
             secs = _seconds(m.group("n"), m.group("u"))
@@ -465,6 +511,8 @@ def _skills_active() -> bool:
 
 def _route_skills(t: str):
     """Teach Mode and skill library commands. Checked before everything else, so 'start teach mode' never opens an app."""
+    if re.fullmatch(r"(?:jarvis[, ]+)?let me teach you something[.?!]?",t,re.I):
+        return "desktop_skill",{"action":"teach_start"}
     for rx, action in _SKILL_CMDS:
         m = rx.match(t)
         if m:
@@ -518,8 +566,69 @@ def _route_learned(t: str):
     return "desktop_skill", args
 
 
+_SEARCH_SITE_FOR = re.compile(_PRE + r"search\s+(?:on\s+|in\s+)?(?:the\s+)?(?P<site>[\w.]+(?:\s+[\w.]+)?)\s+for\s+(?P<q>.+?)[.!?]*$", re.I)
+_GO_TO = re.compile(_PRE + r"(?:go\s+to|visit|navigate\s+to|take\s+me\s+to)\s+(?:the\s+)?(?P<w>[\w.:/ -]+?)[.!?]*$", re.I)
+_OPEN_BROWSER_AS = re.compile(_PRE + r"(?:open|launch|start)\s+(?P<b>(?:google\s+)?chrome|(?:microsoft\s+)?edge|brave)\s+"
+                              r"(?P<rest>(?:with|in|as|using|on|for|from)\s+.+?|.+?\s+(?:profile|account))[.!?]*$", re.I)
+
+
+def _route_web(t: str):
+    """Websites by name or address (core/sites.py), and a browser on a named profile. No model needed."""
+    from core import sites
+    # Keep the name intact for a simple podcast lookup. Explicit sites, file
+    # searches and multi-action requests keep their own routes.
+    from core.speech_names import podcast
+    if (re.match(_PRE+r"search\s+for\s+",t,re.I) and (request:=podcast(t))
+            and not request["tail"].strip(" .?!")):
+        query=_clean(t[request.start("name"):].rstrip(".?!"))
+        if query:
+            return "ui_task", {"goal":f"search for '{query}'","app":"Google"}
+    m = _SEARCH_SITE_FOR.match(t)                 # "search flipkart for running shoes"
+    if m:
+        site, q = sites.find(m.group("site")), _clean(m.group("q"))
+        if site is not None and site.search and q:
+            return "ui_task", {"goal": f"search for '{q}'", "app": site.label}
+    m = _GO_TO.match(t)                           # "go to github.com", "visit amazon"
+    if m:
+        w = _clean(m.group("w"))
+        if sites.direct_url(w) or sites.find(w):
+            return "open_app", {"app_name": w}
+    m = _OPEN_BROWSER_AS.match(t)                 # "open chrome with rohan profile", "open edge in incognito"
+    if m:
+        return "open_app", {"app_name": f"{_clean(m.group('b'))} {_clean(m.group('rest'))}"}
+    return None
+
+
 def route(text: str):
+    if text.casefold().startswith("open my ") and " folder" in text.casefold():
+        from core.places import name
+        if name(text[5:]):
+            return "open_app",{"app_name":text[5:].strip(" .!?")}
+    if "profile" in text.casefold():
+        from core.profiles import requested
+        profile=requested(text)
+        if profile:
+            return profile
+    notes=re.fullmatch(r"find my ([\w .-]{1,80} notes)[?.!]?",text.strip(),re.I)
+    if notes:
+        return "search_files", {"query":notes[1]}
+    council = council_match(text)                # before the length limit: a council question may be long
+    if council:
+        return council
+    freefall = freefall_match(text)              # before "start <app>": Freefall is not an app to launch
+    if freefall:
+        return freefall
+    from core import silent
+    quiet = silent.command(text)                 # "please be silent and work as I say" / "you can talk again"
+    if quiet is not None and len(text) <= 120:
+        return "silent_mode", {"action": "on" if quiet else "off", "source": "chat"}
     t = _norm(text)
+    from core.work_queue import research_topic, has_extra_action
+    topic = research_topic(t)
+    if topic:
+        return "web_search", {"query": topic, "mode": "research"}
+    if has_extra_action(t):
+        return None
     if not t or len(t) > 300:
         return None
     skill = _route_skills(t)
@@ -567,6 +676,10 @@ def route(text: str):
             elif kind in _KIND_EXT:
                 args["file_type"] = _KIND_EXT[kind]
             return "search_files", args
+
+    web = _route_web(t)
+    if web:
+        return web
 
     m = _OPEN.match(t)
     if m:

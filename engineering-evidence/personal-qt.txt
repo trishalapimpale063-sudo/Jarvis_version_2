@@ -1,0 +1,66 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-or6zkeez
+============================= test session starts =============================
+platform win32 -- Python 3.13.14, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\Asus\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-or6zkeez
+plugins: anyio-4.16.0
+collecting ... collected 39 items
+
+tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_orb_chat.py::test_send_transition_stream_and_new_chat PASSED
+tests/test_orb_chat.py::test_preset_switch_and_still_mode PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Astra] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[Blue Sky] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0c86\u0cb6\u0cbe] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[\u0905\u0928\u092f\u093e] PASSED
+tests/test_orb_chat.py::test_addressed_identity_is_local[A.I.] PASSED
+tests/test_personal_tasks.py::test_full_research_request[query0-XYZ thing] PASSED
+tests/test_personal_tasks.py::test_full_research_request[Search Google for solar panels then visit three websites and summarize the findings-solar panels] PASSED
+tests/test_personal_tasks.py::test_full_research_request[Search for Mars on Google and give me a summary from different websites-Mars] PASSED
+tests/test_personal_tasks.py::test_full_research_request[Look up how clouds form online and get information from multiple sites-how clouds form] PASSED
+tests/test_personal_tasks.py::test_full_research_request[Research solar energy across several websites-solar energy] PASSED
+tests/test_personal_tasks.py::test_normal_command_unchanged PASSED
+tests/test_personal_tasks.py::test_order_and_failure [Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_multiple_actions_and_research [Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_retry_after_offline_only_repeats_research [Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_private_and_quoted_tasks [Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_front_apps_pause_forget_and_persistence PASSED
+tests/test_personal_tasks.py::test_page_content_instead_of_snippets PASSED
+tests/test_personal_tasks.py::test_discards_unsuitable_pages_and_links PASSED
+tests/test_personal_tasks.py::test_explanation_rejects_ads_and_uses_technical_sentence PASSED
+tests/test_personal_tasks.py::test_discovery_complements_missing_search_results PASSED
+tests/test_personal_tasks.py::test_research_cancellation_and_local_mode PASSED
+tests/test_personal_tasks.py::test_learning_and_local_shortcut [Brain] local command or quick answer
+[Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_control_panel_keeps_totals_local PASSED
+tests/test_personal_tasks.py::test_allowed_web_addresses_are_checked_again PASSED
+tests/test_personal_tasks.py::test_voice_keeps_original_public_topic_and_stop PASSED
+tests/test_personal_tasks.py::test_local_summary_cannot_add_numbers_orders_or_references PASSED
+tests/test_personal_tasks.py::test_shorthand_app_names_and_distinct_topics [Brain] local command or quick answer
+[Brain] local command or quick answer
+[Brain] local command or quick answer
+[Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_repeated_research_commands_keep_separate_topics PASSED
+tests/test_personal_tasks.py::test_freefall_uses_real_local_task_store PASSED
+tests/test_personal_tasks.py::test_real_voice_route_uses_transcript_and_does_not_duplicate [JARVIS] 🔧 open_app
+[JARVIS] 🔧 web_search
+PASSED
+tests/test_personal_tasks.py::test_local_research_waits_for_ollama_catalog PASSED
+tests/test_personal_tasks.py::test_chat_source_opens_only_reviewed_https_links PASSED
+tests/test_personal_tasks.py::test_multi_task_cannot_become_a_search_string PASSED
+tests/test_personal_tasks.py::test_preference_disambiguates_only_a_real_favorite PASSED
+tests/test_personal_tasks.py::test_real_bus_forwards_local_progress [Brain] local command or quick answer
+PASSED
+tests/test_personal_tasks.py::test_voice_batch_can_be_dispatched_by_planner PASSED
+
+======================== 39 passed, 1 warning in 2.91s ========================

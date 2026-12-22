@@ -37,6 +37,7 @@ DEFAULT_VALUE = ""
 _cache: dict[str, list[str]] | None = None
 _cache_lock = threading.Lock()
 _input_muted = lambda: False
+_passive_input = False
 
 # Which host API each direction settled on, so resolve() opens the same endpoint
 # the picker listed. Filled in by _query().
@@ -122,7 +123,7 @@ def _transport_works(idx: int, kind: str, api_key) -> bool:
 
     Probed once per API per direction and cached. Output writes silence, so the
     probe is inaudible; input reads and discards."""
-    if kind == "input" and _input_muted():
+    if kind == "input" and (_passive_input or _input_muted()):
         return False
     if api_key in _probe_results:
         return _probe_results[api_key]
@@ -203,13 +204,14 @@ def _display_name(name: str, devices) -> str:
 _RATES = {"input": 16000, "output": 24000}
 
 
-def configure(input_rate: int, output_rate: int, *, input_muted=lambda: False) -> None:
+def configure(input_rate: int, output_rate: int, *, input_muted=lambda: False, passive_input=False) -> None:
     """Tell this module the sample rates the audio streams will use, so the
     picker can rule out devices that cannot be opened at them.
 
     Drops any cached list: which devices are usable depends on the rate, so a
     list built under the old rates would be stale."""
-    global _cache, _input_muted
+    global _cache, _input_muted, _passive_input
+    _passive_input = passive_input
     _input_muted = input_muted
     _RATES["input"]  = int(input_rate)
     _RATES["output"] = int(output_rate)
@@ -230,7 +232,7 @@ def _usable(idx: int, kind: str) -> bool:
         import sounddevice as sd
         rate = _RATES.get(kind, 16000)
         if kind == "input":
-            if _input_muted():
+            if _passive_input or _input_muted():
                 return False
             st = sd.InputStream(samplerate=rate, channels=1, dtype="int16",
                                 blocksize=1024, device=idx,
@@ -260,6 +262,17 @@ _PSEUDO_DEVICES = (
     "surround",            # ALSA channel-layout permutations of one card
     "samplerate", "speexrate", "upmix", "vdownmix", "null",
 )
+
+
+def command_input(name):
+    """Choose the requested microphone without opening every device for a short recording."""
+    if not name:
+        return None
+    import sounddevice as sd
+    apis = sd.query_hostapis()
+    matches = [(i,apis[d["hostapi"]]["name"].lower()) for i,d in enumerate(sd.query_devices())
+               if d["max_input_channels"] and d["name"].strip()==name]
+    return next((i for api in ("directsound","mme","") for i,a in matches if api in a),None)
 
 
 def _is_pseudo(name: str) -> bool:
@@ -299,7 +312,7 @@ def _query() -> dict[str, list[str]]:
                     api = apis[dev["hostapi"]].lower() if dev.get("hostapi", -1) < len(apis) else ""
                     if api_filter not in api:
                         continue
-                if not _usable(idx, kind):
+                if not (kind=="input" and _passive_input) and not _usable(idx, kind):
                     continue
                 seen.add(name)
                 found.append((idx, name))
@@ -315,7 +328,7 @@ def _query() -> dict[str, list[str]]:
                 if not found:
                     continue
                 # One probe per API per direction, cached, on this thread.
-                if not _transport_works(found[0][0], kind, (api_filter, kind)):
+                if not (kind=="input" and _passive_input) and not _transport_works(found[0][0], kind, (api_filter, kind)):
                     continue
                 _chosen_api[kind] = api_filter
                 out[kind] = [_display_name(n, devices) for _i, n in found]

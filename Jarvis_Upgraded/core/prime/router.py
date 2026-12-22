@@ -22,21 +22,29 @@ PATTERNS = {agent: re.compile(pattern, re.I) for agent, pattern in {
     "forge": r"\b(debug(?:ging)?|traceback|exception|(?:python|programming) recursion|code review|refactor|bug in|software architecture|review (?:my |this )?code)\b",
     "oracle": r"\b(research|fact.check|verify (?:this|the) claim|find sources|literature review|scientific papers)\b",
     "nexus": r"\b(trade.offs?|critical review|compare .*strategies|challenge .*assumptions|second opinion|best approach|conflicting findings|decision matrix)\b",
-    "athena": r"\b(hyperconjugation|rotational motion|angular (?:velocity|momentum)|derive|ellipse|calculus|quadratic|derivative|photosynthesis|chemistry|newton.s laws?|physics|stoichiometry)\b",
+    "athena": r"\b(hyperconjugation|rotational motion|angular (?:velocity|momentum)|derive(?=.{0,60}\b(?:formula|equation|expression|identity|law|theorem|energy|velocity|acceleration|momentum|integral|series|function)s?\b)|derivations?|ellipse|calculus|quadratic|derivative|photosynthesis|chemistry|newton.s laws?|physics|stoichiometry)\b",
     "quantum": r"\b(csv|dataset|data science|model (?:evaluation|drift)|benchmark models|statistical (?:test|analysis)|data quality|correlation)\b",
     "muse": r"\b(wireframe|user interface|visual identity|design system|color palette|brand identity|design .*?(?:website|interface|dashboard)|ui/ux)\b",
-    "sentinel": r"\b(authentication|authorization|permission[s]?|privacy|security audit|security review|defensive security)\b",
-    "chronos": r"\b(milestones?|workflow|project roadmap|(?:exam|study) revision|revision (?:plan|schedule)|plan (?:the )?development|project schedule|coordinate .*project)\b",
+    # single everyday words ("permission from my manager", "my roommate's privacy") are not security work
+    "sentinel": r"\b(authentication|authorization|security audit|security review|defensive security|data privacy|privacy (?:review|audit|polic(?:y|ies)|risks?|impact|settings|leaks?)|permission (?:review|model|checks?)|(?:app|application|admin|user|file|folder|database|api|android|role) permissions?|permissions? (?:in|of|for|on) (?:my|our|the|this) (?:app|application|system|server|database|api|code|website|repo(?:sitory)?|project))\b",
+    "chronos": r"\b(milestones?|workflow (?:plans?|design|automation|steps|diagrams?)|(?:plan|design|map|organi[sz]e|optimi[sz]e|automate|create|build|set up) (?:a |an |the |my |our |this )?(?:\w+ )?workflows?|project roadmap|(?:exam|study) revision|revision (?:plan|schedule)|plan (?:the )?development|project schedule|coordinate .*project)\b",
 }.items()}
 EXPLICIT = re.compile(r"^(?:@|(?:ask|talk to)\s+)?(" + "|".join(VERSIONS) + r")\b(?:\s*[:,]\s*|\s+|$)(.*)$", re.I | re.S)
 ACTION = re.compile(r"^(?:please\s+)?(?:open|launch|send|delete|move|rename|purchase|buy|install|download|run|execute|email|turn|mute|play|schedule|remind me|show my|save|remember)\b", re.I)
 PREFIX = re.compile(r"^(?:(?:hey|ok)\s+)?jarvis\s*[,!:]\s*", re.I)
 REQUEST_PREFIX = re.compile(r"^(?:please\s+)?(?:(?:can|could|would|will)\s+you\s+)?(?:please\s+)?", re.I)
 NON_EXECUTION = re.compile(r"\b(?:do\s+not|don['’]t|never|not\s+yet|instead\s+of)\b", re.I)
+HOLD_BUILD = re.compile(r"\b(?:do\s+not|don['’]t|never|not\s+yet)\s+(?:\w+\s+){0,2}(?:build|create|implement|develop|make)\b", re.I)
 BUILD_UI = re.compile(r"\b(?:build|create|implement|develop|make)\b.{0,80}\b(?:ui|user interface|front.?end|web(?:site|page)|dashboard|web app|interface prototype)\b", re.I)
 HEAVY = re.compile(r"^heavy(?: mode)?\s*[:,]|\b(?:comprehensive|multi.stage|deep research|full report|detailed report|audit (?:the|my|this) (?:repository|codebase)|question bank|feasibility report)\b", re.I)
 PROJECT_LIST = {"what tasks are running","list tasks","list projects","show projects","what projects are running"}
 RUN_ANALYSIS = re.compile(r"^run (?:an? )?(?:statistical analysis|data analysis)\b", re.I)
+
+
+def chosen(text):
+    """The owner picked the specialist ("ask athena …", "@forge …", also after "Jarvis,") or asked to run an analysis."""
+    q = PREFIX.sub("", text.strip())
+    return bool(EXPLICIT.match(q.rstrip(".!?")) or RUN_ANALYSIS.match(q))
 
 
 def wants_ui(text):
@@ -87,6 +95,12 @@ EXAMPLES = {
 }
 
 
+# Similarity needed before an unmatched request goes to a specialist, and the lead the best one needs over the next.
+# Measured with tools/routing_eval.py on tests/fixtures/routing/ (routing_dev.json for tuning, routing_holdout.json held out).
+THRESHOLD = .47
+MARGIN = .12
+
+
 @lru_cache(maxsize=1)
 def _vectors():
     examples = [(agent, set(example.split())) for agent, rows in EXAMPLES.items() for example in rows]
@@ -108,8 +122,8 @@ def closest(query):
                 sum(weights[w] for w in tokens) * sum(weights[w] for w in row))
             scores[agent] = max(scores.get(agent, 0), score)
     best = sorted(scores, key=scores.get, reverse=True)
-    return best[:1] if best and scores[best[0]] >= .47 and (
-        len(best) == 1 or scores[best[0]] - scores[best[1]] >= .12) else []
+    return best[:1] if best and scores[best[0]] >= THRESHOLD and (
+        len(best) == 1 or scores[best[0]] - scores[best[1]] >= MARGIN) else []
 
 
 def classify(text, *, desktop_checked=False):
@@ -133,6 +147,8 @@ def classify(text, *, desktop_checked=False):
     if ACTION.search(q) or (not desktop_checked and desktop_route(q)):
         return Route("B")
     hits = [name for name, pat in PATTERNS.items() if pat.search(q)] or closest(q)
+    if HOLD_BUILD.search(q) and BUILD_UI.search(q):
+        hits = [h for h in hits if h != "muse"]      # "don't create the user interface yet" is not a design request
     if "titan" in hits and re.search(r"\b(?:feasib\w*|opportunity|commercial (?:product|viability)|evaluate my ai business idea)\b", q, re.I):
         hits = ["titan", "atlas", "oracle", *[a for a in hits if a not in ("titan", "atlas", "oracle")]]
     if not hits:

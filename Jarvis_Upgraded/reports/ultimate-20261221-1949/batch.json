@@ -1,0 +1,671 @@
+{
+  "forge": [
+    {
+      "ms": 1339.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Recorded 131 observations. 0 displayed private symbols have no identified reference."
+    },
+    {
+      "ms": 1353.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Recorded 131 observations. 0 displayed private symbols have no identified reference."
+    },
+    {
+      "ms": 1060.0,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Recorded 131 observations. 0 displayed private symbols have no identified reference."
+    },
+    {
+      "ms": 1416.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Recorded 131 observations. 0 displayed private symbols have no identified reference."
+    }
+  ],
+  "atlas": [
+    {
+      "ms": 1453.6,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Revenue measures sales before expenses. Net profit is the income left after all expenses for the per"
+    },
+    {
+      "ms": 1500.2,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Revenue measures sales before expenses. Net profit is the income left after all expenses for the per"
+    },
+    {
+      "ms": 1281.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Revenue measures sales before expenses. Net profit is the income left after all expenses for the per"
+    },
+    {
+      "ms": 1646.0,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Revenue measures sales before expenses. Net profit is the income left after all expenses for the per"
+    }
+  ],
+  "titan": [
+    {
+      "ms": 1516.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "gross margin = 40%."
+    },
+    {
+      "ms": 1671.1,
+      "status": "completed",
+      "evidence": true,
+      "summary": "gross margin = 40%."
+    },
+    {
+      "ms": 1248.2,
+      "status": "completed",
+      "evidence": true,
+      "summary": "gross margin = 40%."
+    },
+    {
+      "ms": 1764.2,
+      "status": "completed",
+      "evidence": true,
+      "summary": "gross margin = 40%."
+    }
+  ],
+  "simulated_frames": 25,
+  "oracle": [
+    {
+      "ms": 1335.1,
+      "status": "completed",
+      "evidence": true,
+      "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 27) [s-a1301dbd3f5"
+    },
+    {
+      "ms": 1305.5,
+      "status": "completed",
+      "evidence": true,
+      "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 27) [s-a1301dbd3f5"
+    },
+    {
+      "ms": 1054.6,
+      "status": "completed",
+      "evidence": true,
+      "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 27) [s-a1301dbd3f5"
+    },
+    {
+      "ms": 1458.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "[Source claim, full_text] Orchid supports offline caching and daily backup. (line 27) [s-a1301dbd3f5"
+    }
+  ],
+  "nexus": [
+    {
+      "ms": 1585.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Objective: Compare two software architectures for an offline education app with 1000 learners, two d"
+    },
+    {
+      "ms": 1513.6,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Objective: Compare two software architectures for an offline education app with 2000 learners, two d"
+    },
+    {
+      "ms": 1435.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Objective: Compare two software architectures for an offline education app with 3000 learners, two d"
+    },
+    {
+      "ms": 1771.8,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Objective: Compare two software architectures for an offline education app with 4000 learners, two d"
+    }
+  ],
+  "athena": [
+    {
+      "ms": 1600.1,
+      "status": "completed",
+      "evidence": true,
+      "summary": "110 kg*m^2/s"
+    },
+    {
+      "ms": 1410.6,
+      "status": "completed",
+      "evidence": true,
+      "summary": "132 kg*m^2/s"
+    },
+    {
+      "ms": 1421.0,
+      "status": "completed",
+      "evidence": true,
+      "summary": "156 kg*m^2/s"
+    },
+    {
+      "ms": 1529.5,
+      "status": "completed",
+      "evidence": true,
+      "summary": "182 kg*m^2/s"
+    }
+  ],
+  "sentinel": [
+    {
+      "ms": 1341.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks."
+    },
+    {
+      "ms": 1044.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks."
+    },
+    {
+      "ms": 1151.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks."
+    },
+    {
+      "ms": 1374.6,
+      "status": "completed",
+      "evidence": true,
+      "summary": "android assessment completed. 1 evidence files reviewed, 0 findings, 0 failed checks."
+    }
+  ],
+  "muse": [
+    {
+      "ms": 1494.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Prepared website design package."
+    },
+    {
+      "ms": 1289.9,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Prepared website design package."
+    },
+    {
+      "ms": 1286.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Prepared website design package."
+    },
+    {
+      "ms": 1626.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Prepared website design package."
+    }
+  ],
+  "chronos": [
+    {
+      "ms": 1529.3,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Project proposal prepared."
+    },
+    {
+      "ms": 994.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Project proposal prepared."
+    },
+    {
+      "ms": 1517.5,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Project proposal prepared."
+    },
+    {
+      "ms": 1032.7,
+      "status": "completed",
+      "evidence": true,
+      "summary": "Project proposal prepared."
+    }
+  ],
+  "quantum": [
+    {
+      "ms": 6679.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "'units': mean 14.9802, median 15, SD 8.94994 (n = 5000). Strongest association: 'day' and 'units' (r"
+    },
+    {
+      "ms": 6000.4,
+      "status": "completed",
+      "evidence": true,
+      "summary": "'units': mean 14.9802, median 15, SD 8.94994 (n = 5000). Strongest association: 'day' and 'units' (r"
+    },
+    {
+      "ms": 7057.1,
+      "status": "completed",
+      "evidence": true,
+      "summary": "'units': mean 14.9802, median 15, SD 8.94994 (n = 5000). Strongest association: 'day' and 'units' (r"
+    },
+    {
+      "ms": 6799.5,
+      "status": "completed",
+      "evidence": true,
+      "summary": "'units': mean 14.9802, median 15, SD 8.94994 (n = 5000). Strongest association: 'day' and 'units' (r"
+    }
+  ],
+  "samples": [
+    [
+      1.6857142857142857,
+      49.3125,
+      24,
+      8,
+      133.16796875
+    ],
+    [
+      0.0,
+      50.04296875,
+      24,
+      8,
+      163.03515625
+    ],
+    [
+      0.7000000000000001,
+      49.9296875,
+      24,
+      8,
+      140.2734375
+    ],
+    [
+      1.1500000000000001,
+      51.0234375,
+      24,
+      8,
+      149.796875
+    ],
+    [
+      0.7071428571428572,
+      49.3515625,
+      24,
+      8,
+      166.60546875
+    ],
+    [
+      1.8357142857142856,
+      51.19921875,
+      24,
+      8,
+      150.9921875
+    ],
+    [
+      2.107142857142857,
+      52.08203125,
+      24,
+      8,
+      126.52734375
+    ],
+    [
+      0.2285714285714286,
+      49.98828125,
+      24,
+      8,
+      161.26953125
+    ],
+    [
+      0.6857142857142857,
+      50.6015625,
+      24,
+      8,
+      180.10546875
+    ],
+    [
+      1.6071428571428572,
+      51.109375,
+      24,
+      9,
+      174.0078125
+    ],
+    [
+      0.2285714285714286,
+      50.078125,
+      24,
+      9,
+      220.71875
+    ],
+    [
+      4.957142857142857,
+      62.70703125,
+      24,
+      3,
+      110.33984375
+    ],
+    [
+      4.7,
+      74.62890625,
+      25,
+      8,
+      195.75
+    ],
+    [
+      0.2285714285714286,
+      72.2265625,
+      25,
+      8,
+      221.4765625
+    ],
+    [
+      0.4642857142857143,
+      72.8359375,
+      25,
+      8,
+      229.56640625
+    ],
+    [
+      1.4214285714285713,
+      73.265625,
+      25,
+      5,
+      164.38671875
+    ],
+    [
+      1.157142857142857,
+      72.140625,
+      25,
+      8,
+      227.5703125
+    ],
+    [
+      0.2357142857142857,
+      72.734375,
+      25,
+      8,
+      272.08203125
+    ],
+    [
+      0.9071428571428571,
+      72.03125,
+      25,
+      9,
+      281.0
+    ],
+    [
+      1.8857142857142857,
+      73.5546875,
+      25,
+      9,
+      149.69140625
+    ],
+    [
+      0.2357142857142857,
+      72.0625,
+      25,
+      9,
+      181.78125
+    ],
+    [
+      1.8857142857142857,
+      72.9375,
+      25,
+      8,
+      165.39453125
+    ],
+    [
+      0.7071428571428572,
+      73.140625,
+      25,
+      8,
+      181.0234375
+    ],
+    [
+      0.7000000000000001,
+      72.32421875,
+      25,
+      9,
+      206.484375
+    ],
+    [
+      1.6500000000000001,
+      73.23828125,
+      25,
+      9,
+      217.55078125
+    ],
+    [
+      0.4571428571428572,
+      72.44921875,
+      25,
+      6,
+      173.46484375
+    ],
+    [
+      0.9285714285714286,
+      73.6015625,
+      25,
+      6,
+      168.2109375
+    ],
+    [
+      0.4642857142857143,
+      73.62890625,
+      25,
+      7,
+      225.5703125
+    ],
+    [
+      1.1428571428571428,
+      72.734375,
+      25,
+      8,
+      243.0234375
+    ],
+    [
+      0.6928571428571428,
+      73.54296875,
+      25,
+      9,
+      275.375
+    ],
+    [
+      0.7000000000000001,
+      72.53125,
+      25,
+      9,
+      291.1171875
+    ],
+    [
+      2.0785714285714287,
+      74.0390625,
+      25,
+      9,
+      146.98828125
+    ],
+    [
+      0.9142857142857144,
+      74.14453125,
+      25,
+      8,
+      163.13671875
+    ],
+    [
+      0.2285714285714286,
+      72.7890625,
+      25,
+      8,
+      184.76953125
+    ],
+    [
+      0.7000000000000001,
+      73.7734375,
+      25,
+      9,
+      175.234375
+    ],
+    [
+      0.4571428571428572,
+      73.77734375,
+      25,
+      9,
+      203.7421875
+    ],
+    [
+      0.0,
+      72.91796875,
+      25,
+      9,
+      223.53125
+    ],
+    [
+      1.1857142857142857,
+      74.21484375,
+      25,
+      7,
+      142.95703125
+    ],
+    [
+      0.2357142857142857,
+      74.3046875,
+      25,
+      8,
+      217.18359375
+    ],
+    [
+      0.6785714285714286,
+      73.0546875,
+      25,
+      8,
+      223.9609375
+    ],
+    [
+      1.1642857142857144,
+      74.17578125,
+      25,
+      8,
+      198.02734375
+    ],
+    [
+      1.6142857142857143,
+      74.3359375,
+      25,
+      8,
+      221.5078125
+    ],
+    [
+      0.4642857142857143,
+      73.19921875,
+      25,
+      8,
+      247.26953125
+    ],
+    [
+      0.9357142857142857,
+      74.14453125,
+      25,
+      8,
+      230.2734375
+    ],
+    [
+      1.6285714285714286,
+      74.4140625,
+      25,
+      6,
+      212.21875
+    ],
+    [
+      0.9500000000000001,
+      73.86328125,
+      25,
+      8,
+      124.640625
+    ],
+    [
+      0.2357142857142857,
+      74.45703125,
+      25,
+      9,
+      180.828125
+    ],
+    [
+      1.1714285714285713,
+      73.5,
+      25,
+      8,
+      159.23046875
+    ],
+    [
+      0.2285714285714286,
+      74.109375,
+      25,
+      8,
+      181.34765625
+    ],
+    [
+      1.1642857142857144,
+      74.39453125,
+      25,
+      6,
+      132.0546875
+    ],
+    [
+      0.2285714285714286,
+      73.55859375,
+      25,
+      6,
+      165.9296875
+    ],
+    [
+      0.4571428571428572,
+      74.1875,
+      25,
+      3,
+      106.3125
+    ],
+    [
+      0.4642857142857143,
+      74.1875,
+      25,
+      3,
+      120.2578125
+    ],
+    [
+      0.2285714285714286,
+      73.55859375,
+      25,
+      3,
+      114.4375
+    ],
+    [
+      0.2285714285714286,
+      74.1640625,
+      25,
+      3,
+      123.3046875
+    ],
+    [
+      0.2357142857142857,
+      74.1640625,
+      25,
+      3,
+      130.99609375
+    ],
+    [
+      0.2285714285714286,
+      73.55859375,
+      25,
+      3,
+      159.54296875
+    ],
+    [
+      0.0,
+      74.1640625,
+      25,
+      3,
+      159.734375
+    ]
+  ]
+}

@@ -1,0 +1,4 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-v3c3creo
+........................................................................ [ 60%]
+...............................................                          [100%]
+119 passed in 7.52s

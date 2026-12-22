@@ -76,9 +76,14 @@ def _():
 
 @check("Ultimate menu lists all features")
 def _():
-    acts = [a.text() for a in win._ultimate_button.menu().actions()]
-    assert len(acts) == 11 and "Agents" in acts, acts          # "Agents" (Command Center) added with the specialists
-    return " | ".join(acts)
+    top = win._ultimate_button.menu().actions()
+    acts = [a.text() for a in top if not a.menu()]
+    more = next(a.menu() for a in top if a.menu() and a.text() == "More")
+    deeper = [a.text() for a in more.actions()]
+    # all 12 features are reachable: 9 at the top (LLM Council added 9 Dec 2026), 3 rarely used ones under More
+    assert len(acts) == 9 and "Agents" in acts and "LLM Council" in acts, acts
+    assert deeper == ["Save a desktop background", "Performance & privacy", "Take the tour"], deeper
+    return " | ".join(acts) + " | More: " + ", ".join(deeper)
 
 
 @check("Core presets, palettes and power modes render")
@@ -122,6 +127,18 @@ def _():
     ok = hub.save_png(str(png)) if hub.save_png.__code__.co_argcount > 1 else None
     shot(hub, "04b_visuals_rendered")
     return f"png saved={png.exists() and png.stat().st_size > 0 if ok is not False else ok}"
+
+
+@check("LLM Council window opens and lists members (nothing is asked)")
+def _():
+    panel.council()
+    w = panel._dialogs["council"]
+    end = time.monotonic() + 8                  # the member list arrives from a background lookup
+    while "Looking for" in w.status.text() and time.monotonic() < end:
+        settle(1)
+    shot(w, "04c_council")
+    assert w.result is None and not w.running()
+    return f"members={w.members.count()} · {w.cost.text()[:60]}"
 
 
 @check("Your World briefing (off and on)")

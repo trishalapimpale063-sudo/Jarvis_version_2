@@ -1,0 +1,21 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-nhcj4tn_
+..F....................F....................                             [100%]
+================================== FAILURES ===================================
+___________________ test_language_preferences_and_controls ____________________
+tests\test_command_bar.py:66: in test_language_preferences_and_controls
+    assert JarvisLive.local_voice_control(h,phrase) and silent.active()
+E   AssertionError: assert ('')
+E    +  where '' = <function JarvisLive.local_voice_control at 0x0000022281951A80>(namespace(_asst_name='Ultron', _local_stop=<Mock id='2347226862928'>, _drain_speaker=<Mock id='2347226863264'>, _mute_by_voice=<Mock id='2347226863600'>), 'stop speaking')
+E    +    where <function JarvisLive.local_voice_control at 0x0000022281951A80> = <class 'main.JarvisLive'>.local_voice_control
+___________ test_main_drops_audio_and_spoken_summaries_while_silent ___________
+tests\test_silent_and_freefall_voice.py:58: in test_main_drops_audio_and_spoken_summaries_while_silent
+    assert main.JarvisLive._speak_answer(jarvis, "an answer") is None          # returns before touching the session
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+main.py:1121: in _speak_answer
+    if self.desk and not self.desk.continuous:
+       ^^^^^^^^^
+E   AttributeError: 'types.SimpleNamespace' object has no attribute 'desk'
+=========================== short test summary info ===========================
+FAILED tests/test_command_bar.py::test_language_preferences_and_controls - As...
+FAILED tests/test_silent_and_freefall_voice.py::test_main_drops_audio_and_spoken_summaries_while_silent
+2 failed, 42 passed, 1 warning in 8.01s

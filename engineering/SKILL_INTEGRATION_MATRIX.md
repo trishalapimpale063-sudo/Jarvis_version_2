@@ -49,3 +49,28 @@ elsewhere does not have them unless they are installed there. Reinstall commands
 (Graphify: `pip install graphifyy==0.9.122` then `graphify install --platform claude`). Gravitas and LLM Council have
 no recorded source URL, so copying the skill folders is the reproducible route. This is recorded as an open item, not
 solved.
+
+## LLM Council in the JARVIS runtime (9 Dec 2026, ADR-013)
+
+The developer skill above is unchanged. JARVIS now also has its own council (`Jarvis_Upgraded/core/council.py`). It
+uses the same three stages, but its members are JARVIS's configured providers, not Claude subagents:
+
+- **Cloud:** one seat per provider with a key; today OpenAI, Gemini and DeepSeek, so it is a multi-vendor council.
+- **Local:** Ollama models in local-only mode.
+
+| | Runtime LLM Council |
+|---|---|
+| Kind | Runtime feature: typed "ask the council: …", voice tool `llm_council`, Ultimate **LLM Council** window |
+| Licence / origin | Method from karpathy/llm-council; code is JARVIS's own (no code copied) |
+| Permissions | Tool level 1 (only answers). Sends the question only. Local-only mode uses only `127.0.0.1:11434`. |
+| Smoke | The window opens and lists members in `ultimate_ui_check` (19/19). **Pass** |
+| Functional | Three stages with anonymous review, ranking and chairman, using stand-in members (`tests/test_council.py` and `test_council_hardening.py`, 92 tests). **Pass** |
+| Failure handling | Members that fail, unreadable reviews, a chairman that fails, being stopped, time running short, no members. **Pass** |
+| Live run | **Not run.** A real question makes 7 paid model calls and needs the owner's approval. |
+| Overall | **PARTIALLY VERIFIED**, pending one live run |
+
+**Skill use in the 9 Dec work packages:**
+
+- **Gravitas:** its discipline was applied (read before edit, evidence before claims, mutation checks).
+- **Graphify:** not used. The changes touched known files, and a targeted search was enough.
+- **LLM Council skill:** not invoked. The task was to build the runtime council, and it was reviewed by an independent reviewer agent instead.

@@ -1,5 +1,6 @@
 """Presentation controller; all automation still runs through the existing session."""
 from dataclasses import replace
+from pathlib import Path
 import os
 from time import monotonic, time
 from math import ceil
@@ -9,11 +10,12 @@ from PyQt6.QtCore import QEvent, QObject, Qt, QTimer
 from PyQt6.QtGui import QAction, QDesktopServices
 from PyQt6.QtCore import QUrl
 from PyQt6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QHBoxLayout,
-                             QLabel, QMenu, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QWidget)
+                             QLabel, QLineEdit, QMenu, QMessageBox, QProgressBar, QPushButton, QVBoxLayout, QWidget)
 
 from core.emotion import chip
 from core.presentation import Presentation, task_snapshot
 from .canvas import CoreCanvas
+from .orb_chat import OrbChat
 from .hotkey import PressShortcut
 from .notebook import Notebook
 from .claude_skin import skin_for
@@ -131,13 +133,24 @@ class Panel(QObject):
         menu = QMenu(button)
         for title, callback in (
             ("Experience settings", self.settings), ("Visual Intelligence Hub", self.visuals),
+            ("LLM Council", self.council),
             ("Agents", self.agents),
             ("Your World", self.world), ("Notes & reminders", self.notes),
-            ("Desktop Copilot & documents", self.copilot), ("Save a desktop background", self.wallpaper), ("Anywhere setup & status", self.anywhere),
-            ("All settings & integrations", window._open_settings_hub), ("Performance & privacy", self.diagnostics), ("Take the tour", self.tour),
+            ("App memory", self.app_memory),
+            ("Freefall cursor", self.freefall), ("Desktop Copilot & documents", self.copilot),
+            ("Anywhere setup & status", self.anywhere),
+            ("All settings & integrations", window._open_settings_hub),
         ):
             menu.addAction(QAction(title, menu, triggered=callback))
+        # Rarely used items stay one click deeper (owner's choice, 9 Dec 2026); nothing was removed.
+        more = menu.addMenu("More")
+        for title, callback in (("Save a desktop background", self.wallpaper), ("Performance & privacy", self.diagnostics),
+                                ("Take the tour", self.tour)):
+            more.addAction(QAction(title, more, triggered=callback))
         button.setMenu(menu)
+        self.orb = OrbChat(self)
+        from .app_usage import Sampler
+        self.sampler = Sampler(self)
         window.installEventFilter(self)
         container.installEventFilter(self)
         self.apply(self.prefs)
@@ -237,6 +250,8 @@ class Panel(QObject):
         return bar
 
     def eventFilter(self, source, event):
+        if getattr(self, "window", None) is None:       # a late widget event after the panel was torn down
+            return False
         if source is self.window._center_container and event.type() == QEvent.Type.Resize:
             self.canvas.setGeometry(source.rect())
             self.canvas.set_safe_insets(self.window.hud._safe_top, self.window.hud._safe_bot)
@@ -246,7 +261,10 @@ class Panel(QObject):
 
     def apply(self, prefs):
         self.prefs = prefs
-        requested = prefs.shortcut if prefs.push_to_talk else ""
+        world = self._dialogs.get("world")
+        if world is not None:
+            world.refresh(prefs.world_dashboard)
+        requested = prefs.shortcut if prefs.push_to_talk and not hasattr(self.window,"_desktop") else ""
         if requested != self._hotkey or (requested and self._hotkey_error):
             if self.hotkey is None and requested:
                 self.hotkey = PressShortcut(self.window, self.begin, self.finish, self.abort)
@@ -258,15 +276,19 @@ class Panel(QObject):
                     self.hotkey.close()
                     self._hotkey_error = ""
             self._hotkey = requested
-        self.state.push_mode = prefs.push_to_talk
-        self.mic.setVisible(prefs.push_to_talk)
+        self.state.push_mode = bool(requested)
+        self.mic.setVisible(bool(requested))
         old = prefs.preset == "Original HUD"
         claude = prefs.preset in CLAUDE_PRESETS
+        if self.orb.active and prefs.preset != "Voice orb":
+            self.orb.disable()
         self.window.hud.setVisible(old)
         self.canvas.setVisible(not old and not claude)
         skin_for(self.window).set(("dark" if prefs.preset.endswith("Dark") else "light") if claude else None)
         self._sync_alert_buttons()
         self.canvas.configure(prefs)
+        if prefs.preset == "Voice orb":
+            self.orb.enable()
         if self.mini is not None:
             self._destroy_mini()
         self.refresh()
@@ -279,7 +301,7 @@ class Panel(QObject):
             flags |= Qt.WindowType.WindowStaysOnTopHint
         mini = self.mini = QWidget(self.window, flags)
         mini.setObjectName("ultimate_float")
-        mini.setWindowTitle("Jarvis floating assistant")
+        mini.setWindowTitle(f"{self.window._assistant_name} floating assistant")
         mini.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating)
         mini.setStyleSheet(STYLE)
         main = QHBoxLayout(mini)
@@ -348,6 +370,14 @@ class Panel(QObject):
     def refresh(self):
         if self._closed:
             return
+        if not self.window.isVisible() and not self.state.recording and hasattr(self.window,"_desktop"):
+            if self.window.hud._tmr.isActive():
+                self.window.hud._tmr.stop()
+            self.canvas.pace()
+            self._tick_timer.setInterval(1000)
+            return
+        if hasattr(self,"_tick_timer") and self._tick_timer.interval()!=150:
+            self._tick_timer.setInterval(150)
         task, recovering = task_snapshot()
         self.state.muted = self.window._muted
         now = monotonic()
@@ -358,10 +388,15 @@ class Panel(QObject):
             self.state._error_until = now + 4
         state = self.state.state(task, recovering)
         detail = state.title()
+        if self.state.connection == "local":
+            model = getattr(self.state, "local_model", "") or "Local AI"
+            detail = "Offline · " + model + (" · " + detail if state != "IDLE" else "")
+        elif self.state.connection == "preparing":
+            detail = "Offline · Starting local AI…"
         if self.state.recording:
             detail = "Recording · release to send"
-        elif self.state.muted and state in {"IDLE", "DISCONNECTED"}:
-            detail += " · Mic muted"
+        elif self.state.muted:
+            detail += " · Mic muted · F4 to unmute"
         mood, strength = self.state.emotion
         if mood != "neutral" and strength:
             detail += " · " + chip(mood)[1]
@@ -369,6 +404,9 @@ class Panel(QObject):
             detail += " · " + self._hotkey_error
         if now < self._notice_until:
             detail += " · " + self._notice
+        from core.freefall_agent import AGENT as _freefall
+        if _freefall.active:
+            detail += " · Freefall has the mic · Quit from its tray menu to return"
         self._task_id = None
         if task:
             detail += f"   |   {task.goal} · {task.status.replace('_', ' ').title()} · {task.step}"
@@ -397,11 +435,13 @@ class Panel(QObject):
             self.mini_info.setText(self.mini_info.fontMetrics().elidedText(compact, Qt.TextElideMode.ElideRight, 280))
             self.mini_info.setToolTip(detail)
             self._set_progress(self.mini_progress, task)
-            self.mini_mic.setEnabled(self.prefs.push_to_talk and not self.state.muted)
+            self.mini_mic.setEnabled(self.state.push_mode and not self.state.muted)
             self.mini_mute.setText("Unmute" if self.state.muted else "Mute")
         elif self.mini is not None:
             self.mini.hide()
         self.canvas.pace()
+        if self.orb.active:
+            self.orb.refresh(state)
         legacy = self.window.hud
         legacy_on = legacy.isVisible() and not self.window.isMinimized()
         if legacy_on and not legacy._tmr.isActive():
@@ -427,6 +467,8 @@ class Panel(QObject):
         self._notice, self._notice_until = text, monotonic() + 6
 
     def begin(self):
+        if hasattr(self.window,"_desktop"):
+            return False
         if not self.prefs.push_to_talk or self.window._muted or self.state.recording:
             return False
         if not self._input_desktop_available() or not self.voice.begin(self.session()):
@@ -470,6 +512,7 @@ class Panel(QObject):
 
     def close(self):
         self._closed = True
+        self.sampler.timer.stop()
         self._tick_timer.stop()
         self._reminder_timer.stop()
         if self.hotkey is not None:
@@ -477,6 +520,15 @@ class Panel(QObject):
             QApplication.instance().removeNativeEventFilter(self.hotkey)
         if self.mini is not None:
             self._destroy_mini()
+
+    def app_memory(self):
+        self.sampler.show()
+
+    def freefall(self):
+        """Launch the native cursor or reopen its tray menu."""
+        from core.freefall_agent import AGENT
+        self.notify(AGENT.menu() if AGENT.active else AGENT.start())
+        self.refresh()
 
     def settings(self):
         d = QDialog(self.window)
@@ -490,6 +542,8 @@ class Panel(QObject):
                                      ("power", "Animation quality", POWER), ("style", "Answer style", STYLES),
                                      ("corner", "Floating position", CORNERS),
                                      ("shortcut", "Global shortcut", SHORTCUTS)):
+            if field=="shortcut" and hasattr(self.window,"_desktop"):
+                continue
             combo = QComboBox()
             combo.addItems(options)
             combo.setCurrentText(getattr(base, field))
@@ -497,14 +551,28 @@ class Panel(QObject):
             choices[field] = combo.currentText
         for field, text in (("background", "Show atmospheric background"), ("floating", "Show assistant when minimized"),
                             ("topmost", "Keep floating assistant on top"), ("push_to_talk", "Enable hold-to-talk voice"),
-                            ("briefing", "Enable local daily briefing")):
+                            ("world_dashboard", "Show the Your World dashboard")):
+            if field=="push_to_talk" and hasattr(self.window,"_desktop"):
+                continue
             check = QCheckBox(text)
             check.setChecked(getattr(base, field))
             layout.addRow(check)
             choices[field] = check.isChecked
+        from .preferences import city
+        weather_city = QLineEdit(base.weather_city)
+        weather_city.setMaxLength(60)
+        weather_city.setPlaceholderText("Optional, e.g. Lisbon")
+        layout.addRow("Weather city", weather_city)
+        choices["weather_city"] = lambda: city(weather_city.text())
         hint = plain("Hold-to-talk pauses continuous desktop listening and wake-word capture. The shortcut is reserved while enabled. Voice uses a new answer style the next time it reconnects. Use All settings for voice, audio devices, models, memory and integrations.")
+        if hasattr(self.window,"_desktop"):
+            hint.setText("Hold Ctrl+Space to record. Release either key to stop. Tap to type.")
         hint.setWordWrap(True)
         layout.addRow(hint)
+        if hasattr(self.window, "_desktop"):
+            desktop = QPushButton("Command bar, listening and privacy")
+            desktop.clicked.connect(lambda: (d.reject(), self.window._desktop.settings()))
+            layout.addRow(desktop)
         links = QPushButton("Open all settings")
         links.clicked.connect(lambda: (d.reject(), self.window._open_settings_hub()))
         layout.addRow(links)
@@ -532,6 +600,10 @@ class Panel(QObject):
         dialog.activateWindow()
         return dialog
 
+    def council(self):
+        from .council_window import CouncilWindow
+        self.dialog("council", CouncilWindow).refresh()
+
     def visuals(self):
         from .visuals import VisualHub
         self.dialog("visuals", VisualHub)
@@ -542,30 +614,67 @@ class Panel(QObject):
 
     def world(self):
         from .productivity import World
-        self.dialog("world", World).refresh(self.prefs.briefing)
+        self.dialog("world", lambda parent: World(parent, status=lambda: (self.state.connection, self.state.muted),
+                                                  city=lambda: self.prefs.weather_city,
+                                                  enabled=lambda: self.prefs.world_dashboard, activate=self._pick)
+                    ).refresh(self.prefs.world_dashboard)
 
-    def notes(self):
+    def _pick(self, pick):
+        if not self.prefs.world_dashboard:
+            return "Your World is off."
+        if pick.action == "Review":
+            self.notes(selected=pick.target)
+            return
+        if getattr(self.window, "_prime_agent", None):
+            return "Return to the main assistant chat first."
+        if not self.window.on_text_command or self.window._chat_area._pending_replies:
+            return "Wait for the current request to finish."
+        from .world import command_for
+        cmd = command_for(pick)
+        if not cmd:
+            return "This suggestion has changed. Refresh to see what’s next."
+        self.window._on_composer_send(cmd)
+
+    def notes(self, *, selected=None):
         from .productivity import Notes
         new = "notes" not in self._dialogs
         dialog = self.dialog("notes", Notes)
         if new:
             dialog.changed.connect(self._notes_changed)
-        dialog.refresh()
+        if selected:
+            dialog.search.clear()
+        dialog.refresh(selected)
 
     def _notes_changed(self):
         self._reminder_timer.start(0)
         world = self._dialogs.get("world")
         if world:
-            world.cached = (None, [])
             if world.isVisible():
-                world.refresh(self.prefs.briefing)
+                world.refresh(self.prefs.world_dashboard)
 
     def copilot(self):
         from .copilot import Copilot
         if self.explain is None:
             self.notify("Finish Jarvis setup before using Desktop Copilot.")
             return
-        self.dialog("copilot", lambda parent: Copilot(parent, self.explain)).refresh()
+        self.dialog("copilot", lambda parent: Copilot(parent, self.explain, apps=lambda: self.prefs.copilot_apps,
+                                                      approve=self._approve_copilot_app,
+                                                      forget=self._forget_copilot_apps)).refresh()
+
+    def _save_prefs(self, new):
+        try:
+            new.save()
+        except OSError as exc:
+            self.notify(f"Settings not saved: {exc}")
+            return
+        self.prefs = new
+
+    def _approve_copilot_app(self, name):
+        from .preferences import approved_apps
+        self._save_prefs(replace(self.prefs, copilot_apps=approved_apps((*self.prefs.copilot_apps, name))))
+
+    def _forget_copilot_apps(self):
+        self._save_prefs(replace(self.prefs, copilot_apps=()))
 
     def anywhere(self):
         from .mobile import Mobile

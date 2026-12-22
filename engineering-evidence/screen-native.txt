@@ -1,0 +1,5 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-sw0ax2ol
+Password field stopped capture before rendering
+Verified OCR and unchanged pixels Project reference 48217 (65, 233, 329, 256)
+Both paths paused on duplicates and agreed on the right button (263, 341, 454, 373)
+Verified only the right button activated

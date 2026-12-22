@@ -21,3 +21,9 @@ The installed desktop shortcut targets the Windows GUI Python interpreter with J
 Previously, build tools discarded exit codes, some callers converted empty output into success, workspace edits rebuilt each change from the same bytes and fallback attempts could reuse an entire timeout. The upgrade changes these boundaries in place. Protocol 1.0, provider ordering, plugin discovery, the GUI, voice entry point and memory formats remain compatible with the exercised callers. See REGRESSION_TEST_REPORT.md for the evidence behind each statement.
 
 The two execution engines have distinct roles. TaskExecutionEngine operates desktop actions with side effects. PRIME runs bounded analytical workers. Persistent PRIME projects call both for staged delivery and recovery. The host intentionally does not start every specialist for an ordinary query.
+
+## Desktop presentation and assistant identity
+
+The Voice orb preset in ultimate/panel.py connects the existing chat area and composer to ultimate/orb_chat.py. The Qt canvas draws moving gradients and curved layers from ultimate/voice_orb.py using audio amplitude and assistant state. A separate transition moves the real editor, fades the heading and brings in the conversation. Waiting dots belong to the pending message and stop on content or completion. Other presets can reuse the same chat widgets.
+
+Settings → Customize AI → Name of the bot stores the existing assistant_name preference. The shared rules in core/assistant_identity.py supply the default JARVIS and normalize display names. ui.py updates the window, chat, controls and open panels when a save succeeds. core/brain.py and core/quick_answers.py use the name for typed requests. main.py refreshes the cached name and requests a new Live session with updated instructions. Historical message bodies are preserved. The separate offline wake detector still uses its trained phrase.

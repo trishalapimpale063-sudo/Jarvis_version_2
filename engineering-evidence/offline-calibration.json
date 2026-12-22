@@ -1,0 +1,37 @@
+{
+  "mode": "Windows desktop source copy with simulated connectivity, mock cloud and real loopback Ollama",
+  "turns": [
+    {
+      "question": "Explain why the sky looks blue in one short sentence.",
+      "reply": "The sky appears blue because the shorter blue light waves scatter more easily in the Earth's atmosphere, making them appear blue when we look up.",
+      "seconds": 1.442,
+      "temperature": 0.15
+    },
+    {
+      "question": "Explain in one sentence why a metal spoon feels colder than a wooden one at the same temperature.",
+      "reply": "A metal spoon feels colder than a wooden one at the same temperature because metal conducts heat better than wood, meaning it loses heat faster.",
+      "seconds": 0.988,
+      "temperature": 0.15
+    },
+    {
+      "question": "How many minutes are in two and a half hours? Answer briefly.",
+      "reply": "Two and a half hours is 150 minutes.",
+      "seconds": 0.548,
+      "temperature": 0.15
+    },
+    {
+      "question": "What gas do plants take in for photosynthesis? Use one sentence.",
+      "reply": "Plants take in carbon dioxide for photosynthesis.",
+      "seconds": 0.462,
+      "temperature": 0.15
+    },
+    {
+      "question": "Which planet in our solar system is closest to the Sun? Just give the name.",
+      "reply": "Mercury is the planet closest to the Sun in our solar system.",
+      "seconds": 0.584,
+      "temperature": 0.15
+    }
+  ],
+  "local_model": "ollama::qwen2.5:1.5b",
+  "ready_seconds": 2.231
+}

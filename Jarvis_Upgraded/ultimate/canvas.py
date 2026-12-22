@@ -37,7 +37,16 @@ class CoreCanvas(QWidget):
         self._backdrop = None
         self._backdrop_key = None
         self._timer = QTimer(self)
-        self._timer.timeout.connect(self.update)
+        self._timer.timeout.connect(self._animate)
+        self.orb_position = None
+
+    def _animate(self):
+        if self.prefs.preset == "Voice orb" and self.orb_position is not None:
+            x, y, r = self.orb_position
+            if r > 0:
+                self.update(QRectF(x - 2*r, y - 2*r, 4*r, 4*r).toAlignedRect())
+        else:
+            self.update()
 
     def configure(self, prefs):
         self.prefs = prefs
@@ -57,6 +66,8 @@ class CoreCanvas(QWidget):
 
     def pace(self):
         active = self.isVisible() and not self.window().isMinimized()
+        if self.prefs.preset == "Voice orb" and self.orb_position and not self.orb_position[2]:
+            active = False
         ms = POWER[self.prefs.power] if active else 0
         if ms and self._timer.interval() != ms:
             self._timer.stop()
@@ -75,6 +86,15 @@ class CoreCanvas(QWidget):
         p = QPainter(self)
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
         w, h = self.width(), self.height()
+        if self.prefs.preset == "Voice orb":
+            from .voice_orb import paint_orb
+            if not self.compact:
+                p.fillRect(self.rect(), QColor("#0d0d0f"))
+            x, y, r = self.orb_position or (w / 2, h / 2, min(w, h) * .29)
+            if r > 0:
+                paint_orb(p, x, y, r, t, self._mix, state)
+            p.end()
+            return
         top, bottom = self._insets
         radius = max(9, min(w * .29, (h - top - bottom) * .34, 169))
         x, y = w * .5, (h + top - bottom) * .5

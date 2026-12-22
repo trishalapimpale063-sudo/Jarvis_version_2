@@ -68,8 +68,13 @@ def level_of(tool: str, args: dict) -> int:
 FILE_MUTATORS = {"move_file", "rename_file", "copy_file", "create_folder", "file_controller", "file_processor", "desktop_control"}
 
 
+COSTLY = {"llm_council"}       # one run is several paid model calls (core/council.py)
+
+
 def may_repeat(tool: str, args: dict, failure: Failure) -> tuple[bool, str]:
     """May the ORIGINAL action be run again?"""
+    if tool in COSTLY:
+        return False, "it makes several paid model calls; recovery never repeats it on its own"
     lvl = level_of(tool, args)
     if tool in FILE_MUTATORS and lvl >= 2:
         return False, "file changes are never repeated automatically (nothing is overwritten or deleted by recovery)"

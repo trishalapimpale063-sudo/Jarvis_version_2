@@ -19,6 +19,8 @@ import math
 import operator
 import re
 
+from core.assistant_identity import current_name, normalize_address
+
 _PRE = r"^(?:(?:hey|hi|ok|okay)\s+)?(?:jarvis[,.\s]+)?(?:please\s+)?(?:(?:can|could|would)\s+you\s+)?(?:please\s+)?(?:tell\s+me\s+)?"
 _END = r"\s*(?:jarvis|please|now|sir|bro|yaar)?[\s?.!]*$"
 
@@ -29,14 +31,6 @@ def _user() -> str:
         return str(get_pref("user_name", "") or "").strip()
     except Exception:
         return ""
-
-
-def _me() -> str:
-    try:
-        from memory.config_manager import get_pref
-        return str(get_pref("assistant_name", "") or "JARVIS").strip() or "JARVIS"
-    except Exception:
-        return "JARVIS"
 
 
 def _now() -> _dt.datetime:          # one place, so tests can fix the clock
@@ -283,10 +277,16 @@ def _hello(text: str) -> str:
     return f"{part}{name}. What can I do for you?"
 
 
-def answer(text: str) -> str | None:
+def answer(text: str, *, name=None) -> str | None:
     t = re.sub(r"\s+", " ", (text or "").strip())
     if not t or len(t) > 120:
         return None
+    name = name or current_name()
+    t = normalize_address(t, name)
+    if re.fullmatch(r"(?:(?:hi|hey|hello)[, ]+)?jarvis[?.!]*", t, re.I):
+        return f"I'm {name}. How can I help?"
+    if re.fullmatch(r"(?:are you|is (?:this|your name))\s+jarvis[?.!]*", t, re.I):
+        return f"I'm {name}, your desktop assistant."
     now = _now()
     if _TIME.match(t):
         return f"It's {_clock(now)}."
@@ -304,7 +304,7 @@ def answer(text: str) -> str | None:
     if _THANKS.match(t):
         return "You're welcome" + (f", {_user()}" if _user() else "") + "."
     if _WHO.match(t):
-        return f"I'm {_me()}, your assistant on this computer. I can open apps, play music, send messages, read your screen, search the web and answer questions."
+        return f"I'm {name}, your assistant on this computer. I can open apps, play music, send messages, read your screen, search the web and answer questions."
     if _HOW.match(t):
         return "All systems running smoothly. What can I do for you?"
     domain = direct_study_answer(t)

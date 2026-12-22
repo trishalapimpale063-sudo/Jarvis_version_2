@@ -1,0 +1,28 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-kzky5f44
+..............FF.F                                                       [100%]
+================================== FAILURES ===================================
+______________________ test_learning_and_local_shortcut _______________________
+tests\test_personal_tasks.py:157: in test_learning_and_local_shortcut
+    assert "Google Chrome" in b.handle("What apps do I use most?")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+core\brain.py:454: in handle
+    planned = self._run_plan(text, sink)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\test_personal_tasks.py:36: in <lambda>
+    monkeypatch.setattr(b, "_run_plan", lambda *a, **k: pytest.fail("unexpected planner call"))
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: unexpected planner call
+____________________ test_control_panel_keeps_totals_local ____________________
+tests\test_personal_tasks.py:168: in test_control_panel_keeps_totals_local
+    from ultimate.app_usage import UsageDialog
+E   ModuleNotFoundError: No module named 'ultimate.app_usage'
+_______________ test_voice_keeps_original_public_topic_and_stop _______________
+tests\test_personal_tasks.py:202: in test_voice_keeps_original_public_topic_and_stop
+    assert work_queue.voice_research("Search the web for comets then read several sites", "Jarvis") == "comets"
+           ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AttributeError: module 'core.work_queue' has no attribute 'voice_research'
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_learning_and_local_shortcut - Faile...
+FAILED tests/test_personal_tasks.py::test_control_panel_keeps_totals_local - ...
+FAILED tests/test_personal_tasks.py::test_voice_keeps_original_public_topic_and_stop
+3 failed, 15 passed in 1.91s

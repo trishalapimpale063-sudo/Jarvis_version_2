@@ -1,0 +1,24 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-rhs9osxx
+.FF                                                                      [100%]
+================================== FAILURES ===================================
+_______ test_multiple_actions_and_research[Open Calculator and Notepad] _______
+tests\test_personal_tasks.py:54: in test_multiple_actions_and_research
+    assert len(b.bus.run.call_args_list) == 3
+E   assert 1 == 3
+E    +  where 1 = len([call('ui_task', {'goal': "search for 'Google for solar power and summarize three websites'", 'app': 'Calculator and Notepad'})])
+E    +    where [call('ui_task', {'goal': "search for 'Google for solar power and summarize three websites'", 'app': 'Calculator and Notepad'})] = <Mock name='mock.run' id='2885609645664'>.call_args_list
+E    +      where <Mock name='mock.run' id='2885609645664'> = <Mock id='2885590997312'>.run
+E    +        where <Mock id='2885590997312'> = <core.brain.Brain object at 0x0000029FDAA20050>.bus
+---------------------------- Captured stdout call -----------------------------
+[Brain] fast path → ui_task
+_________ test_mechanism_questions_prefer_the_process_over_side_facts _________
+tests\test_personal_tasks.py:152: in test_mechanism_questions_prefer_the_process_over_side_facts
+    assert wr.extract("how rainbows form", f"<p>{side}</p><p>{cause}</p>") == cause
+E   AssertionError: assert 'Rainbows cau...site the sun.' == 'Rainbows are...ets of water.'
+E     
+E     - Rainbows are formed when light is refracted and reflected through droplets of water.
+E     + Rainbows caused by sunlight always appear in the section of sky directly opposite the sun.
+=========================== short test summary info ===========================
+FAILED tests/test_personal_tasks.py::test_multiple_actions_and_research[Open Calculator and Notepad]
+FAILED tests/test_personal_tasks.py::test_mechanism_questions_prefer_the_process_over_side_facts
+2 failed, 1 passed, 30 deselected in 1.19s
