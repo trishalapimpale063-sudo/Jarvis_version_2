@@ -31,19 +31,61 @@ try {
 """
 
 
-def transcribe(pcm: bytes) -> str:
+_COMMANDS = r"""
+$actions = [System.Speech.Recognition.Choices]::new([string[]]@("open","launch","start"))
+    $apps = [System.Speech.Recognition.Choices]::new([string[]]@("calculator","chrome","notepad","file explorer","my coding folder","my college profile"))
+    $open = [System.Speech.Recognition.GrammarBuilder]::new($actions)
+    $open.Append($apps)
+    $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($open))
+    $controls = [System.Speech.Recognition.Choices]::new([string[]]@("stay quiet","stop speaking","silent mode","mute yourself","stop listening","cancel task","pause music"))
+    $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new([System.Speech.Recognition.GrammarBuilder]::new($controls)))
+    $browser = [System.Speech.Recognition.GrammarBuilder]::new("open chrome with my")
+    $browser.Append([System.Speech.Recognition.Choices]::new([string[]]@("college","business","personal","work","school","first","second","third")))
+    $browser.Append("profile")
+    $tail = [System.Speech.Recognition.GrammarBuilder]::new("and find my")
+    $tail.Append([System.Speech.Recognition.Choices]::new([string[]]@("physics","math","maths","biology","history","chemistry","science","english","class","school","coding")))
+    $tail.Append("notes")
+    $browser.Append($tail,0,1)
+    $engine.LoadGrammar([System.Speech.Recognition.Grammar]::new($browser))
+"""
+_BAR = _RECOGNIZE.replace("$engine.SetInputToAudioStream",_COMMANDS+"\n    $engine.SetInputToAudioStream").replace(
+    "[Console]::Write($result.Text)", "[Console]::Write([string][int]($result.Confidence*100) + ' ' + $result.Text)")
+
+
+def command(pcm):
+    result=transcribe(pcm,bar=True)
+    score,_,words=result.partition(" ")
+    return words, int(score) if score.isdecimal() else 0
+
+
+def transcribe(pcm: bytes, *, bar=False) -> str:
     if os.name != "nt" or not 3200 <= len(pcm) <= 16 * 32000:
         return ""
     powershell = Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
-    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", _RECOGNIZE],
+    result = subprocess.run([str(powershell), "-NoProfile", "-NonInteractive", "-Command", _BAR if bar else _RECOGNIZE],
                             input=pcm, capture_output=True, creationflags=subprocess.CREATE_NO_WINDOW, timeout=12)
     if result.returncode:
         raise RuntimeError("Windows offline speech recognition is unavailable")
     return result.stdout.decode("utf-8-sig", errors="replace").strip()
 
 
+def _select_voice(voice, language):
+    """Match the primary Windows language ID, including regional English voices."""
+    primary = {"English": 9, "Hindi": 57, "Kannada": 75}[language]
+    for token in voice.GetVoices():
+        for code in token.GetAttribute("Language").split(";"):
+            try:
+                if int(code, 16) & 0x3ff == primary:
+                    voice.Voice = token
+                    return True
+            except ValueError:
+                continue
+    return False
+
+
 def speak(text: str, stop: threading.Event):
-    """Use the Windows default voice. SPF_IS_NOT_XML keeps response text literal."""
+    """Use a matching installed voice. SPF_IS_NOT_XML keeps response text literal."""
+    from core import languages
     import pythoncom
     from win32com.client import Dispatch
     pythoncom.CoInitialize()
@@ -51,6 +93,12 @@ def speak(text: str, stop: threading.Event):
         voice = Dispatch("SAPI.SpVoice")
         if stop.is_set():
             return
+        text = languages.checked(text)
+        selected = languages.language(text)
+        if not _select_voice(voice, selected):
+            if selected == "English" or not _select_voice(voice, "English"):
+                return
+            text = f"Your {selected} answer is on screen. That voice isn't installed offline."
         voice.Speak(text, 1 | 16)
         while not voice.WaitUntilDone(60):
             if stop.is_set():

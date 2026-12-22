@@ -37,7 +37,3 @@ __pycache__/
 .idea/
 Thumbs.db
 desktop.ini
-
-# Freefall (walidboulanouar/freefall, MIT): third-party, cloned unmodified and installed by tools/install_freefall.ps1
-Jarvis_Upgraded/freefall/
-Jarvis_Upgraded/freefall_env/

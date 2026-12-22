@@ -1,3 +1,0 @@
-Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-wt6lz4pf
-...................                                                      [100%]
-19 passed in 2.86s

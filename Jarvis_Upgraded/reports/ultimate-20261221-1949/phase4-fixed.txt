@@ -1,0 +1,12 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-q94hgflw
+................F...........................                             [100%]
+================================== FAILURES ===================================
+______________________ test_commands[stop talking-None] _______________________
+tests\test_silent_and_freefall_voice.py:27: in test_commands
+    assert silent.command(said) is want
+E   AssertionError: assert True is None
+E    +  where True = <function command at 0x000002B59CB47880>('stop talking')
+E    +    where <function command at 0x000002B59CB47880> = silent.command
+=========================== short test summary info ===========================
+FAILED tests/test_silent_and_freefall_voice.py::test_commands[stop talking-None]
+1 failed, 43 passed, 1 warning in 7.35s

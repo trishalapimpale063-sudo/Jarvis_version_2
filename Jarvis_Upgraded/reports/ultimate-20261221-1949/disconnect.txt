@@ -1,0 +1,3 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-fp475d_u
+........                                                                 [100%]
+8 passed, 1 warning in 3.73s

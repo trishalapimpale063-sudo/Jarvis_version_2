@@ -4,7 +4,7 @@ from sqlite3 import Error as DatabaseError
 
 from PyQt6.QtCore import QDateTime, Qt, QTimer, pyqtSignal
 from PyQt6.QtWidgets import (QCheckBox, QComboBox, QDateTimeEdit, QDialog, QFormLayout, QHBoxLayout, QLineEdit, QListWidget,
-                             QListWidgetItem, QMessageBox, QPlainTextEdit, QPushButton, QVBoxLayout)
+                             QListWidgetItem, QMessageBox, QPlainTextEdit, QPushButton, QScrollArea, QVBoxLayout, QWidget)
 from .notebook import KINDS, Notebook
 from .panel import STYLE, plain
 
@@ -65,7 +65,7 @@ class Notes(QDialog):
     def refresh(self, selected=None):
         selected = selected or (self.current and self.current['id'])
         try:
-            rows = self.db.items(self.search.text())
+            rows = self.db.items(self.search.text(), selected=selected)
         except (OSError, DatabaseError):
             self.status.setText("Notebook unavailable. The file has been left untouched.")
             return
@@ -134,24 +134,72 @@ class World(QDialog):
     loaded = pyqtSignal(int, dict)
     weather_ready = pyqtSignal(int, str)
 
-    def __init__(self, parent, status=lambda: ("", False), city=lambda: "", enabled=lambda: True):
+    def __init__(self, parent, status=lambda: ("", False), city=lambda: "", enabled=lambda: True, activate=None):
         super().__init__(parent)
         self.setWindowTitle("Jarvis Ultimate · Your World")
-        self.resize(560, 380)
+        self.resize(620, 495)
         self.setStyleSheet(STYLE)
         self.status, self.city, self.enabled = status, city, enabled
         self.layout = QVBoxLayout(self)
         self.heading = plain()
+        self.heading.setStyleSheet("font-size:17px; font-weight:600; padding:4px 0;")
         self.layout.addWidget(self.heading)
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QScrollArea.Shape.NoFrame)
+        content = QWidget()
+        content.setObjectName("agenda")
+        content.setStyleSheet("QWidget#agenda {background:#0b1620;}")
+        body = QVBoxLayout(content)
+        scroll.setWidget(content)
+        self.layout.addWidget(scroll)
+        self.activate_pick = activate
+        self.picks = []
+        self.pick_rows = []
+        self.work = plain()
+        self.work.setWordWrap(True)
+        self.work.setStyleSheet("color:#c1dbef; background:#102232; padding:8px; border-radius:6px;")
+        self.work.hide()
+        body.addWidget(self.work)
+        self.work_timer = QTimer(self, interval=500)
+        self.work_timer.timeout.connect(self._progress)
+        self.focus = plain()
+        self.focus.setWordWrap(True)
+        self.focus.setStyleSheet("color:#71e0ed; font-size:14px; font-weight:600;")
+        body.addWidget(self.focus)
+        for index in range(3):
+            card = QWidget()
+            card.setObjectName("priority")
+            card.setStyleSheet("QWidget#priority {background:#132738; border-radius:8px;}"
+                               "QLabel {background:transparent;}")
+            row = QHBoxLayout(card)
+            labels = QVBoxLayout()
+            labels.setSpacing(2)
+            reason = plain()
+            reason.setObjectName("reason")
+            reason.setStyleSheet("color:#82cbd8; font-size:11px;")
+            labels.addWidget(reason)
+            title = plain()
+            title.setStyleSheet("font-size:14px; font-weight:600;")
+            title.setWordWrap(True)
+            labels.addWidget(title)
+            row.addLayout(labels, 1)
+            button = QPushButton()
+            button.setMinimumWidth(98)
+            button.clicked.connect(lambda _, i=index: self._pick(i))
+            row.addWidget(button)
+            body.addWidget(card)
+            card.hide()
+            self.pick_rows.append((card, title, button))
         self.section = {}
         for key in ("today", "scheduled", "jarvis", "specialists", "pc", "weather"):
             row = plain()
             row.setWordWrap(True)
             row.setTextFormat(Qt.TextFormat.PlainText)
             self.section[key] = row
-            self.layout.addWidget(row)
+            body.addWidget(row)
         self.rows = [self.section["today"]]                     # older callers read the first row
-        self.layout.addStretch(1)
+        body.addStretch(1)
         buttons = QHBoxLayout()
         self.refresh_button = QPushButton("Refresh")
         self.refresh_button.clicked.connect(lambda: self.refresh(self.enabled()))     # the off switch still applies
@@ -161,15 +209,51 @@ class World(QDialog):
             buttons.addWidget(b)
         buttons.addStretch(1)
         self.layout.addLayout(buttons)
-        self.cached = (None, [])
         self.generation = 0             # a newer refresh, or switching off, discards older background results
         self.weather_token, self.weather_city = 0, ""
         self.loaded.connect(self._on_loaded)
         self.weather_ready.connect(self._on_weather)
 
+    def hideEvent(self, event):
+        self.work_timer.stop()
+        super().hideEvent(event)
+
+    def showEvent(self, event):
+        super().showEvent(event)
+        if self.enabled():
+            self.work_timer.start()
+
+    def _progress(self):
+        from core.presentation import task_snapshot, current_task_progress
+        task, _ = task_snapshot()
+        visible = bool(self.enabled() and task and task.status in {"RUNNING", "WAITING_CONFIRMATION", "STOP_REQUESTED"})
+        self.work.setVisible(visible)
+        self.work.setText(current_task_progress() if visible else "")
+
+    def _pick(self, index):
+        if self.enabled() and self.activate_pick and index < len(self.picks):
+            try:
+                message = self.activate_pick(self.picks[index])
+            except (OSError, DatabaseError):
+                message = "Could not check that item. Refresh and try again."
+            if message:
+                self.focus.setText(message)
+            else:
+                self.hide()
+
     def refresh(self, enabled=True):
         today = date.today()
+        self.picks = []
+        self.focus.clear()
+        for card, title, button in self.pick_rows:
+            card.hide()
+            title.clear()
+            button.setToolTip("")
+            button.setAccessibleName("")
         if not enabled:
+            self.work_timer.stop()
+            self.work.clear()
+            self.work.hide()
             self.generation += 1
             self.weather_token += 1
             self.heading.setText("Your World is switched off in Experience settings.")
@@ -178,15 +262,11 @@ class World(QDialog):
             self.weather_button.setEnabled(False)
             return
         self.heading.setText(today.strftime("%A, %d %B %Y"))
-        if self.cached[0] == today:
-            items = self.cached[1]
-        else:
-            try:
-                items = Notebook().briefing() or ["No open to-dos or reminders yet."]
-                self.cached = today, items
-            except (OSError, DatabaseError):
-                items = ["Notebook unavailable."]
-        self.section["today"].setText("Today:\n  " + "\n  ".join(items[:5]))
+        self._progress()
+        if self.isVisible():
+            self.work_timer.start()
+        self.focus.setText("Finding your next steps…")
+        self.section["today"].setText("")
         connection, muted = self.status()
         from .world import jarvis_status
         self.section["jarvis"].setText(jarvis_status(connection, muted))
@@ -205,6 +285,14 @@ class World(QDialog):
         def gather():
             from . import world
             data = {}
+            data["picks"], data["unavailable"] = world.picks()
+            shown = {p.target for p in data["picks"] if p.action == "Review"}
+            try:
+                data["today"] = Notebook().briefing(shown) if shown else Notebook().briefing()
+                if not data["today"] and not data["picks"]:
+                    data["today"] = ["No open to-dos or reminders yet."]
+            except (OSError, DatabaseError, ValueError, OverflowError):
+                data["today"] = ["Notebook unavailable."]
             try:
                 data["scheduled"] = [(w.strftime("%a %d %b %H:%M"), m) for w, m in world.scheduled()]
             except Exception:
@@ -219,8 +307,25 @@ class World(QDialog):
         threading.Thread(target=gather, daemon=True, name="ultimate-world").start()
 
     def _on_loaded(self, token, data):
-        if token != self.generation:
+        if token != self.generation or not self.enabled():
             return
+        self.picks = data.get("picks", [])
+        hint = "Up next" if self.picks else "No suggestions yet. Add a to-do in Notes & reminders."
+        if data.get("unavailable"):
+            hint = "Could not check " + ", ".join(data["unavailable"]) + "."
+        self.focus.setText(hint)
+        for pick, (card, title, button) in zip(self.picks, self.pick_rows):
+            text = " ".join(pick.title.split())
+            card.findChild(type(title), "reason").setText(pick.reason)
+            title.setText(text if len(text) <= 88 else text[:85] + "…")
+            button.setText(pick.action)
+            button.setAccessibleName(pick.action + " " + text)
+            button.setToolTip(text)
+            button.setEnabled(self.activate_pick is not None)
+            card.show()
+        other = data.get("today", [])
+        self.section["today"].setText("Today:\n  " + "\n  ".join(other[:5]))
+        self.section["today"].setVisible(bool(other))
         rows = data.get("scheduled")
         if rows is None:
             self.section["scheduled"].setText("Scheduled: reminders folder unavailable.")

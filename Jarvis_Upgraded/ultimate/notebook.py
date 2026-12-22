@@ -32,12 +32,22 @@ class Notebook:
         finally:
             db.close()
 
-    def items(self, query=""):
+    def items(self, query="", *, selected=None):
         query = query[:100].strip()
         with self._db() as db:
             return [dict(row) for row in db.execute('''SELECT * FROM entries WHERE
                 instr(lower(title || ' ' || body || ' ' || category), lower(?)) > 0
-                ORDER BY done, updated DESC LIMIT 150''', (query,))]
+                ORDER BY id IS ? DESC, done, updated DESC LIMIT 150''', (query, selected))]
+
+    def priorities(self):
+        """Read only open titles and IDs. Never claim an alert by looking at it."""
+        if not self.path.exists():
+            return []
+        with self._db() as db:
+            return [dict(row) for row in db.execute('''SELECT id, kind, title, due FROM entries
+                WHERE done=0 AND kind IN ('Reminder','To-do')
+                ORDER BY CASE WHEN due IS NULL THEN 1 WHEN due<=? THEN 0 ELSE 2 END,
+                         due, updated DESC, id DESC LIMIT 3''', (time.time() + 3600,))]
 
     def save(self, *, kind, title, body="", category="", done=False, due=None, id=None, revision=None):
         title, body, category = title.strip(), body.strip(), category.strip()
@@ -96,11 +106,12 @@ class Notebook:
         with self._db() as db:
             db.executemany("UPDATE entries SET alerted=1 WHERE id=? AND due=? AND title=? AND alerted=2", alerts)
 
-    def briefing(self):
+    def briefing(self, exclude=()):
         if not self.path.exists():
             return []
         with self._db() as db:
-            rows = db.execute('''SELECT kind, title, due FROM entries
-                WHERE done=0 AND kind IN ('Reminder','To-do') ORDER BY due IS NULL, due, updated DESC LIMIT 3''')
+            rows = db.execute('''SELECT id, kind, title, due FROM entries
+                WHERE done=0 AND kind IN ('Reminder','To-do') ORDER BY due IS NULL, due, updated DESC LIMIT ?''',
+                              (3 + len(exclude),))
             return [f"{r['kind']} · {r['title']}" + (datetime.fromtimestamp(r['due']).strftime(' · %d %b, %H:%M') if r['due'] else '')
-                    for r in rows]
+                    for r in rows if r["id"] not in exclude][:3]

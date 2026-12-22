@@ -1,3 +1,0 @@
-Loaded local speech
-Guide, protected targets, missing controls and user takeover sent no input
-Freefall executed two scoped steps in order with a simulated UI Automation target

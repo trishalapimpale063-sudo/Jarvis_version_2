@@ -58,30 +58,30 @@ def show_existing() -> bool:
     if platform.system() != "Windows":
         return False
     try:
-        import psutil
-        me = os.getpid()
-        pids = set()
-        for p in psutil.process_iter(["pid", "cmdline"]):
-            cmd = [str(c).lower() for c in (p.info["cmdline"] or [])]
-            if p.info["pid"] != me and cmd and "python" in cmd[0] and any(c.endswith("main.py") for c in cmd):
-                pids.add(p.info["pid"])
-        if not pids:
-            return False
+        import time
+        from ctypes import wintypes
         user32 = ctypes.WinDLL("user32", use_last_error=True)
-        found = []
+        dashboard = []
 
-        @ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+        @ctypes.WINFUNCTYPE(wintypes.BOOL, wintypes.HWND, wintypes.LPARAM)
         def each(hwnd, _lparam):
-            pid = ctypes.c_ulong()
-            user32.GetWindowThreadProcessId(ctypes.c_void_p(hwnd), ctypes.byref(pid))
-            if pid.value in pids and user32.IsWindowVisible(ctypes.c_void_p(hwnd)) and user32.GetWindowTextLengthW(ctypes.c_void_p(hwnd)) > 0:
-                found.append(hwnd)
+            if user32.GetPropW(wintypes.HWND(hwnd), "JarvisPrimeDashboard"):
+                dashboard.append(hwnd)
+                return False
             return True
-        user32.EnumWindows(each, None)
-        if not found:
-            return False
-        hwnd = ctypes.c_void_p(found[0])
-        user32.ShowWindow(hwnd, 9)            # SW_RESTORE
+
+        # A second double-click can arrive while the first launch is loading Qt.
+        # Only the tagged dashboard belongs to JARVIS. Other Python windows
+        # might also have a script called main.py.
+        deadline = time.monotonic() + 15
+        while not dashboard:
+            user32.EnumWindows(each, 0)
+            if not dashboard:
+                if time.monotonic() >= deadline:
+                    return False
+                time.sleep(.12)
+        hwnd = wintypes.HWND(dashboard[0])
+        user32.ShowWindowAsync(hwnd, 9 if user32.IsIconic(hwnd) else 5)
         user32.SetForegroundWindow(hwnd)
         return True
     except Exception as e:

@@ -1,0 +1,62 @@
+{
+  "silence": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.02
+  },
+  "fan": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.01
+  },
+  "musical_tones": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.01
+  },
+  "short": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "open calculator",
+    "ms": 911.01
+  },
+  "soft": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "open calculator",
+    "ms": 699.37
+  },
+  "speech_fan": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "open calculator",
+    "ms": 647.63
+  },
+  "overlap": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "",
+    "ms": 774.64
+  },
+  "other_speech": {
+    "seconds": 2.31,
+    "gate": true,
+    "text": "It is a nice day outside",
+    "ms": 826.0
+  },
+  "long": {
+    "seconds": 4.37,
+    "gate": true,
+    "text": "open chrome with my college profile and find my physics notes",
+    "ms": 1056.25
+  },
+  "stop": {
+    "seconds": 1.76,
+    "gate": true,
+    "text": "stop speaking",
+    "ms": 940.59
+  }
+}

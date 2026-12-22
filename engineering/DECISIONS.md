@@ -4,6 +4,33 @@ Each record states the decision, the alternatives considered and the evidence it
 
 ---
 
+## ADR-016 · Voice enrolment: a local pitch and vocal-tract check that can only add a confirmation (21 Dec 2026)
+
+**Context.** The owner's main complaint is JARVIS acting on other people's voices. The 21 Dec upgrade (reports 01–14,
+done by another tool) built the Ctrl+Space bar but left speaker enrolment NOT IMPLEMENTED: no trained verifier was
+installed, and installing one needs approval.
+
+**Decision.** Add `core/voice_print.py`, numpy only. It compares two measurements: median pitch, and the shift of the
+spectral resonance pattern on a log-frequency axis (vocal-tract length). The command bar uses it in one place. A
+transcript in a clearly different voice is shown for Enter instead of running. Emergency phrases are exempt. Nothing
+changes until the owner enrols.
+
+**Alternatives.**
+1. *MFCC statistics with a Gaussian divergence.* Measured first. It rejected the owner on 62% of trials (100% on
+   clean speech), because noise moved the statistics more than the speaker did. Discarded.
+2. *A trained embedding model (ECAPA, x-vector, Resemblyzer).* Better accuracy, but it is a new dependency plus a
+   model download, which needs approval. It is still not security.
+3. *Blocking on mismatch.* Rejected. With a 7% false-reject rate near the laptop, blocking would lock the owner out.
+   Review costs one key press.
+
+**Evidence.** 5,400 simulated comparisons (two Windows voices at three playback rates, five noise conditions, the
+bar's real noise filter) in `Jarvis_Upgraded/reports/voice-print-20261221/`. Owner wrongly flagged 0–7% near the
+laptop and 24% across the room. Opposite-sex voices accepted 0–3%. Near-twin voices accepted 7–27%. No real voice
+was tested.
+
+**Consequences.** One file of about 120 numbers per owner, which is personal data and is deletable from the bar.
+The live conversation path is not checked, because it streams audio to Gemini and can't hold a sentence for review.
+
 ## ADR-015 · OpenJarvis capabilities adapted, not imported (10 Dec 2026)
 
 **Context.** The comparison with OpenJarvis (rated 8.2 vs JARVIS 6.7 on 9 Dec) and `FEATURE_PARITY_MATRIX.md` listed

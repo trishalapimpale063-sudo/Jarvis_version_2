@@ -16,8 +16,10 @@
 
 ## What's inside
 
+Say **Brief me** to see reminders, unfinished research and suggestions in **Your World**. See the [quick guide and Stonic reel review](STONIC_REVIEW.md).
 
-Say “initialize my free fall” for [Freefall mode](FREEFALL_WINDOWS.md): the Freefall agent does what you ask on the whole desktop. See [App memory and multi-step research](APP_MEMORY_AND_TASKS.md) for app memory and research.
+
+Say “initialize my free fall” to open the [Freefall cursor](FREEFALL_WINDOWS.md) from the D drive. See [App memory and multi-step research](APP_MEMORY_AND_TASKS.md) for app memory and research.
 
 ```
 Jarvis_Upgraded/      The JARVIS desktop assistant (voice, screen, apps, tasks, memory, integrations)

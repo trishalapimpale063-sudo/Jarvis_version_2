@@ -42,4 +42,4 @@ If a connection fails, type **pending research** to see unfinished topics. Type 
 
 ## Freefall
 
-Freefall now runs as a desktop agent: see [Freefall mode](FREEFALL_WINDOWS.md). JARVIS's multi-step queue keeps using its copy of Freefall's MIT-licensed SQLite task store (`core/freefall_tasks.py`), so ordinary task sequencing needs no Freefall process.
+The [Freefall cursor](FREEFALL_WINDOWS.md) runs separately. JARVIS can queue research even when the cursor is closed.

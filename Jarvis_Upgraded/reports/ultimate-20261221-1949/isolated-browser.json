@@ -1,0 +1,12 @@
+{
+  "starts": 1,
+  "results": [
+    "[ASK_USER] I could not find one Google Chrome profile called 'Demo T'. The profiles are: Demo, Demo Two. Which one should I open?",
+    "[ASK_USER] I could not find one Google Chrome profile called 'missing'. The profiles are: Demo, Demo Two. Which one should I open?",
+    "Launch requested for Google Chrome (college profile).",
+    "Unverified. Launch already requested. Waiting for the browser. Do not launch again."
+  ],
+  "blank_html": true,
+  "exit": 0,
+  "correct_folder": true
+}

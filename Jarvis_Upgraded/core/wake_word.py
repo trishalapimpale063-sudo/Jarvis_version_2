@@ -30,6 +30,9 @@ WAKE_MODEL = "hey_jarvis"
 DEFAULT_THRESHOLD = 0.5
 # Mic frames arrive at 16 kHz int16; this is just the detector's input rate.
 SAMPLE_RATE = 16000
+# After a detection, audio this long is skipped and the model is then cleared. One "Hey Jarvis" kept
+# the score above the threshold for about 20 microphone blocks (measured 21 Dec 2026).
+COOLDOWN_SAMPLES = SAMPLE_RATE
 
 
 def is_installed() -> bool:
@@ -120,6 +123,13 @@ class WakeWordDetector:
         self._running = False
         self._model = None
         self._ready = False
+        self._cooldown = 0
+        self._reset_pending = False
+
+    def reset(self) -> None:
+        """Forget audio heard so far (call when JARVIS goes back to sleep). Applied by the detector
+        thread before its next prediction, so it never races predict()."""
+        self._reset_pending = True
 
     def start(self) -> bool:
         """Load the model and spawn the inference thread. Returns True on success.
@@ -169,34 +179,60 @@ class WakeWordDetector:
             pass
 
     def _loop(self) -> None:
-        import numpy as np
         while self._running:
+            frame = self._queue.get()
+            if frame is None or not self._running:
+                break
             try:
-                frame = self._queue.get()
-                if frame is None or not self._running:
-                    break
-                scores = self._model.predict(np.asarray(frame, dtype=np.int16))
-                score = 0.0
-                if isinstance(scores, dict):
-                    # match the jarvis model regardless of exact key suffix
-                    for k, v in scores.items():
-                        if "jarvis" in k.lower():
-                            score = max(score, float(v))
-                    if score == 0.0 and scores:
-                        score = max(float(v) for v in scores.values())
-                if score >= self._threshold:
-                    # drain any backlog so we don't double-fire on the same utterance
-                    self._drain()
-                    try:
-                        self._on_detect()
-                    except Exception as e:
-                        self._logger(f"Wake word: on_detect error — {e}")
+                self._process(frame)
             except Exception as e:
                 self._logger(f"Wake word: inference error — {e}")
 
+    def _process(self, frame) -> bool:
+        """Score one microphone block. True when it fired on_detect."""
+        import numpy as np
+        model = self._model                     # stop() may clear it from another thread
+        if model is None:
+            return False
+        if self._cooldown > 0:
+            # The rest of the sentence that woke it is not scored, and the model starts clean afterwards.
+            self._cooldown -= len(frame)
+            if self._cooldown <= 0:
+                model.reset()
+            return False
+        if self._reset_pending:
+            self._reset_pending = False
+            model.reset()
+        scores = model.predict(np.asarray(frame, dtype=np.int16))
+        score = 0.0
+        if isinstance(scores, dict):
+            # match the jarvis model regardless of exact key suffix
+            for k, v in scores.items():
+                if "jarvis" in k.lower():
+                    score = max(score, float(v))
+            if score == 0.0 and scores:
+                score = max(float(v) for v in scores.values())
+        if score < self._threshold:
+            return False
+        # Fire once per utterance. Draining the queue alone was not enough: the model's own buffers
+        # still held the phrase, so it fired 20-22 times per "Hey Jarvis", and when JARVIS went back
+        # to sleep the stale phrase woke it again at once with no one speaking (19 frames at 0.99 on
+        # quiet room tone, 21 Dec 2026).
+        self._drain()
+        model.reset()
+        self._cooldown = COOLDOWN_SAMPLES
+        try:
+            self._on_detect()
+        except Exception as e:
+            self._logger(f"Wake word: on_detect error — {e}")
+        return True
+
     def _drain(self) -> None:
+        """Drop queued audio, but keep stop()'s marker: swallowing it left the thread waiting forever."""
         try:
             while True:
-                self._queue.get_nowait()
-        except Exception:
+                if self._queue.get_nowait() is None:
+                    self._queue.put_nowait(None)
+                    return
+        except queue.Empty:
             pass

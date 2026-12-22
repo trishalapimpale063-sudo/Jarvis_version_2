@@ -350,21 +350,25 @@ def _site_result(res: dict, name: str) -> str:
     return res["summary"]
 
 
-def _open_browser(browser: str, profile: str, wait_for_window: bool) -> str | None:
+def _open_browser(browser: str, profile: str, wait_for_window: bool, site="") -> str | None:
     """Chrome / Edge / Brave started on a profile, so the "Who's using Chrome?" picker never blocks the next step.
     None = this is not a browser request JARVIS handles itself (the normal launcher is used)."""
     from core import app_index
     key = "edge" if "edge" in browser.lower() else "brave" if "brave" in browser.lower() else "chrome"
+    from core import profiles
     path = app_index.find_browser(key)
+    folder=""
+    buttons={}
     label = {"chrome": "Google Chrome", "edge": "Microsoft Edge", "brave": "Brave"}[key]
     if not path:
-        return None
+        return f"Could not find {label}." if profile or site else None
     if profile and _PRIVATE.match(profile):
         flag = "--guest" if profile.lower() == "guest" else "--inprivate" if key == "edge" else "--incognito"
         cmd = [path, flag]
         profile = "guest" if flag == "--guest" else "private"
     elif profile:
-        folder = app_index.profile_folder(key, profile)
+        buttons=profiles.chooser(key)
+        folder = profiles.resolve(key,profile,list(buttons))
         if not folder:
             names = sorted({lbl for _f, lbl in app_index.browser_profiles(key)[0]})
             listed = f" The profiles are: {', '.join(names)}." if names else ""
@@ -372,17 +376,34 @@ def _open_browser(browser: str, profile: str, wait_for_window: bool) -> str | No
         cmd = [path, f"--profile-directory={folder}"]
     else:
         cmd = app_index.browser_command(key, path)
-        if len(cmd) == 1:                         # one profile: no picker, so the normal launcher is fine
-            return None
-    try:
+        folder=profiles.resolve(key,"")
+    if site:
+        cmd.append(site)
+    def launch():
+        if not site and folder in buttons:
+            buttons[folder].invoke()
+            return
         subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    if not site and not _PRIVATE.match(profile) and profiles.existing(key,folder):
+        return f"Focused {label}"+(f" ({profile} profile)." if profile else ".")
+    try:
+        pending=profiles.reserve(path,folder or profile,site,launch)
+        if pending:
+            return pending
     except OSError as e:
         return f"Failed to open {label}: {e}"
     who = f" ({profile} window)" if profile in ("private", "guest") else f" ({profile} profile)" if profile else ""
     if not wait_for_window:
         return f"Launch requested for {label}{who}."
-    return _opened_msg(f"{label}{who}", _confirm_window(label, Path(path).stem, extra_queries=(Path(path).name,)))
+    win=_confirm_window(label, Path(path).stem, extra_queries=(Path(path).name,))
+    if folder and getattr(win,"hwnd",0) and not profiles.existing(key,folder):
+        return f"Unverified. Launch requested for {label}{who}. Check the profile icon before continuing."
+    if site:
+        return f"Unverified. Launch requested for YouTube in {label}{who}. Check the active tab."
+    if win is None or win=="unverified":
+        return f"Unverified. Launch requested for {label}{who}. Do not repeat while it starts."
+    return _opened_msg(f"{label}{who}", win)
 
 
 def _open_windows_smart(app_name: str, normalized: str, allow_web: bool = True, *, wait_for_window: bool = True) -> str:
@@ -403,9 +424,11 @@ def _open_windows_smart(app_name: str, normalized: str, allow_web: bool = True, 
         if not allow_web:
             return f"'{app_name}' is a web address, not an installed app."
         return _site_result(sites.open_page(url, wait=8.0 if wait_for_window else 0.0), "")
-    bp = _BROWSER_PROFILE.match(app_name.strip())
+    youtube = app_name.casefold().startswith("youtube in ")
+    bp = _BROWSER_PROFILE.match(app_name[11:].strip() if youtube else app_name.strip())
     if bp:
-        handled = _open_browser(bp.group("b"), (bp.group("p") or bp.group("p2") or "").strip(), wait_for_window)
+        handled = _open_browser(bp.group("b"), (bp.group("p") or bp.group("p2") or "").strip(), wait_for_window,
+                                "https://www.youtube.com/" if youtube else "")
         if handled is not None:
             return handled
     site = sites.find(app_name) or sites.find(normalized)
@@ -479,6 +502,10 @@ def open_app(
     wait_for_window: bool = True,
 ) -> str:
     app_name = (parameters or {}).get("app_name", "").strip()
+    if app_name.casefold().startswith("my ") and app_name.casefold().endswith(" folder"):
+        from core import places
+        if alias:=places.name(app_name):
+            return places.launch(alias)
 
     if not app_name:
         return "No application name provided."

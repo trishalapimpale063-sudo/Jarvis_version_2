@@ -86,7 +86,7 @@ def answer_question(parameters=None, response=None, player=None, session_memory=
         return ("[SCREEN_READ] My written-answer models are unavailable right now, so answer this yourself, clearly and correctly. "
                 "Your spoken words are being written into the small box on the user's screen as you talk.\n" + question[:4500])
     return ("[SPEAK_THIS] The full written answer is now on the user's screen in a small box"
-            f" (solved with {out['provider']}). Say this short version in the user's language, warmly, and add nothing else: "
+            f" (solved with {out['provider']}). Say this short version in the allowed conversation language, warmly, and add nothing else: "
             f"\"{out['spoken']}\"")
 
 

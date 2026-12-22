@@ -1,4 +1,4 @@
-"""Shared label, role and geometry matching for Skydive and the desktop reader.
+"""Label, role and geometry matching for the desktop reader.
 
 Coordinates stay in physical desktop pixels, including negative monitor origins.
 An ambiguous request must never be resolved by enumeration order.

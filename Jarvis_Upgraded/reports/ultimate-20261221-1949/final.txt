@@ -1,0 +1,706 @@
+Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-n81vto8q
+........................................................................ [  3%]
+........................................................................ [  7%]
+........................................................................ [ 10%]
+........................................................................ [ 14%]
+........................................................................ [ 17%]
+........................................................................ [ 21%]
+................EEEEEEE................................................. [ 24%]
+........................................................................ [ 28%]
+........................................................................ [ 31%]
+.....................................................F.................. [ 35%]
+........................................................................ [ 38%]
+........................................................................ [ 42%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 53%]
+................................................EEE..................... [ 56%]
+.......................................................F................ [ 60%]
+......F................................................................. [ 63%]
+........................................................................ [ 67%]
+....EEE.FFFFFFFF........................................................ [ 70%]
+........................................................................ [ 74%]
+........................................................................ [ 77%]
+........................................................................ [ 81%]
+........................................................................ [ 85%]
+.........................................................s.............. [ 88%]
+........................................EE.............................. [ 92%]
+........................................................ [ 94%]
+..........................FFFFF...F..........................FFFFF...... [ 98%]
+................................                                       [100%]
+=================================== ERRORS ====================================
+_ ERROR at setup of test_skin_switches_on_follows_new_widgets_and_restores_exactly _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Classic JARVIS] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Minimal AI] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Neural Intelligence] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Voice dots] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Original HUD] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_other_presets_do_not_touch_the_window_style[Voice orb] _
+tests\test_claude_skin.py:19: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+____ ERROR at setup of test_settings_rename_reaches_chat_voice_and_restart ____
+tests\test_orb_chat.py:25: in desktop
+    win = ui.MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_________ ERROR at setup of test_send_transition_stream_and_new_chat __________
+tests\test_orb_chat.py:25: in desktop
+    win = ui.MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_____________ ERROR at setup of test_preset_switch_and_still_mode _____________
+tests\test_orb_chat.py:25: in desktop
+    win = ui.MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_minimized_deadline_alert_waits_for_explicit_acknowledgement _
+tests\test_realtime_reminders.py:39: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+__ ERROR at setup of test_notes_save_delete_and_lock_recompute_next_deadline __
+tests\test_realtime_reminders.py:39: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ ERROR at setup of test_original_hud_can_reopen_later_and_acknowledge_only_displayed_batch _
+tests\test_realtime_reminders.py:39: in window
+    win = MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_____________ ERROR at setup of test_typing_while_the_log_is_busy _____________
+tests\test_ui_latency.py:17: in desktop
+    win = ui.MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+___ ERROR at setup of test_a_streaming_reply_updates_in_place_and_is_faster ___
+tests\test_ui_latency.py:17: in desktop
+    win = ui.MainWindow("face.png")
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+================================== FAILURES ===================================
+_____________ TestEndToEndFullFlow.test_complete_15_step_workflow _____________
+tests\test_end_to_end_full_flow.py:49: in test_complete_15_step_workflow
+    win = MainWindow(self.face_path)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+---------------------------- Captured stdout call -----------------------------
+
+=== STARTING 15-STEP END-TO-END VERIFICATION WORKFLOW ===
+______________ test_ultimate_panel_health_direct_chat_and_visual ______________
+tests\test_prime.py:209: in test_ultimate_panel_health_direct_chat_and_visual
+    assert child.returncode == 0, child.stdout[-1800:]
+E   AssertionError: b'\r
+E                                        "::test_ultimate_panel_health_direct_chat_and_visual"],\r
+E                       ...============\r
+E     FAILED tests/test_prime.py::test_ultimate_panel_health_direct_chat_and_visual\r
+E     1 failed in 1.78s\r
+E     '
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\Asus\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_...r\nFAILED tests/test_prime.py::test_ultimate_panel_health_direct_chat_and_visual\r\n1 failed in 1.78s\r\n', stderr=b'').returncode
+____________ test_build_from_composer_appears_in_project_controls _____________
+tests\test_prime_repair.py:143: in test_build_from_composer_appears_in_project_controls
+    assert child.returncode == 0, (child.stdout + child.stderr)[-2200:]
+E   AssertionError: b'            "-m",\r
+E                         "pytest",\r
+E                         "-q",\r
+E                         str(Path(__fi...==\r
+E     FAILED tests/test_prime_repair.py::test_build_from_composer_appears_in_project_controls\r
+E     1 failed in 1.72s\r
+E     '
+E   assert 1 == 0
+E    +  where 1 = CompletedProcess(args=['C:\\Users\\Asus\\AppData\\Local\\Microsoft\\WindowsApps\\PythonSoftwareFoundation.Python.3.13_...tests/test_prime_repair.py::test_build_from_composer_appears_in_project_controls\r\n1 failed in 1.72s\r\n', stderr=b'').returncode
+__________________ TestRedesignedUI.test_01_layout_structure __________________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+__________ TestRedesignedUI.test_02_holographic_background_elements ___________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+___________ TestRedesignedUI.test_03_single_persistent_conversation ___________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_________ TestRedesignedUI.test_04_message_rendering_and_code_blocks __________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_____________ TestRedesignedUI.test_05_composer_and_voice_states ______________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+__________________ TestRedesignedUI.test_06_sidebar_features __________________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_______ TestRedesignedUI.test_07_preserve_all_settings_in_settings_hub ________
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ TestRedesignedUI.test_long_history_pages_and_searches_in_chronological_order _
+tests\test_redesigned_ui.py:80: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+________ TestUiUpgrade.test_chat_bubble_is_tall_enough_for_its_content ________
+tests\test_upgrade_features.py:469: in setUp
+    self.ui, self.win, self.app = _shared_window()
+                                  ^^^^^^^^^^^^^^^^
+tests\test_upgrade_features.py:462: in _shared_window
+    _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+________ TestUiUpgrade.test_gemini_is_required_on_a_brand_new_install _________
+tests\test_upgrade_features.py:469: in setUp
+    self.ui, self.win, self.app = _shared_window()
+                                  ^^^^^^^^^^^^^^^^
+tests\test_upgrade_features.py:462: in _shared_window
+    _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ TestUiUpgrade.test_key_screen_shows_once_keeps_old_settings_and_never_returns _
+tests\test_upgrade_features.py:469: in setUp
+    self.ui, self.win, self.app = _shared_window()
+                                  ^^^^^^^^^^^^^^^^
+tests\test_upgrade_features.py:462: in _shared_window
+    _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+________ TestUiUpgrade.test_popup_streams_markdown_and_asks_followups _________
+tests\test_upgrade_features.py:469: in setUp
+    self.ui, self.win, self.app = _shared_window()
+                                  ^^^^^^^^^^^^^^^^
+tests\test_upgrade_features.py:462: in _shared_window
+    _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_ TestUiUpgrade.test_streaming_chat_bubble_and_mood_chip_through_the_event_path _
+tests\test_upgrade_features.py:469: in setUp
+    self.ui, self.win, self.app = _shared_window()
+                                  ^^^^^^^^^^^^^^^^
+tests\test_upgrade_features.py:462: in _shared_window
+    _SHARED["ui"], _SHARED["win"] = ui, ui.MainWindow("face.png")
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+___ TestStability.test_result_that_finishes_after_a_disconnect_is_not_lost ____
+tests\test_upgrade_features.py:614: in test_result_that_finishes_after_a_disconnect_is_not_lost
+    self.assertEqual(self.jarvis._orphan_results, [("system_status", "CPU 12%")])      # parked, to be announced after reconnect
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   AssertionError: Lists differ: [] != [('system_status', 'CPU 12%')]
+E   
+E   Second list contains 1 additional elements.
+E   First extra element 0:
+E   ('system_status', 'CPU 12%')
+E   
+E   - []
+E   + [('system_status', 'CPU 12%')]
+---------------------------- Captured stdout call -----------------------------
+[Actions] Action loaded: ai_usage (ai_usage.py)
+[Actions] Action loaded: air_cursor (air_cursor_control.py)
+[Actions] Action loaded: browser_control (browser_control.py)
+[Actions] Action loaded: navigate_browser (browser_control.py)
+[Actions] Action loaded: click_browser_element (browser_control.py)
+[Actions] Action loaded: fill_browser_field (browser_control.py)
+[Actions] Action loaded: inspect_page (browser_control.py)
+[Actions] Action loaded: code_helper (code_helper.py)
+[Actions] Action loaded: code_workspace (code_workspace.py)
+[Actions] Action loaded: computer_control (computer_control.py)
+[Actions] Action loaded: observe_screen (computer_control.py)
+[Actions] Action loaded: click_element (computer_control.py)
+[Actions] Action loaded: type_text (computer_control.py)
+[Actions] Action loaded: press_key (computer_control.py)
+[Actions] Action loaded: scroll (computer_control.py)
+[Actions] Action loaded: computer_settings (computer_settings.py)
+[Actions] Action loaded: desktop_control (desktop.py)
+[Actions] Action loaded: desktop_skill (desktop_skill.py)
+[Actions] Action loaded: dev_agent (dev_agent.py)
+[Actions] Action loaded: email_control (email_control.py)
+[Actions] Action loaded: search_email (email_control.py)
+[Actions] Action loaded: open_email (email_control.py)
+[Actions] Action loaded: compose_email (email_control.py)
+[Actions] Action loaded: send_email (email_control.py)
+[Actions] Action loaded: file_controller (file_controller.py)
+[Actions] Action loaded: open_file (file_controller.py)
+[Actions] Action loaded: find_file (file_controller.py)
+[Actions] Action loaded: find_folder (file_controller.py)
+[Actions] Action loaded: create_folder (file_controller.py)
+[Actions] Action loaded: move_file (file_controller.py)
+[Actions] Action loaded: rename_file (file_controller.py)
+[Actions] Action loaded: search_files (file_finder.py)
+[Actions] Action loaded: open_found_file (file_finder.py)
+[Actions] Action loaded: file_processor (file_processor.py)
+[Actions] Action loaded: flight_finder (flight_finder.py)
+[Actions] Action loaded: freefall (freefall_control.py)
+[Actions] Action loaded: game_updater (game_updater.py)
+[Actions] Action loaded: knowledge_base (knowledge_base.py)
+[Actions] Action loaded: llm_council (llm_council.py)
+[Actions] Action loaded: long_task (long_task.py)
+[Actions] Action loaded: manage_memory (manage_memory.py)
+[Actions] Action loaded: manage_schedule (manage_schedule.py)
+[Actions] Action loaded: play_media (media_player.py)
+[Actions] Action loaded: open_app (open_app.py)
+[Actions] Action loaded: reminder (reminder.py)
+[Actions] Action loaded: routines (routines.py)
+[Actions] Action loaded: close_answer_box (screen_agent.py)
+[Actions] Action loaded: answer_question (screen_agent.py)
+[Actions] Action loaded: ui_task (screen_agent.py)
+[Actions] Action loaded: send_message (send_message.py)
+[Actions] Action loaded: silent_mode (silent_mode.py)
+[Actions] Action loaded: task_executor (task_executor.py)
+[Actions] Action loaded: weather_report (weather_report.py)
+[Actions] Action loaded: web_search (web_search.py)
+[Actions] Action loaded: windows_control (windows_control.py)
+[Actions] Action loaded: open_application (windows_control.py)
+[Actions] Action loaded: switch_window (windows_control.py)
+[Actions] Action loaded: get_active_window (windows_control.py)
+[Actions] Action loaded: youtube_video (youtube_video.py)
+[Actions] Action discovery complete: 59 active.
+[Plugins] Plugin loaded: quantum_analysis (quantum_analysis.py)
+[Plugins] Plugin discovery complete: 1 active, 0 rejected, 1 total.
+[Integrations] 10 connectors, 0 tools available
+[JARVIS Conn] 👂 Recv started
+[JARVIS 20:21:24.064] [08] GEMINI_RESPONSE_RECEIVED recv_loop_alive first_server_event
+[JARVIS] 📞 system_status
+[JARVIS 20:21:24.064] [09] TOOL_CALL_RECEIVED name=system_status
+[JARVIS Conn] 👂 Recv stream closed by server.
+[JARVIS Conn] 🌐 Reconnect requested (keep_context=True, reason='server_stream_closed')
+____ TestVoiceMuteAndTranscription.test_01_tool_declaration_mute_assistant ____
+tests\test_voice_mute_and_transcription.py:23: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+___ TestVoiceMuteAndTranscription.test_03_speech_transcription_into_chatbox ___
+tests\test_voice_mute_and_transcription.py:23: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+__ TestVoiceMuteAndTranscription.test_04_voice_command_stop_listening_mutes ___
+tests\test_voice_mute_and_transcription.py:23: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_______ TestVoiceMuteAndTranscription.test_05_composer_text_submission ________
+tests\test_voice_mute_and_transcription.py:23: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+_________ TestVoiceMuteAndTranscription.test_mute_command_recognition _________
+tests\test_voice_mute_and_transcription.py:23: in setUp
+    self.win = MainWindow(self.face_path)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+ui.py:4953: in __init__
+    self._ultimate = Panel(self, self._ultimate_button)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ultimate\panel.py:156: in __init__
+    self.apply(self.prefs)
+ultimate\panel.py:294: in apply
+    self.refresh()
+ultimate\panel.py:379: in refresh
+    if self._tick_timer.interval()!=150:
+       ^^^^^^^^^^^^^^^^
+E   AttributeError: 'Panel' object has no attribute '_tick_timer'
+=========================== short test summary info ===========================
+SKIPPED [1] tests\test_straight_quick_screen.py:260: 13 Nov 2026: this test itself aborts the pytest process (Qt fatal error), although the same steps pass when run as a plain script. Not resolved; the guard in ui.py is covered by test_voice_mute_and_transcription.py.
+ERROR tests/test_claude_skin.py::test_skin_switches_on_follows_new_widgets_and_restores_exactly
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Classic JARVIS]
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Minimal AI]
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Neural Intelligence]
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Voice dots]
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Original HUD]
+ERROR tests/test_claude_skin.py::test_other_presets_do_not_touch_the_window_style[Voice orb]
+ERROR tests/test_orb_chat.py::test_settings_rename_reaches_chat_voice_and_restart
+ERROR tests/test_orb_chat.py::test_send_transition_stream_and_new_chat - Attr...
+ERROR tests/test_orb_chat.py::test_preset_switch_and_still_mode - AttributeEr...
+ERROR tests/test_realtime_reminders.py::test_minimized_deadline_alert_waits_for_explicit_acknowledgement
+ERROR tests/test_realtime_reminders.py::test_notes_save_delete_and_lock_recompute_next_deadline
+ERROR tests/test_realtime_reminders.py::test_original_hud_can_reopen_later_and_acknowledge_only_displayed_batch
+ERROR tests/test_ui_latency.py::test_typing_while_the_log_is_busy - Attribute...
+ERROR tests/test_ui_latency.py::test_a_streaming_reply_updates_in_place_and_is_faster
+FAILED tests/test_end_to_end_full_flow.py::TestEndToEndFullFlow::test_complete_15_step_workflow
+FAILED tests/test_prime.py::test_ultimate_panel_health_direct_chat_and_visual
+FAILED tests/test_prime_repair.py::test_build_from_composer_appears_in_project_controls
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_01_layout_structure
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_02_holographic_background_elements
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_03_single_persistent_conversation
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_04_message_rendering_and_code_blocks
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_05_composer_and_voice_states
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_06_sidebar_features
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_07_preserve_all_settings_in_settings_hub
+FAILED tests/test_redesigned_ui.py::TestRedesignedUI::test_long_history_pages_and_searches_in_chronological_order
+FAILED tests/test_upgrade_features.py::TestUiUpgrade::test_chat_bubble_is_tall_enough_for_its_content
+FAILED tests/test_upgrade_features.py::TestUiUpgrade::test_gemini_is_required_on_a_brand_new_install
+FAILED tests/test_upgrade_features.py::TestUiUpgrade::test_key_screen_shows_once_keeps_old_settings_and_never_returns
+FAILED tests/test_upgrade_features.py::TestUiUpgrade::test_popup_streams_markdown_and_asks_followups
+FAILED tests/test_upgrade_features.py::TestUiUpgrade::test_streaming_chat_bubble_and_mood_chip_through_the_event_path
+FAILED tests/test_upgrade_features.py::TestStability::test_result_that_finishes_after_a_disconnect_is_not_lost
+FAILED tests/test_voice_mute_and_transcription.py::TestVoiceMuteAndTranscription::test_01_tool_declaration_mute_assistant
+FAILED tests/test_voice_mute_and_transcription.py::TestVoiceMuteAndTranscription::test_03_speech_transcription_into_chatbox
+FAILED tests/test_voice_mute_and_transcription.py::TestVoiceMuteAndTranscription::test_04_voice_command_stop_listening_mutes
+FAILED tests/test_voice_mute_and_transcription.py::TestVoiceMuteAndTranscription::test_05_composer_text_submission
+FAILED tests/test_voice_mute_and_transcription.py::TestVoiceMuteAndTranscription::test_mute_command_recognition
+22 failed, 1994 passed, 1 skipped, 18 warnings, 15 errors, 18 subtests passed in 280.20s (0:04:40)
+Could not fully remove test workspace (a file is still in use): D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-n81vto8q

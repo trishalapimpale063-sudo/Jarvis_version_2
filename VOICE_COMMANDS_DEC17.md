@@ -4,7 +4,7 @@ Added 17 December 2026. Restart JARVIS once to load them. Every command works by
 
 ## "Hey Jarvis, initialize my free fall"
 
-Freefall mode: the real Freefall agent does what you ask on the whole desktop, one task after another, while JARVIS keeps listening. “Stop free fall” ends it and Esc twice stops a task. Full guide: [Freefall mode](FREEFALL_WINDOWS.md). (The one-window Freefall panel and Skydive were removed on 17 Dec 2026.)
+JARVIS opens the [Freefall cursor](FREEFALL_WINDOWS.md). Speak to it when ready. Choose **Quit Freefall** from its tray menu to give the microphone back to JARVIS.
 
 ## LLM Council
 

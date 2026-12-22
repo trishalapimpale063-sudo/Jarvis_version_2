@@ -14,6 +14,8 @@ CLAUDE_PRESETS = tuple(name for name in PRESETS if name.startswith("Claude style
 PALETTES = {"Ion Blue": "#57d8ec", "Deep Violet": "#a6adff", "Aurora": "#8de7c2"}
 STYLES = {"Current style": "", "Concise": "Lead with the answer and keep the wording short.",
           "Conversational": "Use natural, conversational language and short paragraphs.",
+          "Study coach": "Explain one idea at a time with a small example. If the user is stuck, offer one concrete next step. When they ask for the answer, give it first.",
+          "Project partner": "Lead with the outcome, flag what is still unverified, and suggest the most useful next action. Keep updates short during tasks.",
           "Step by step": "Break multi-part explanations into clearly ordered steps."}
 POWER = {"Normal": 33, "Low power": 100, "Still": 0}
 CORNERS = ("Bottom right", "Bottom left", "Top right", "Top left")

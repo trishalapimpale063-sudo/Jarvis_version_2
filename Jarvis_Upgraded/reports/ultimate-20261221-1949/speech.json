@@ -1,0 +1,62 @@
+{
+  "silence": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.01
+  },
+  "fan": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.0
+  },
+  "musical_tones": {
+    "seconds": 1.93,
+    "gate": false,
+    "text": "",
+    "ms": 0.0
+  },
+  "short": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "All the calculator",
+    "ms": 1056.1
+  },
+  "soft": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "Open calculator",
+    "ms": 637.01
+  },
+  "speech_fan": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "Open calculator",
+    "ms": 699.99
+  },
+  "overlap": {
+    "seconds": 1.93,
+    "gate": true,
+    "text": "",
+    "ms": 716.69
+  },
+  "other_speech": {
+    "seconds": 2.31,
+    "gate": true,
+    "text": "It is a nice day outside",
+    "ms": 621.85
+  },
+  "long": {
+    "seconds": 4.37,
+    "gate": true,
+    "text": "Open crow with my college profile in find my physics notes",
+    "ms": 724.08
+  },
+  "stop": {
+    "seconds": 1.76,
+    "gate": true,
+    "text": "",
+    "ms": 585.12
+  }
+}

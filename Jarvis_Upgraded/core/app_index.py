@@ -440,6 +440,8 @@ def browser_profiles(name: str) -> tuple[list[tuple[str, str]], str]:
     prof = state.get("profile") or {}
     out = []
     for folder, info in (prof.get("info_cache") or {}).items():
+        if not re.fullmatch(r"Default|Profile [0-9]{1,5}",folder) or not isinstance(info,dict):
+            continue
         info = info or {}
         label = str(info.get("gaia_given_name") or info.get("name") or folder)
         out.append((folder, label))
@@ -465,13 +467,18 @@ def profile_folder(browser: str, wanted: str = "") -> str:
 
 
 def browser_command(name: str, path: str, *extra: str, profile: str = "") -> list[str]:
-    folder = profile_folder(name, profile) if (profile or name in _PROFILE_ROOTS) else ""
+    from core.profiles import resolve
+    folder = resolve(name, profile) if (profile or name in _PROFILE_ROOTS) else ""
+    if profile and not folder:
+        raise ValueError("Unresolved browser profile")
     return [path, *( [f"--profile-directory={folder}"] if folder else []), *extra]
 
 
 def open_url(url: str, browser: str = "auto", profile: str = "") -> tuple[bool, str]:
     """Open a URL in the chosen browser. -> (ok, browser name used)."""
     name, path = choose_browser(browser)
+    if profile and not path:
+        return False, name
     try:
         if path:
             subprocess.Popen(browser_command(name, path, url, profile=profile),
@@ -480,6 +487,8 @@ def open_url(url: str, browser: str = "auto", profile: str = "") -> tuple[bool, 
         return bool(webbrowser.open(url)), "default browser"
     except Exception as e:
         print(f"[AppIndex] open_url failed: {e}")
+        if profile:
+            return False, name
         try:
             return bool(webbrowser.open(url)), "default browser"
         except Exception:

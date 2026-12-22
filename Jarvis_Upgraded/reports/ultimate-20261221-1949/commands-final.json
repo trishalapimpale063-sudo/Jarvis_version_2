@@ -1,0 +1,386 @@
+[
+  {
+    "command": "open calculator",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 44.147
+  },
+  {
+    "command": "open notepad",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.657
+  },
+  {
+    "command": "open chrome",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.477
+  },
+  {
+    "command": "open edge",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.432
+  },
+  {
+    "command": "open paint",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.433
+  },
+  {
+    "command": "open file explorer",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.465
+  },
+  {
+    "command": "open my coding folder",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 1.055
+  },
+  {
+    "command": "open my college profile",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 2.514
+  },
+  {
+    "command": "open the second profile",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.052
+  },
+  {
+    "command": "open chrome with Rohan",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.7
+  },
+  {
+    "command": "open my first Chrome profile",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.067
+  },
+  {
+    "command": "open YouTube in my personal profile",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.123
+  },
+  {
+    "command": "switch to my business profile",
+    "expected": "open_app",
+    "actual": "open_app",
+    "ms": 0.058
+  },
+  {
+    "command": "find my physics notes",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.016
+  },
+  {
+    "command": "find my chemistry notes",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.01
+  },
+  {
+    "command": "find file homework.pdf",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.87
+  },
+  {
+    "command": "find file essay.docx",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.476
+  },
+  {
+    "command": "find my Maths notes",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.015
+  },
+  {
+    "command": "find my slides.pptx",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.537
+  },
+  {
+    "command": "find file data.csv",
+    "expected": "search_files",
+    "actual": "search_files",
+    "ms": 0.532
+  },
+  {
+    "command": "search google for planets",
+    "expected": "web_search",
+    "actual": "web_search",
+    "ms": 0.426
+  },
+  {
+    "command": "search the web for science fairs",
+    "expected": "web_search",
+    "actual": "web_search",
+    "ms": 0.435
+  },
+  {
+    "command": "google Newton's laws",
+    "expected": "web_search",
+    "actual": "web_search",
+    "ms": 0.422
+  },
+  {
+    "command": "search google for photosynthesis",
+    "expected": "web_search",
+    "actual": "web_search",
+    "ms": 0.408
+  },
+  {
+    "command": "set volume to 30",
+    "expected": "computer_settings",
+    "actual": "computer_settings",
+    "ms": 0.351
+  },
+  {
+    "command": "set volume to 50",
+    "expected": "computer_settings",
+    "actual": "computer_settings",
+    "ms": 0.397
+  },
+  {
+    "command": "volume up",
+    "expected": "computer_settings",
+    "actual": "computer_settings",
+    "ms": 0.443
+  },
+  {
+    "command": "volume down",
+    "expected": "computer_settings",
+    "actual": "computer_settings",
+    "ms": 0.438
+  },
+  {
+    "command": "pause music",
+    "expected": "play_media",
+    "actual": "play_media",
+    "ms": 0.397
+  },
+  {
+    "command": "resume music",
+    "expected": "play_media",
+    "actual": "play_media",
+    "ms": 0.39
+  },
+  {
+    "command": "next song",
+    "expected": "play_media",
+    "actual": "play_media",
+    "ms": 0.397
+  },
+  {
+    "command": "previous song",
+    "expected": "play_media",
+    "actual": "play_media",
+    "ms": 0.39
+  },
+  {
+    "command": "switch to calculator",
+    "expected": "switch_window",
+    "actual": "switch_window",
+    "ms": 0.482
+  },
+  {
+    "command": "switch to notepad",
+    "expected": "switch_window",
+    "actual": "switch_window",
+    "ms": 0.401
+  },
+  {
+    "command": "set timer for 10 minutes",
+    "expected": "reminder",
+    "actual": "reminder",
+    "ms": 0.475
+  },
+  {
+    "command": "remind me in 10 minutes to study",
+    "expected": "reminder",
+    "actual": "reminder",
+    "ms": 0.699
+  },
+  {
+    "command": "set timer for 3 minutes",
+    "expected": "reminder",
+    "actual": "reminder",
+    "ms": 0.478
+  },
+  {
+    "command": "show me how to enable dark mode",
+    "expected": "guide",
+    "actual": "guide",
+    "ms": 0.006
+  },
+  {
+    "command": "guide me to settings",
+    "expected": "guide",
+    "actual": "guide",
+    "ms": 0.003
+  },
+  {
+    "command": "highlight appearance",
+    "expected": "guide",
+    "actual": "guide",
+    "ms": 0.001
+  },
+  {
+    "command": "my most used apps",
+    "expected": "memory",
+    "actual": "memory",
+    "ms": 0.273
+  },
+  {
+    "command": "what apps do I use most",
+    "expected": "memory",
+    "actual": "memory",
+    "ms": 0.024
+  },
+  {
+    "command": "let me teach you something",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.04
+  },
+  {
+    "command": "list skills",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.033
+  },
+  {
+    "command": "start teach mode",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.051
+  },
+  {
+    "command": "stop teach mode",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.026
+  },
+  {
+    "command": "cancel teaching",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.024
+  },
+  {
+    "command": "stop the skill",
+    "expected": "desktop_skill",
+    "actual": "desktop_skill",
+    "ms": 0.025
+  },
+  {
+    "command": "stay quiet",
+    "expected": "silent_mode",
+    "actual": "silent_mode",
+    "ms": 0.011
+  },
+  {
+    "command": "silent mode",
+    "expected": "silent_mode",
+    "actual": "silent_mode",
+    "ms": 0.01
+  },
+  {
+    "command": "stop speaking",
+    "expected": "silent_mode",
+    "actual": "silent_mode",
+    "ms": 0.01
+  },
+  {
+    "command": "cancel task",
+    "expected": "cancel",
+    "actual": "cancel",
+    "ms": 0.133
+  },
+  {
+    "command": "stop this task",
+    "expected": "cancel",
+    "actual": "cancel",
+    "ms": 0.008
+  },
+  {
+    "command": "Open Chrome with my college profile and find my physics notes.",
+    "expected": "compound",
+    "actual": "compound",
+    "ms": 0.535
+  },
+  {
+    "command": "ask atlas to explain the provided material",
+    "expected": "atlas",
+    "actual": "atlas",
+    "ms": 0.019
+  },
+  {
+    "command": "ask athena to explain the provided material",
+    "expected": "athena",
+    "actual": "athena",
+    "ms": 0.014
+  },
+  {
+    "command": "ask titan to explain the provided material",
+    "expected": "titan",
+    "actual": "titan",
+    "ms": 0.006
+  },
+  {
+    "command": "ask nexus to explain the provided material",
+    "expected": "nexus",
+    "actual": "nexus",
+    "ms": 0.004
+  },
+  {
+    "command": "ask quantum to explain the provided material",
+    "expected": "quantum",
+    "actual": "quantum",
+    "ms": 0.003
+  },
+  {
+    "command": "ask chronos to explain the provided material",
+    "expected": "chronos",
+    "actual": "chronos",
+    "ms": 0.004
+  },
+  {
+    "command": "ask muse to explain the provided material",
+    "expected": "muse",
+    "actual": "muse",
+    "ms": 0.003
+  },
+  {
+    "command": "ask forge to explain the provided material",
+    "expected": "forge",
+    "actual": "forge",
+    "ms": 0.003
+  },
+  {
+    "command": "ask sentinel to explain the provided material",
+    "expected": "sentinel",
+    "actual": "sentinel",
+    "ms": 0.004
+  },
+  {
+    "command": "ask oracle to explain the provided material",
+    "expected": "oracle",
+    "actual": "oracle",
+    "ms": 0.003
+  }
+]

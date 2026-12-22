@@ -2211,7 +2211,7 @@ class AudioDeviceOverlay(_HudOverlay):
         self._out_box = _row("SPEAKERS — audio output",
                              "output", get_output_device())
 
-        note = QLabel("Applying reconnects the session. Your conversation is kept.")
+        note = QLabel("Applying changes the audio devices without ending your conversation.")
         note.setWordWrap(True)
         note.setFont(QFont(F_HUD, 7))
         note.setStyleSheet(f"color: {C.TEXT_DIM}; background: transparent;")
@@ -3530,7 +3530,7 @@ class MessageComposer(QFrame):
     def set_voice_state(self, state: str, muted: bool = False):
         self._voice_state = "MUTED" if muted else state
         if muted:
-            self._stat_pill.setText("⊘  MUTED  [F4 to unmute]")
+            self._stat_pill.setText("MIC OFF · Hold Ctrl+Space" if getattr(self,"hold_only",False) else "⊘  MUTED  [F4 to unmute]")
             self._stat_pill.setStyleSheet(f"color: {C.MUTED_C};")
             self._intr_btn.hide()
         elif state == "SPEAKING":
@@ -3552,9 +3552,14 @@ class MessageComposer(QFrame):
         self._update_mic_btn_style()
 
     def _update_mic_btn_style(self):
+        if getattr(self,"hold_only",False):
+            self._mic_btn.setToolTip("Hold Ctrl+Space to speak. Release either key to stop.")
+            if getattr(self,"_orb_mode",False):
+                self._mic_btn.setText("Mic off" if self._voice_state=="MUTED" else "Mic on")
+                return
         if getattr(self, "_orb_mode", False):
             muted = self._voice_state == "MUTED"
-            self._mic_btn.setText("Mic off" if muted else "Mic on")
+            self._mic_btn.setText("Unmute" if muted else "Mic on")
             self._mic_btn.setToolTip("Unmute microphone [F4]" if muted else "Mute microphone [F4]")
             return
         if self._voice_state == "MUTED":
@@ -6105,6 +6110,11 @@ class MainWindow(QMainWindow):
     def _refresh_wake_btns(self):
         if not hasattr(self, '_wake_btn'):
             return
+        if hasattr(self,"_desktop"):
+            self._wake_btn.setText("Mic off between Ctrl+Space holds")
+            self._wake_btn.setEnabled(False)
+            self._wake_sleep_btn.hide()
+            return
         st = self._wake_state()
         _on = f"""
             QPushButton {{ background: #001a08; color: {C.GREEN};
@@ -6428,10 +6438,30 @@ class MainWindow(QMainWindow):
         if self.on_interrupt:
             self.on_interrupt()
 
+    def indicate_hold(self,active):
+        """Show transient capture state. Do not change the saved continuous-listening mute."""
+        self._muted=not active
+        self._composer.hold_only=True
+        self.hud.muted=self._muted
+        self._ultimate.state.muted=self._muted
+        self._style_mute_btn()
+        self._mute_btn.setText("Mic on · release to stop" if active else "Mic off · hold Ctrl+Space")
+        self._apply_state("LISTENING" if active else "MUTED")
+
     def _toggle_mute(self):
+        if hasattr(self,"_desktop"):
+            if self._desktop.key:
+                self._desktop.abort()
+            else:
+                self._desktop.open()
+            return
         self.set_microphone_muted(not self._muted)
 
     def set_microphone_muted(self, muted):
+        if hasattr(self,"_desktop"):
+            if muted and self.on_mute_changed:
+                self.on_mute_changed(True)
+            return
         with self._mute_lock:
             if muted == self._muted:
                 return
@@ -6462,8 +6492,7 @@ class MainWindow(QMainWindow):
         if self._muted:
             self._apply_state("MUTED")
             # A mute is saved across restarts: say so, or a muted start looks like a broken microphone.
-            self._log.append_log("SYS: Microphone is still muted from last time, so JARVIS cannot hear you. "
-                                 "Press F4 or click the microphone to resume." if startup else
+            self._log.append_log("SYS: Microphone off. Hold Ctrl+Space to talk." if startup else
                                  "SYS: Microphone muted. Press F4 or click the microphone to resume.")
         else:
             self._apply_state("LISTENING")
@@ -6552,6 +6581,9 @@ class MainWindow(QMainWindow):
                 return
             if kind == "ultimate_voice_notice":
                 ultimate.notify(ev["text"])
+                return
+            if kind == "open_world":
+                ultimate.world()
                 return
             if kind in {"end", "done", "error"}:
                 ultimate.state.thinking = False
@@ -6677,7 +6709,7 @@ class _RootShim:
 
 
 class JarvisUI:
-    def __init__(self, face_path_or_win, size=None):
+    def __init__(self, face_path_or_win, size=None, *, background=False):
         if isinstance(face_path_or_win, MainWindow):
             self._win = face_path_or_win
             self._app = QApplication.instance()
@@ -6689,11 +6721,12 @@ class JarvisUI:
             self._app.setQuitOnLastWindowClosed(False)
             self._win = MainWindow(face_path_or_win)
             self.root = _RootShim(self._app)
-            self._win.show()
+            if not background or not self._win._ready:
+                self._win.show()
 
     @property
     def muted(self) -> bool:
-        return self._win._muted
+        return self._win._muted or getattr(self, "freefall_listening", False)
 
     @muted.setter
     def muted(self, v: bool):

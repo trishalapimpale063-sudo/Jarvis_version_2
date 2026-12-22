@@ -124,10 +124,6 @@ def invoke(name: str, args: dict | None, call: Callable[[dict], object], decl: d
     refusal = egress.tool_refusal(name)          # local_only: tools that need the internet do not run (WP-007)
     if refusal:
         return ToolResult.failure(name, refusal, ErrorKind.PERMISSION)
-    from core.freefall_agent import AGENT as freefall, result as freefall_result
-    handed = freefall.reroute(name)              # Freefall mode: the real Freefall agent does desktop work, not JARVIS
-    if handed is not None:
-        return freefall_result(name, handed)
     params = coerce_args(decl, args or {})
     schema = (decl or {}).get("parameters", {})
     # The permissions module also knows alternative argument forms for legacy tools.
@@ -240,7 +236,12 @@ def _run(name: str, params: dict, call, level) -> ToolResult:
         with exclusive(name in UI_TOOLS or (name != "task_executor" and level >= Level.MODIFY)):
             if cancelled():
                 return ToolResult.failure(name, "Cancelled before dispatch.", ErrorKind.CANCELLED, Status.CANCELLED)
-            return ToolResult.from_output(name, call(params), level=int(level))
+            from core.delivery import once
+            with once(audit.fingerprint(name, params), level >= Level.MODIFY) as first:
+                if not first:
+                    return ToolResult.failure(name, "Earlier attempt recorded. Verify its outcome before retrying.",
+                                              ErrorKind.DUPLICATE, Status.VERIFICATION_REQUIRED)
+                return ToolResult.from_output(name, call(params), level=int(level))
     except BlockingIOError as exc:
         return ToolResult.failure(name, str(exc), ErrorKind.LOCKED, Status.VERIFICATION_REQUIRED)
     except Exception as e:

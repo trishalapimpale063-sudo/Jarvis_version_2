@@ -376,6 +376,9 @@ def install() -> bool:
 
     @functools.wraps(orig)
     def generate_content(self, *args, **kwargs):
+        from core.provider_policy import settings as policy
+        if policy()["routes"]:
+            return orig(self,*args,**kwargs)
         if not args:
             try:
                 routed = _try_route(kwargs.get("contents"), kwargs.get("config"))

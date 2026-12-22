@@ -34,7 +34,7 @@ def cases():
 
 
 def targets():
-    """How the desktop reader picks a control by its label (Skydive's matcher was removed on 17 Dec 2026)."""
+    """How the desktop reader picks a control by its label."""
     from core import screen_reader as sr
     results = {}
     for mode in ("Desktop",):

@@ -87,10 +87,13 @@ def _within_budget(call):
         limit = TASK_PROFILES.get(kwargs.get("task") or "", {}).get("limit")
         if not math.isfinite(seconds) or seconds <= 0:
             raise LLMError("Invalid model request time allowance.", "deadline")
-        end = time.monotonic() + min(seconds, limit or seconds)
+        cap = (cfg.get_pref("desktop_providers", {}) or {}).get("timeout",seconds)
+        end = time.monotonic() + min(seconds, limit or seconds, cap)
         marker = _request_deadline.set(min(end, _request_deadline.get() or end))
         try:
-            return call(*args, **kwargs)
+            from core.delivery import measure
+            with measure("model_ms"):
+                return call(*args, **kwargs)
         finally:
             _request_deadline.reset(marker)
     return bounded
@@ -326,7 +329,7 @@ def list_models(provider: str, force: bool = False) -> list[str]:
     except Exception as e:
         stale = _cache_get(provider, allow_stale=True)
         if not stale:
-            print(f"[LLM] could not list {provider} models: {type(e).__name__}: {str(e)[:120]}")
+            print(f"[LLM] could not list {provider} models: {type(e).__name__}")
         return stale or []
 
 
@@ -927,6 +930,15 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
     if tier == "smart":
         hard = True
     pinned_provider, pinned_model = _task_override(task)
+    from core import provider_policy as policy
+    prefs=policy.settings()
+    route=prefs["routes"].get(policy.role(task, need_vision, tools, hard)) if not only else None
+    if route:
+        pinned_provider, pinned_model = route["provider"],route["model"]
+        if (local_only or disconnected) and prefs["offline"]:
+            only="local"
+        else:
+            only=pinned_provider
     if pinned_provider:
         prefer = [pinned_provider] + [p for p in (prefer or []) if p != pinned_provider]
     if local_only or (only == "local" and local_provider.enabled()):
@@ -977,6 +989,8 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 pass
         if prov == pinned_provider and pinned_model and (prov != "local" or pinned_model in candidates):
             candidates = [pinned_model] + [m for m in candidates if m != pinned_model]
+        if route and prov==pinned_provider and pinned_model:
+            candidates=[pinned_model]
         candidates = [m for m in candidates if _supports(prov, m, bool(tools), need_vision)]
         if prov == "local" and not candidates and not pending:
             if local_only:
@@ -999,6 +1013,11 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 _s.append(1)
                 stream_cb(c)
             try:
+                if prov!="local":
+                    try:
+                        policy.quota(prov)
+                    except Exception:
+                        raise LLMError("Daily cloud limit reached or usage meter unavailable.", "deadline")
                 res = _call(prov, model, messages, oa_tools if prov != "gemini" else tools,
                             _cb if stream_cb else None, eff_tier, hard, cancel,
                             min(per_try, remaining) if prov == "gemini" else min(timeout, remaining))
@@ -1016,7 +1035,7 @@ def chat(messages: list[dict], *, tools: list[dict] | None = None, tier: str = "
                 if streamed_any and stream_cb:
                     stream_cb(RESET)
                 problems.append(f"{prov}/{model}: {e.kind} — {str(e)[:140]}")
-                print(f"[LLM] {problems[-1]}")
+                print(f"[LLM] {prov}/{model}: {e.kind}")
                 if only and only != "local" and e.kind not in ("auth", "model", "quota"):
                     # A council turn's tight time limit must not put normal chat's models in cooldown: try the same
                     # provider's next Gemini model (limits are per model there), record nothing.
@@ -1095,6 +1114,8 @@ def race(messages: list[dict], *, need_vision: bool = False, tier: str = "fast",
     from core import egress, offline
     if egress.blocks_cloud() or offline.disconnected():
         return chat(messages, need_vision=need_vision, tier=tier, timeout=budget, only="local")
+    if cfg.get_pref("desktop_providers", {}):
+        return chat(messages,need_vision=need_vision,tier=tier,timeout=budget)
     deadline = time.monotonic() + budget
     by_provider: list[list[tuple[str, str]]] = []
     for prov in provider_order(False, need_vision, None):

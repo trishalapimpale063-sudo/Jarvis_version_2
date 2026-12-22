@@ -38,6 +38,8 @@ config/model_cache.json
 config/model_health.json
 config/omniroute.json
 backups/
+models/speech-runtime/
+models/whisper-small/
 .jarvis_backups/
 # Generated diagnostics include screenshots, logs and copies of local source.
 reports/
@@ -92,7 +94,3 @@ config/integrations.json*
 # Jarvis Ultimate local settings and notebook
 config/ultimate.json
 memory/ultimate_notes.sqlite3*
-
-# Freefall (walidboulanouar/freefall, MIT): third-party, cloned unmodified and installed by tools/install_freefall.ps1
-freefall/
-freefall_env/

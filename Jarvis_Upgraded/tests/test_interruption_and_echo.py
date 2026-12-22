@@ -62,6 +62,14 @@ class TestInterruptionAndEcho(unittest.IsolatedAsyncioTestCase):
     def tearDown(self):
         pass
 
+    async def test_reply_ending_while_muted_clears_speaking_status(self):
+        self.jarvis.set_speaking(True)
+        self.ui.muted = True
+        self.jarvis.set_speaking(False)
+        self.assertEqual(self.ui.current_state, "MUTED")
+        self.assertTrue(self.ui.muted)
+        self.assertFalse(self.jarvis._is_speaking)
+
     async def test_case_1_user_speaks_jarvis_responds_completely(self):
         """Case 1: User speaks; Jarvis responds completely without false interruption."""
         # 1. User turn complete -> Assistant starts speaking

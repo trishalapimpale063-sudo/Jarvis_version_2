@@ -47,15 +47,17 @@ def council_match(text: str):
     if match.groupdict().get("quick") or match.groupdict().get("quick2"):
         args["quick"] = True
     return "llm_council", args
-# Freefall mode (core/freefall_agent.py): "initialize my free fall", "stop free fall", "free fall status",
-# "cancel this task". Tasks themselves reach Freefall through the tool runtime while the mode is on.
+
+
 def freefall_match(text: str):
     """("freefall", args) for a Freefall control phrase; otherwise None."""
-    from core.freefall_agent import AGENT, command
+    from core.freefall_agent import command
     found = command(text)
-    if not found or (found[0] == "cancel" and not AGENT.active):     # "cancel this task" means Freefall only while it is on
+    if not found:
         return None
     return "freefall", {"action": found[0]}
+
+
 _FILLER_TAIL = re.compile(r"\s+(?:song|songs|music|track|video|videos)$", re.I)
 
 _WHERE = {"chrome": "chrome", "google chrome": "chrome", "edge": "edge", "microsoft edge": "edge",
@@ -168,6 +170,7 @@ _NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "
 _DUR = r"(?P<n>\d+(?:\.\d+)?|an?|one|two|three|four|five|ten|fifteen|twenty|thirty|forty\s+five|half\s+an)\s*(?P<u>seconds?|secs?|minutes?|mins?|hours?|hrs?|h|m)"
 _REMIND_IN = re.compile(_PRE + r"remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)\s+in\s+" + _DUR + r"[.!]?$", re.I)
 _REMIND_IN2 = re.compile(_PRE + r"(?:in\s+" + _DUR + r"\s*,?\s+)remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)[.!]?$", re.I)
+_REMIND_IN3 = re.compile(_PRE + r"remind\s+me\s+in\s+" + _DUR + r"\s+(?:to|about|that)\s+(?P<msg>.+?)[.!]?$", re.I)
 _CLOCK = r"(?P<h>\d{1,2})(?:[:.](?P<mi>\d{2}))?\s*(?P<ap>a\.?m\.?|p\.?m\.?)?"
 _REMIND_AT = re.compile(_PRE + r"remind\s+me\s+(?:to\s+|about\s+|that\s+)?(?P<msg>.+?)\s+at\s+" + _CLOCK + r"(?P<tom>\s+tomorrow)?[.!]?$", re.I)
 _TIMER = re.compile(_PRE + r"(?:set\s+(?:a\s+|an\s+)?)?(?:timer|countdown)\s+(?:for\s+)?" + _DUR + r"[.!]?$", re.I)
@@ -311,7 +314,7 @@ def _route_more(t: str):
         if m and _clean(m.group("q")):
             return "web_search", {"query": _clean(m.group("q"))}
 
-    for rx in (_REMIND_IN, _REMIND_IN2):
+    for rx in (_REMIND_IN, _REMIND_IN2, _REMIND_IN3):
         m = rx.match(t)
         if m:
             secs = _seconds(m.group("n"), m.group("u"))
@@ -508,6 +511,8 @@ def _skills_active() -> bool:
 
 def _route_skills(t: str):
     """Teach Mode and skill library commands. Checked before everything else, so 'start teach mode' never opens an app."""
+    if re.fullmatch(r"(?:jarvis[, ]+)?let me teach you something[.?!]?",t,re.I):
+        return "desktop_skill",{"action":"teach_start"}
     for rx, action in _SKILL_CMDS:
         m = rx.match(t)
         if m:
@@ -570,6 +575,14 @@ _OPEN_BROWSER_AS = re.compile(_PRE + r"(?:open|launch|start)\s+(?P<b>(?:google\s
 def _route_web(t: str):
     """Websites by name or address (core/sites.py), and a browser on a named profile. No model needed."""
     from core import sites
+    # Keep the name intact for a simple podcast lookup. Explicit sites, file
+    # searches and multi-action requests keep their own routes.
+    from core.speech_names import podcast
+    if (re.match(_PRE+r"search\s+for\s+",t,re.I) and (request:=podcast(t))
+            and not request["tail"].strip(" .?!")):
+        query=_clean(t[request.start("name"):].rstrip(".?!"))
+        if query:
+            return "ui_task", {"goal":f"search for '{query}'","app":"Google"}
     m = _SEARCH_SITE_FOR.match(t)                 # "search flipkart for running shoes"
     if m:
         site, q = sites.find(m.group("site")), _clean(m.group("q"))
@@ -587,6 +600,18 @@ def _route_web(t: str):
 
 
 def route(text: str):
+    if text.casefold().startswith("open my ") and " folder" in text.casefold():
+        from core.places import name
+        if name(text[5:]):
+            return "open_app",{"app_name":text[5:].strip(" .!?")}
+    if "profile" in text.casefold():
+        from core.profiles import requested
+        profile=requested(text)
+        if profile:
+            return profile
+    notes=re.fullmatch(r"find my ([\w .-]{1,80} notes)[?.!]?",text.strip(),re.I)
+    if notes:
+        return "search_files", {"query":notes[1]}
     council = council_match(text)                # before the length limit: a council question may be long
     if council:
         return council

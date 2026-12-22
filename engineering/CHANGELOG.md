@@ -1,5 +1,27 @@
 # Engineering changelog
 
+## 21 Dec 2026 · Voice enrolment for the command bar; Hey Jarvis wake word installed and fixed
+
+- The JARVIS Ultimate upgrade directive was carried out earlier the same day by another tool. Reports 01–14 are in
+  `Jarvis_Upgraded/reports/`. An independent rerun of the full suite before this change gave 2,035 passed, 1 skipped.
+- New `core/voice_print.py`. The bar commands "enrol my voice" and "forget my voice" are added, plus Command settings →
+  My voice. A different voice now waits for Enter. ADR-016.
+- Tests: `tests/test_voice_print.py`, 6 cases. Simulated accuracy: `reports/03_MICROPHONE_RELIABILITY.md`.
+- Wake word installed with the owner's approval: openwakeword 0.6.0 and onnxruntime 1.32.0 (plus scipy and
+  scikit-learn) and the hey_jarvis model.
+- `core/wake_word.py` fixes:
+  - The model is cleared at a detection and the rest of that sentence is skipped for 1 s. It had fired 20–22 times per
+    phrase.
+  - `reset()` is called from `JarvisLive.sleep()`. A stale phrase had re-woken JARVIS right after each sleep.
+  - `_drain()` keeps the stop marker. It had been able to leave the thread waiting forever.
+- Tests: `tests/test_wake_word_once.py`, 5 cases. Evidence: `Jarvis_Upgraded/reports/wake-word-20261221/`.
+
+## 20 Dec 2026 · Noisy hall: noise no longer cancels answers
+
+- Live config: `activity_handling=NO_INTERRUPTION`, input transcription `language_codes` en-IN, hi-IN, kn-IN; both dropped together if refused.
+- The microphone callback waits (`_reply_due_until`, 8 s at most) between an understood request and its answer.
+- Bluetooth-earbud microphone support was added and removed the same day, at the owner's request. Details: `CHANGELOG.md`.
+
 ## 19 Dec 2026 · Faster everyday tasks (working tree, not committed)
 
 - Websites by name or address go straight to the site's own page (`core/sites.py`), instead of waiting for an app window and then the vision agent. Live: 0.9–2.2 s.

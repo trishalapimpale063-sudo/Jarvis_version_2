@@ -1,0 +1,130 @@
+{
+  "startup_with_350ms_event_pump_ms": 3973,
+  "registered": false,
+  "dashboard_hidden": false,
+  "host_bound": true,
+  "standby": true,
+  "short_began": true,
+  "short_status": "Response \u00b7 0 running",
+  "short_draft": "",
+  "short_streams": 1,
+  "compound_began": true,
+  "compound_status": "Response \u00b7 0 running",
+  "compound_draft": "",
+  "compound_streams": 1,
+  "calls": [
+    [
+      "open_app",
+      {
+        "app_name": "calculator"
+      }
+    ],
+    [
+      "open_app",
+      {
+        "app_name": "chrome with my college profile"
+      }
+    ],
+    [
+      "search_files",
+      {
+        "query": "physics notes"
+      }
+    ]
+  ],
+  "spoken": 0,
+  "metrics": [
+    [
+      "show_ms",
+      1.2080000014975667
+    ],
+    [
+      "first_frame_ms",
+      41.75949998898432
+    ],
+    [
+      "capture_ms",
+      1996.1489999986952
+    ],
+    [
+      "recognition_ms",
+      1763.6613000067882
+    ],
+    [
+      "recognition_ms",
+      1041.8140000110725
+    ],
+    [
+      "submit_ms",
+      1.240400000824593
+    ],
+    [
+      "agent_selection_ms",
+      0.010700008715502918
+    ],
+    [
+      "route_ms",
+      1.044100004946813
+    ],
+    [
+      "tool_ms",
+      0.07849998655728996
+    ],
+    [
+      "task_ms",
+      113.2664000033401
+    ],
+    [
+      "show_ms",
+      0.3184999950462952
+    ],
+    [
+      "recognition_ms",
+      902.9217999923276
+    ],
+    [
+      "recognition_ms",
+      990.1996999979019
+    ],
+    [
+      "first_frame_ms",
+      12.529500003438443
+    ],
+    [
+      "capture_ms",
+      4397.92450000823
+    ],
+    [
+      "recognition_ms",
+      897.4825000041164
+    ],
+    [
+      "recognition_ms",
+      882.9003999999259
+    ],
+    [
+      "submit_ms",
+      0.2727000101003796
+    ],
+    [
+      "agent_selection_ms",
+      0.014899997040629387
+    ],
+    [
+      "tool_ms",
+      0.05469999450724572
+    ],
+    [
+      "tool_ms",
+      0.029400005587376654
+    ],
+    [
+      "route_ms",
+      0.0016999983927235007
+    ],
+    [
+      "task_ms",
+      7.975200001965277
+    ]
+  ]
+}

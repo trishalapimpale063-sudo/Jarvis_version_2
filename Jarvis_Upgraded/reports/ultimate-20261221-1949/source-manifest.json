@@ -1,0 +1,181 @@
+{
+  "backup": "e9dea61e75f02f09d878e1980ed5e5d3bd3333471bffd033190bc03b42c1f5c8",
+  "files": {
+    "main.py": {
+      "original": "559f6905d82760c57af8e27cfba3a2806425c11f91891e605410996e09f1ffb2",
+      "after": "93a11d706e2db0794721981e18ec792cf5d9456d68a5b83a1cb5f576e93bb13b"
+    },
+    "ui.py": {
+      "original": "f001e0f21b97681153541dec8ea59c459321149d8e85ce6926eaa1f6f0515af9",
+      "after": "8019f875817fa83d4d20645161a7a2f886814751f9f3180debc99d04f128c887"
+    },
+    "actions/open_app.py": {
+      "original": "dc8aedfdc6eb01febe83db11c616cae7a94ad1a68fcabab91d913134c176ade7",
+      "after": "0b1d7cd9a255a6f3d916df11cb2dd3a3abd4d67b717790e1d9f52624e537767c"
+    },
+    "core/app_index.py": {
+      "original": "4d3f4f9bd8ac9274ba7c743958b2b17191b31401e0b3d3bd6fa707feca62fec5",
+      "after": "6f2574a4d95ed429ddb3a6744943e1966339ffc2785ea806927a2aa4d333ed30"
+    },
+    "core/audio_devices.py": {
+      "original": "28c549bbae1ffcda3fb8d112e7cd88a21935ddfe50e34fd18c97e746932d4912",
+      "after": "f5472e537d75796963df554561456bdc165f38bb58d36e63799f13ae1fd1b9ed"
+    },
+    "core/brain.py": {
+      "original": "90f7ea1ad6d77ee9b22148823356dd022aac0f6c036a2cb1c29b0865a598f689",
+      "after": "9ce3d541c4d738bf646e53bc3c0ecdb0a5296acf0b9a5f4ae704870ea6e92d02"
+    },
+    "core/command_router.py": {
+      "original": "b5afc61288998f6bf06f200e88b8e72b938f15cde281a8cd556de19d273419ae",
+      "after": "a91a079b8f6f39bdd5e6c6fe7553930c2b93142bb101513a66a2400568fd2337"
+    },
+    "core/file_index.py": {
+      "original": "4429bc4b68f174cd987f7e0bb28edca4218f3a49bb69b59435ab081a6477eae0",
+      "after": "4b8895bf1ff3bc85844f12d77ac728c0db3e2e7739845ba0221d833ab64a7e7e"
+    },
+    "core/languages.py": {
+      "original": "6752497c72cfbda4acb9890a2d6c4a4dabf67988cf339aca43cc04ec457a2064",
+      "after": "2a3fe46244052dfb3a5755f006aac11c1ae1363162096f1e925c7b5bb715fdd0"
+    },
+    "core/llm_router.py": {
+      "original": "b076dad7fdd91c7aa098022436d3da26d200dfb590bc576720424f0740a7b96c",
+      "after": "6bc78fede6c55df043a8183743db02bd2fbb8348b54f7c1ad96edc29fc662d3d"
+    },
+    "core/offline_speech.py": {
+      "original": "2f9f5579ea413d38e7671056759026279ba5009b591d5712c5f69814dc9c70eb",
+      "after": "91edfe78afad81018c1bf33c69fcc66415fc8d5a2a97bb747fed5508a695d0fb"
+    },
+    "core/omniroute.py": {
+      "original": "22bdaddb8408070595301d2577eea10a557e260b4cb661a54d43f0e0a4deeea5",
+      "after": "f2ebac8fd12ee64f0e2111388aebc2c6ab6ae3ea4c6cd4cdf11ca42982800081"
+    },
+    "core/silent.py": {
+      "original": "c0458250bbddd89ffb6c7e802dc95ff72e47ccf7a7e87c32a20d697e0e74902d",
+      "after": "1b2e2585de3c5d65f09a5ac8785cbe93d5777c973bb46481d45b0f0c26288f96"
+    },
+    "core/single_instance.py": {
+      "original": "2bc36a1d64d2f4808bf1bae9cbe0ad5115acd2e88d68c75d669e49592fef9b2e",
+      "after": "be2773f3051ff4bce808e8e37b68b2489beb7c2f7bbdc3a295db97880aaf0c4f"
+    },
+    "core/tool_runtime.py": {
+      "original": "faff25dc670a1987bf57146ad556b6fec2f6e125b241b8a20594691ca8ccd6b5",
+      "after": "0df31af130a2ad89af6a5d0fbc992fa25486eda1d5027814b702574bb4737476"
+    },
+    "core/work_queue.py": {
+      "original": "23ff0e1603eeaab5ed80c685df3f682071f4c305cb0c4ec002f489e927b82060",
+      "after": "9fd417148fe2149912a4b528ab975922e1350be9784cb89c851cd0884a5c2bdf"
+    },
+    "memory/config_manager.py": {
+      "original": "f3d707a6bd4e5d8a86ad3cf095709960fabc9de206c6a7e4fae6508fd488da29",
+      "after": "aa9870335de72c7db7c0507224e89fa1cfc8b8f0157f8cd263510f3b9473cc74"
+    },
+    "ultimate/hotkey.py": {
+      "original": "895c089033ca21d8078e7ed1fbb0ae208148fbb8fe0393464ed6bd017344d856",
+      "after": "86588f71c3a46240e29651cbd9716eb2d44f6d032da39432811d35b4eca471d3"
+    },
+    "ultimate/panel.py": {
+      "original": "95ff9227ce0cfb240cedeeedc5d9a9009dbbea76b79f68ec34df52039d4e24ae",
+      "after": "c1aebd95d7db7f153c4e8132a40857b34ff9b7a9c9b9ed7aba8a80e38ecc7e0c"
+    },
+    "core/command_audio.py": {
+      "original": null,
+      "after": "191c5c056068a7a97bda34e2d84d053c785b7f1e7df687e75956ec180ade71c5"
+    },
+    "core/desktop_context.py": {
+      "original": null,
+      "after": "68929f7a3a214b3588471a384ca48fd9f3545a1c2876594203b8a2799e1e5076"
+    },
+    "core/delivery.py": {
+      "original": null,
+      "after": "2acc5e42f1688f0d9a6212dc2b3030afe911cd9e9b5c9cba26a2a3147da689f8"
+    },
+    "core/places.py": {
+      "original": null,
+      "after": "25ab309b157ea7a973a5de0ca3c3b73e1cea878e4848b820ffe9ec52b28b5130"
+    },
+    "core/profiles.py": {
+      "original": null,
+      "after": "fcc5b3a936ca5deb4fc93811901fc87f9434e79e39b2a1ec48d85bb0e774c6a0"
+    },
+    "core/provider_policy.py": {
+      "original": null,
+      "after": "048764be1667483c4fc46cf3832e55d3bc6b6f708af8390c6995ca765ad3a343"
+    },
+    "ultimate/ambient.py": {
+      "original": null,
+      "after": "740753f67789fb4a3c8133b35d512489672d1c388fb32abc08ca7b760797f3fb"
+    },
+    "ultimate/command_bar.py": {
+      "original": null,
+      "after": "bf063f1ff90b682e91531987141b73e5124953ba636300be320595852c5729c4"
+    },
+    "ultimate/guidance.py": {
+      "original": null,
+      "after": "be85fbe22cfc4adc54e2bf1fac4f55aac82de45d07d93719fe970198e8d9ab77"
+    },
+    "ultimate/jobs.py": {
+      "original": null,
+      "after": "1450dc738e1435f12438663c6aaa750bf209759d50bfe1c3771768e62db78b57"
+    },
+    "ultimate/places.py": {
+      "original": null,
+      "after": "684e5370b9b497c079b0f1c51899c7a5da67a0d6a14464de6d4f9f1bf33aa3c0"
+    },
+    "ultimate/provider_settings.py": {
+      "original": null,
+      "after": "d50aa75ce22ee34023046395829afcd24133cfb588d7e74c1d17d3e7928993ef"
+    },
+    "ultimate/resources.py": {
+      "original": null,
+      "after": "a4edc15a6c407cba5cb7fed5eae968498ea0056b8c4d21567d69a964e33c0296"
+    },
+    "tests/test_ambient_context.py": {
+      "original": null,
+      "after": "55044c72ad912c1d1a044c7bf72c4686a24cdc3ad4868bc8640d99631dca9ff6"
+    },
+    "tests/test_command_bar.py": {
+      "original": null,
+      "after": "11b6b4f0821aaa66dddb7e2ad75d7bbb8184089f416425b70bd90f9db14fafc1"
+    },
+    "tests/test_desktop_dispatch.py": {
+      "original": null,
+      "after": "1be85ac406eefab71d699c207d2d1f84d531438fda17d7f6bf06f1fc434fb289"
+    },
+    "tests/test_desktop_guidance.py": {
+      "original": null,
+      "after": "59dcb870fdb7bb1962db8ba60e4bdf5c826858ac5e427024e278220dcdcc47df"
+    },
+    "tests/test_desktop_jobs.py": {
+      "original": null,
+      "after": "fdc692cd76c343c7367d3cfe813b0492eb261b40dfd909bdba5496854eac8cf4"
+    },
+    "tests/test_desktop_profiles.py": {
+      "original": null,
+      "after": "253814f1c3ed75e7512d827e95ea8062c3ae7d65a91f23995239652406757c6c"
+    },
+    "tests/test_desktop_providers.py": {
+      "original": null,
+      "after": "986fa946669c2b6ac1ce5ea058cb092ecd73502c7235f66a640e0d20061251b8"
+    },
+    "tests/test_desktop_resources.py": {
+      "original": null,
+      "after": "ee88617193b6cb1bf1993e3f3af8b545d07a9c95a3db8000d8de1901f6f83d1e"
+    },
+    "tests/test_places.py": {
+      "original": null,
+      "after": "000870e247fe3d4122ff463000d28dadf03eea5c0b8c2f3ec9b0b0dd6bc2befb"
+    },
+    "tests/test_ultimate_delivery.py": {
+      "original": null,
+      "after": "a9f65f92488227b8aa9a2f9e283e86b6b8f1706eb8493b19166c716720768a5f"
+    },
+    "tools/desktop_acceptance.py": {
+      "original": null,
+      "after": "145721e056cfc734ce14ab2be27929141b26f4e07f9e6ffc8e28bc03ca00d725"
+    },
+    "tools/desktop_probe.py": {
+      "original": null,
+      "after": "3c5f70052d3fa81e8e073e8106029ad14703ba19bfffd578cadf50bed5218f3e"
+    }
+  }
+}

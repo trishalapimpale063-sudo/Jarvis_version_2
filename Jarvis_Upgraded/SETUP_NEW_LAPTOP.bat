@@ -12,7 +12,7 @@ if errorlevel 1 (
   pause
   exit /b 1
 )
-echo [1/4] Installing the exact package versions from the old laptop ^(needs internet, takes a while^)...
+echo [1/3] Installing the exact package versions from the old laptop ^(needs internet, takes a while^)...
 python -m pip install --upgrade pip
 python -m pip install --no-deps -r requirements-lock.txt
 if errorlevel 1 (
@@ -21,13 +21,10 @@ if errorlevel 1 (
   exit /b 1
 )
 echo.
-echo [2/4] Installing the browser JARVIS uses for web tasks...
+echo [2/3] Installing the browser JARVIS uses for web tasks...
 python -m playwright install chromium
 echo.
-echo [3/4] Installing Freefall ^(the desktop agent for "initialize my free fall"^)...
-powershell -NoProfile -ExecutionPolicy Bypass -File tools\install_freefall.ps1
-echo.
-echo [4/4] Checking everything...
+echo [3/3] Checking everything...
 python tools\new_laptop_check.py
 echo.
 pause

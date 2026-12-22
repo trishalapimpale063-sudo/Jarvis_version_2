@@ -109,7 +109,7 @@ def _message(title: str, queued: bool = False) -> str:
     return (
         f"[CONFIRMATION_PENDING] I have put a confirmation on screen for: {title}. "
         + ("It is waiting behind another one that must be answered first. " if queued else "")
-        + "Say ONE short sentence in the user's own language telling them you need "
+        + "Say ONE short sentence in English, Hindi or Kannada telling them you need "
         "them to confirm it on the HUD before you do it. Do not claim it is done."
     )
 

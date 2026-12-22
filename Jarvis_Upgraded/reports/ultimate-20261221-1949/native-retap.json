@@ -1,0 +1,34 @@
+{
+  "startup_with_350ms_event_pump_ms": 4657,
+  "registered": true,
+  "dashboard_hidden": true,
+  "host_bound": true,
+  "standby": true,
+  "tap_visible": true,
+  "tap_focus": true,
+  "dispatched": 0,
+  "cpu_count": 14,
+  "idle": [
+    {
+      "n": 45,
+      "median": 0.107,
+      "p95": 0.329
+    },
+    {
+      "n": 45,
+      "median": 228.266,
+      "p95": 228.543
+    },
+    {
+      "n": 45,
+      "median": 35,
+      "p95": 35
+    },
+    {
+      "n": 45,
+      "median": 0,
+      "p95": 0
+    }
+  ],
+  "idle_input_calls": 0
+}

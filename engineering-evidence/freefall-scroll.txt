@@ -1,8 +1,0 @@
-Isolated test workspace: D:\JARVIS_ECOSYSTEM\Jarvis_Upgraded\reports\artifacts\test-workspace-3c8qap6a
-Scroll down found [('Scroll area', 'List', Position(pattern='scroll', value=0.0, minimum=0.0, maximum=100.0, increment=9.58904109589041), None)]
-Scrolled down · 3% through the pane.
-Page down found [('Scroll area', 'List', Position(pattern='scroll', value=2.73972602739726, minimum=0.0, maximum=100.0, increment=9.58904109589041), None)]
-Scrolled down · 10% through the pane.
-Scroll up found [('Scroll area', 'List', Position(pattern='scroll', value=9.58904109589041, minimum=0.0, maximum=100.0, increment=9.58904109589041), None)]
-Scrolled up · 5% through the pane.
-Verified three requested changes in synthetic window.

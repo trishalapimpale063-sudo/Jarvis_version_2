@@ -269,8 +269,7 @@ class OrbChat(QObject):
         self.usage.setFixedHeight(38)
         layout.addWidget(self.usage)
         self.freefall = button("  Freefall", self.panel.freefall, 0xe7c1)
-        self.freefall.setToolTip("Freefall mode on/off: the Freefall agent does what you ask on the whole desktop. "
-                                 "Esc twice stops a task.")
+        self.freefall.setToolTip("Open the Freefall cursor or its tray menu. Esc twice stops a task.")
         self.freefall.setFixedHeight(38)
         layout.addWidget(self.freefall)
         self.settings = button("  Settings", self.win._open_settings_hub, 0xe713)
@@ -583,7 +582,7 @@ class OrbChat(QObject):
         from core.freefall_agent import AGENT as _freefall
         if _freefall.active != getattr(self, "_freefall_on", False):
             self._freefall_on = _freefall.active
-            self.freefall.setText("  Freefall · on (click to stop)" if _freefall.active else "  Freefall")
+            self.freefall.setText("  Freefall menu" if _freefall.active else "  Freefall")
         stream = self.chat._stream_w
         if state in {"SPEAKING", "LISTENING", "THINKING"} and self.progress == 1.:
             if self.panel.prefs.power != "Still" and self.logo.isVisible() and not self.win.isMinimized():

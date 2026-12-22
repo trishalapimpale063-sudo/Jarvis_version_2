@@ -45,6 +45,8 @@ def since() -> float:
 def command(text: str):
     """True for a request to go silent, False for one to talk again, None for anything else."""
     t = " ".join((text or "").split())
+    if t.casefold().rstrip(" .!?") in ("stop speaking", "stay quiet", "silent mode"):
+        return True
     if not t or len(t) > 240:
         return None
     if OFF.search(t):

@@ -1,18 +1,10 @@
 # Desktop regression report
 
-## Freefall window and voice sessions
+## Native Windows cursor
 
-The [desktop shortcut](engineering-evidence/ff-launch.json) opened the standalone Freefall interface in 2.97 seconds without starting a session. The [Windows fixture](engineering-evidence/ff-second.txt) rejected a password field, highlighted the named control in Guide and read the displayed reference 48217 using Qwen3-VL 2B. Drive toggled the sample switch and invoked Preview in sequence. The sample app independently recorded both events. The first image question took 39.1 seconds. Native controls are faster for direct requests.
+The [focused test run](engineering-evidence/native-cursor-check.txt) covers voice routing, the local launcher, duplicate start requests and returning the microphone to JARVIS. A separate offline check used synthetic speech to exercise the Windows recognizer and the companion's offscreen cursor with the microphone, model and input hooks disabled.
 
-The [voice check](engineering-evidence/ff-speech.txt) passed two synthesized English utterances through Whisper Small. The [combined session](engineering-evidence/ff-voice-last.txt) used synthetic microphone data and a real temporary Windows form. The wake phrase triggered one Preview action. Windows speech output went to a test file and two simulated Esc events stopped the session. No personal window or live microphone recording was needed.
-
-A [model-driven request](engineering-evidence/ff-live-goal.txt) to navigate to the project preview used local vision to choose the button. The sample app confirmed the click after about 48 seconds. Windows reported input during the action, so Freefall paused before further work. A [follow-up fixture](engineering-evidence/ff-scoped.txt) used the new native label lookup to read the reference in 0.1 seconds. The [corrected preview](engineering-evidence/ff-highlight.png) shows the highlight aligned at 125% Windows scaling. The [isolated engine check](engineering-evidence/ff-engine.txt) exercised the planner with simulated controls, including blocked actions and manual takeover.
-
-The [full suite during integration](engineering-evidence/ff-suite.txt) passed 1,830 tests and 18 subtests in 266.13 seconds. There were 20 warnings, one pre-existing Qt skip and a file locked during temporary workspace cleanup. No paid API calls were used. The [user guide](FREEFALL_WINDOWS.md) describes the scope of the local Windows integration.
-
-## App memory, multi-step requests and Freefall
-
-The [Freefall installation check](engineering-evidence/freefall-install.json) verified version 0.3.0 in an isolated environment, checked its dependencies and exercised its task store. The module used by JARVIS matches the installed file byte for byte. See the [user guide](APP_MEMORY_AND_TASKS.md) for controls and limitations.
+## App memory and multi-step requests
 
 The [focused run](engineering-evidence/personal-results.txt) passed 33 tests. It covers the original Google request, mixed app and research steps, retries, cancellation, page selection, source links, voice transcripts and activity totals. An earlier [reordered run](engineering-evidence/personal-reordered.txt) passed 425 tests with one existing skip after the voice fixture began restoring the tool registry.
 
@@ -30,8 +22,6 @@ The [baseline](engineering-evidence/screen-before.json) and [retest](engineering
 
 | Path and run | Correct target | Correct pause | Wrong selection | Missed target |
 | --- | ---: | ---: | ---: | ---: |
-| Skydive before | 17 | 19 | 1 | 41 |
-| Skydive after | 58 | 20 | 0 | 0 |
 | Desktop before | 21 | 10 | 21 | 26 |
 | Desktop after | 58 | 20 | 0 | 0 |
 
@@ -46,45 +36,6 @@ python tools/screen_accuracy.py ../engineering-evidence/screen-after.json
 python tools/screen_window_smoke.py
 python tools/run_tests.py tests -ra -q --tb=short --disable-warnings
 ```
-
-## Freefall navigation update
-
-The [focused regression run](engineering-evidence/freefall-final.txt) passed 272 tests with six warnings in 34.85 seconds. The run includes navigation grammar, follow-up expiry, selection changes, competing scroll areas, result verification, stop and manual takeover, chat history, the voice pipeline and offline switching. These overlap with the earlier suite. No paid provider was used.
-
-- A [native Windows list](engineering-evidence/freefall-scroll.txt) moved down, advanced a page and moved up. A separate [Qt test application](engineering-evidence/freefall-tabs.txt) selected two successive tabs and handled a zoom button request. The zoom control exposed a button only, so the helper reported the request and the test checked the receiving application independently.
-- The Windows tests used disposable windows with synthetic content. A same-process test harness crashed during UI Automation, leaving one test copy. The separate-process test matched the way JARVIS interacts with other applications and passed. Windows control support varies across apps.
-- The [desktop shortcut check](engineering-evidence/shortcut-freefall.json) validated the installed target and opened a disposable copy with empty settings in 6.23 seconds. The [preview](engineering-evidence/freefall-panel.png) uses simulated control names.
-
-## Earlier Skydive runs
-
-The Windows Skydive and chat history update passed 1,730 tests in the full isolated run, with one existing skip, 21 warnings and 18 passing subtests. Later focused runs covered follow-up changes to temporary permissions, speech, reply locking and the deletion prompt. No paid provider was used. Counts overlap and should be read separately.
-
-| Stage | Outcome | Evidence |
-|---|---|---|
-| Original desktop | 1,234 passed, 1 skipped, 242.90 s | [Baseline log](engineering-evidence/desktop-before.txt) |
-| New reproduction tests before repair | 28 failed | [Failures](engineering-evidence/regression-before.txt) |
-| First combined run | 13 failed, 1,249 passed, 1 skipped | [Compatibility failures](engineering-evidence/desktop-after.txt) |
-| Focused compatibility check | 226 passed, 1 skipped | [Focused log](engineering-evidence/compatibility.txt) |
-| Additional provider probes before repair | 7 failed | [Provider failures](engineering-evidence/provider-before.txt) |
-| Provider and related checks after repair | 164 passed | [Provider log](engineering-evidence/provider-after.txt) |
-| Engineering checks during repair | 49 passed before two further tests were added | [Focused log](engineering-evidence/regression-after.txt) |
-| Original desktop after engineering repair | 1,285 passed, 1 skipped, 249.80 s | [Repaired log](engineering-evidence/desktop-final.txt) |
-| First expanded run with orb | 4 failed, 1,706 passed, 1 skipped | [Initial orb log](engineering-evidence/desktop-orb-first.txt) |
-| Orb focused run | 131 passed, 9.33 s | [Orb, legacy skin, file policy, knowledge and engineering](engineering-evidence/desktop-focused-orb.txt) |
-| Orb expanded run | 1,710 passed, 1 skipped, 266.04 s | [Orb log](engineering-evidence/desktop-orb.txt) |
-| Skydive and history full run | 1,730 passed, 1 skipped, 289.25 s | [Suite](engineering-evidence/skydive-suite.txt) |
-| Focused run after final routing and permission changes | 298 passed, 88.29 s | [Features](engineering-evidence/skydive-final.txt) |
-| Final UI and speech checks after styling the confirmation | 47 passed, 26.79 s | [UI and voice](engineering-evidence/skydive-ui-final.txt) |
-
-The existing skip in test_straight_quick_screen.py describes a Qt fatal error within pytest. Related voice tests passed, but this particular scenario remains skipped. The runner can report a busy workspace at exit. The full Skydive run left an empty temporary directory. Two earlier interrupted runs left disposable test copies under reports/artifacts.
-
-## Skydive and history acceptance
-
-- [A copied desktop shortcut](engineering-evidence/shortcut-skydive.json) opened the new code with an empty disposable configuration in about seven seconds. The installed link resolved to this checkout.
-- [Windows UI Automation](engineering-evidence/skydive-native.txt) ran against a disposable Qt window. Only the test window was approved in the harness. It discovered visible controls, omitted the password field, switched a checkbox on and filled an empty search field without submitting it. Two earlier attempts paused after manual input. This exercise does not establish support for every application.
-- Tests used synthetic audio and mock model results. They exercised the real microphone callback, cancellation, approval expiry, changed window and control checks, and the reviewed action flow. Live dictation quality, model responses on a real desktop, and shortcut availability alongside other installed programs remain unmeasured.
-- History tests covered two chats with the same name, reopening and continuing one, search through replies, default cancellation, reviewing changes, deletion, restart and restoration from a deliberately damaged synthetic history file. No real chat was deleted.
-- [Sidebar](engineering-evidence/skydive-home.png), [reviewed step](engineering-evidence/skydive-panel.png), [settings](engineering-evidence/skydive-settings.png) and [delete confirmation](engineering-evidence/skydive-delete.png) show the native widgets with example data.
 
 ## Failure and verification map
 

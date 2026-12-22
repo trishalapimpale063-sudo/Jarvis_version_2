@@ -225,6 +225,9 @@ def get_api_key(provider: str) -> str:
     field = PROVIDER_KEY_FIELDS.get((provider or "").lower())
     if not field:
         return ""
+    if provider.lower() in (get_pref("desktop_providers", {}) or {}).get("vault", []):
+        from integrations.credential_vault import CredentialVault
+        return clean_key(CredentialVault().get("ai-"+provider.lower()).get("key"))
     k = clean_key(load_api_keys().get(field))
     for name in (f"{provider.upper()}_API_KEY",) + _ENV_ALIASES.get(provider.lower(), ()):
         if k:

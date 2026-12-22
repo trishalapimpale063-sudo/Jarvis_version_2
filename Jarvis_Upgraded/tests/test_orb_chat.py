@@ -53,6 +53,7 @@ def test_settings_rename_reaches_chat_voice_and_restart(desktop):
     assert live.request_reconnect.call_args.kwargs["keep_context"] is False
     live._resume_handle = None
     live._enhanced_live = False
+    live._hall_settings = True
     live._action_registry = live._plugin_registry = SimpleNamespace(get_tool_declarations=lambda: [])
     instruction = JarvisLive._build_config(live).system_instruction
     assert "Your name is Luna Rae." in instruction

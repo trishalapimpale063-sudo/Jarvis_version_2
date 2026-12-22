@@ -137,7 +137,7 @@ class Panel(QObject):
             ("Agents", self.agents),
             ("Your World", self.world), ("Notes & reminders", self.notes),
             ("App memory", self.app_memory),
-            ("Freefall on / off", self.freefall), ("Desktop Copilot & documents", self.copilot),
+            ("Freefall cursor", self.freefall), ("Desktop Copilot & documents", self.copilot),
             ("Anywhere setup & status", self.anywhere),
             ("All settings & integrations", window._open_settings_hub),
         ):
@@ -261,7 +261,10 @@ class Panel(QObject):
 
     def apply(self, prefs):
         self.prefs = prefs
-        requested = prefs.shortcut if prefs.push_to_talk else ""
+        world = self._dialogs.get("world")
+        if world is not None:
+            world.refresh(prefs.world_dashboard)
+        requested = prefs.shortcut if prefs.push_to_talk and not hasattr(self.window,"_desktop") else ""
         if requested != self._hotkey or (requested and self._hotkey_error):
             if self.hotkey is None and requested:
                 self.hotkey = PressShortcut(self.window, self.begin, self.finish, self.abort)
@@ -273,8 +276,8 @@ class Panel(QObject):
                     self.hotkey.close()
                     self._hotkey_error = ""
             self._hotkey = requested
-        self.state.push_mode = prefs.push_to_talk
-        self.mic.setVisible(prefs.push_to_talk)
+        self.state.push_mode = bool(requested)
+        self.mic.setVisible(bool(requested))
         old = prefs.preset == "Original HUD"
         claude = prefs.preset in CLAUDE_PRESETS
         if self.orb.active and prefs.preset != "Voice orb":
@@ -367,6 +370,14 @@ class Panel(QObject):
     def refresh(self):
         if self._closed:
             return
+        if not self.window.isVisible() and not self.state.recording and hasattr(self.window,"_desktop"):
+            if self.window.hud._tmr.isActive():
+                self.window.hud._tmr.stop()
+            self.canvas.pace()
+            self._tick_timer.setInterval(1000)
+            return
+        if hasattr(self,"_tick_timer") and self._tick_timer.interval()!=150:
+            self._tick_timer.setInterval(150)
         task, recovering = task_snapshot()
         self.state.muted = self.window._muted
         now = monotonic()
@@ -384,8 +395,8 @@ class Panel(QObject):
             detail = "Offline · Starting local AI…"
         if self.state.recording:
             detail = "Recording · release to send"
-        elif self.state.muted and state in {"IDLE", "DISCONNECTED"}:
-            detail += " · Mic muted"
+        elif self.state.muted:
+            detail += " · Mic muted · F4 to unmute"
         mood, strength = self.state.emotion
         if mood != "neutral" and strength:
             detail += " · " + chip(mood)[1]
@@ -394,8 +405,8 @@ class Panel(QObject):
         if now < self._notice_until:
             detail += " · " + self._notice
         from core.freefall_agent import AGENT as _freefall
-        if _freefall.active:                           # so a second click on Freefall is never a surprise "off"
-            detail += " · Freefall on" + (f": {_freefall.current[:60]}" if _freefall.current else "")
+        if _freefall.active:
+            detail += " · Freefall has the mic · Quit from its tray menu to return"
         self._task_id = None
         if task:
             detail += f"   |   {task.goal} · {task.status.replace('_', ' ').title()} · {task.step}"
@@ -424,7 +435,7 @@ class Panel(QObject):
             self.mini_info.setText(self.mini_info.fontMetrics().elidedText(compact, Qt.TextElideMode.ElideRight, 280))
             self.mini_info.setToolTip(detail)
             self._set_progress(self.mini_progress, task)
-            self.mini_mic.setEnabled(self.prefs.push_to_talk and not self.state.muted)
+            self.mini_mic.setEnabled(self.state.push_mode and not self.state.muted)
             self.mini_mute.setText("Unmute" if self.state.muted else "Mute")
         elif self.mini is not None:
             self.mini.hide()
@@ -456,6 +467,8 @@ class Panel(QObject):
         self._notice, self._notice_until = text, monotonic() + 6
 
     def begin(self):
+        if hasattr(self.window,"_desktop"):
+            return False
         if not self.prefs.push_to_talk or self.window._muted or self.state.recording:
             return False
         if not self._input_desktop_available() or not self.voice.begin(self.session()):
@@ -491,9 +504,6 @@ class Panel(QObject):
         self.state.recording = False
 
     def stop(self):
-        from core.freefall_agent import AGENT
-        if AGENT.proc is not None:
-            AGENT.cancel_current()
         self.abort()
         requested = self.cancel_backend(self._task_id)
         self.window._do_interrupt()
@@ -502,9 +512,6 @@ class Panel(QObject):
 
     def close(self):
         self._closed = True
-        from core.freefall_agent import AGENT
-        if AGENT.active:
-            AGENT.stop()
         self.sampler.timer.stop()
         self._tick_timer.stop()
         self._reminder_timer.stop()
@@ -518,9 +525,9 @@ class Panel(QObject):
         self.sampler.show()
 
     def freefall(self):
-        """Menu and sidebar: turn Freefall mode on or off (core/freefall_agent.py)."""
+        """Launch the native cursor or reopen its tray menu."""
         from core.freefall_agent import AGENT
-        self.notify(AGENT.stop() if AGENT.active else AGENT.start())
+        self.notify(AGENT.menu() if AGENT.active else AGENT.start())
         self.refresh()
 
     def settings(self):
@@ -535,6 +542,8 @@ class Panel(QObject):
                                      ("power", "Animation quality", POWER), ("style", "Answer style", STYLES),
                                      ("corner", "Floating position", CORNERS),
                                      ("shortcut", "Global shortcut", SHORTCUTS)):
+            if field=="shortcut" and hasattr(self.window,"_desktop"):
+                continue
             combo = QComboBox()
             combo.addItems(options)
             combo.setCurrentText(getattr(base, field))
@@ -543,6 +552,8 @@ class Panel(QObject):
         for field, text in (("background", "Show atmospheric background"), ("floating", "Show assistant when minimized"),
                             ("topmost", "Keep floating assistant on top"), ("push_to_talk", "Enable hold-to-talk voice"),
                             ("world_dashboard", "Show the Your World dashboard")):
+            if field=="push_to_talk" and hasattr(self.window,"_desktop"):
+                continue
             check = QCheckBox(text)
             check.setChecked(getattr(base, field))
             layout.addRow(check)
@@ -554,8 +565,14 @@ class Panel(QObject):
         layout.addRow("Weather city", weather_city)
         choices["weather_city"] = lambda: city(weather_city.text())
         hint = plain("Hold-to-talk pauses continuous desktop listening and wake-word capture. The shortcut is reserved while enabled. Voice uses a new answer style the next time it reconnects. Use All settings for voice, audio devices, models, memory and integrations.")
+        if hasattr(self.window,"_desktop"):
+            hint.setText("Hold Ctrl+Space to record. Release either key to stop. Tap to type.")
         hint.setWordWrap(True)
         layout.addRow(hint)
+        if hasattr(self.window, "_desktop"):
+            desktop = QPushButton("Command bar, listening and privacy")
+            desktop.clicked.connect(lambda: (d.reject(), self.window._desktop.settings()))
+            layout.addRow(desktop)
         links = QPushButton("Open all settings")
         links.clicked.connect(lambda: (d.reject(), self.window._open_settings_hub()))
         layout.addRow(links)
@@ -599,22 +616,39 @@ class Panel(QObject):
         from .productivity import World
         self.dialog("world", lambda parent: World(parent, status=lambda: (self.state.connection, self.state.muted),
                                                   city=lambda: self.prefs.weather_city,
-                                                  enabled=lambda: self.prefs.world_dashboard)
+                                                  enabled=lambda: self.prefs.world_dashboard, activate=self._pick)
                     ).refresh(self.prefs.world_dashboard)
 
-    def notes(self):
+    def _pick(self, pick):
+        if not self.prefs.world_dashboard:
+            return "Your World is off."
+        if pick.action == "Review":
+            self.notes(selected=pick.target)
+            return
+        if getattr(self.window, "_prime_agent", None):
+            return "Return to the main assistant chat first."
+        if not self.window.on_text_command or self.window._chat_area._pending_replies:
+            return "Wait for the current request to finish."
+        from .world import command_for
+        cmd = command_for(pick)
+        if not cmd:
+            return "This suggestion has changed. Refresh to see what’s next."
+        self.window._on_composer_send(cmd)
+
+    def notes(self, *, selected=None):
         from .productivity import Notes
         new = "notes" not in self._dialogs
         dialog = self.dialog("notes", Notes)
         if new:
             dialog.changed.connect(self._notes_changed)
-        dialog.refresh()
+        if selected:
+            dialog.search.clear()
+        dialog.refresh(selected)
 
     def _notes_changed(self):
         self._reminder_timer.start(0)
         world = self._dialogs.get("world")
         if world:
-            world.cached = (None, [])
             if world.isVisible():
                 world.refresh(self.prefs.world_dashboard)
 

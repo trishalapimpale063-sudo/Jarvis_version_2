@@ -40,8 +40,7 @@ _TOOL_LEVEL = {
     "game_updater": 2, "ui_task": 2, "click_element": 2, "type_text": 2, "press_key": 2, "click_browser_element": 2,
     "fill_browser_field": 2, "browser_control": 1,
     "air_cursor": 2,                         # hands the mouse to hand gestures; stoppable at once (Ctrl+Alt+X, voice, UI)
-    "freefall": 2,                           # Freefall mode: the Freefall agent acts on the desktop; Esc twice stops it and
-                                             # its own gate asks (through JARVIS's card) before sending, paying or deleting
+    "freefall": 2,                           # launches the separate Windows companion
     "desktop_skill": 2,                      # learned skills drive apps; one with an irreversible step asks first (core/skills)
     "knowledge_base": 2,                     # index/forget write JARVIS's own index only; search and status only read
     "routines": 2,                           # saves a request to run later; each run is checked like a typed request
@@ -61,7 +60,7 @@ _READ_ACTIONS = {
     "code_helper": {"explain"},
     "knowledge_base": {"search", "status", "list"},
     "routines": {"list", "history"},
-    "freefall": {"status", "stop", "cancel"},
+    "freefall": {"status", "stop"},
 }
 _BROWSER_READ = {"go_to", "search", "new_tab", "get_text", "get_url", "inspect", "inspect_page", "scroll", "back", "forward", "reload",
                  "list_browsers", "switch", "tabs", "switch_tab", "page_state", "wait_for", "extract_links", "close_tab"}
