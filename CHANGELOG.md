@@ -2,6 +2,13 @@
 
 Paths are relative to Jarvis_Upgraded. The original engineering work began at outer revision 722d8ef. The later interface work was applied to a checkout with newer routing, provider, safety and specialist changes. This record covers the work described in the reports. The checkout also contains unrelated changes.
 
+## Specialist projects no longer stop early (22 Dec 2026)
+
+A project such as "build the UI for…" sometimes ended as PARTIAL with steps never run (2 of 9 trial runs). Windows refuses to replace a file while another program has it open (WinError 5), and one refused save of the project's progress ended the project.
+
+- **Fix** (`core/prime/artifacts.py`): the save is tried up to five times over half a second, as `memory/safe_store.py` already does. A file that stays locked is still reported as an error, and the last good copy is kept.
+- **Checked**: 33 project runs, none stopped early. Windows refused 3 saves in those runs, and each went through on a later try within 57 ms. Two new tests in `tests/test_prime_repair.py`. Full suite: 2,069 passed, 1 skipped.
+
 ## Voice enrolment, and the Hey Jarvis wake word working (21 Dec 2026)
 
 The JARVIS Ultimate upgrade was built earlier today by another tool: the Ctrl+Space command bar, silent mode, Chrome profiles and the rest. Its 14 reports are in `reports/`. Rerunning the whole suite independently gave the same result: 2,035 passed, 1 skipped. The one microphone feature it left unbuilt was voice enrolment, and that is added here.

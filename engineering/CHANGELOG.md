@@ -1,5 +1,14 @@
 # Engineering changelog
 
+## 22 Dec 2026 · Specialist project saves survive a briefly locked file
+
+- `core/prime/artifacts.py`, `atomic()`: `os.replace` is retried on `PermissionError`, five tries over 0.5 s, the same
+  timing as `memory/safe_store.py`. One refused save of `state.json` used to end the project with steps not run.
+- Tests: two in `tests/test_prime_repair.py`. One holds the real file open for 0.3 s; it failed with WinError 5 before the fix.
+  The other checks that a file that stays locked still raises, keeps the old state and leaves no temporary file.
+- Repeat runs: 2 of 9 stopped early before, 0 of 33 after, with 3 refused saves recovered.
+- Same pattern without a retry, not changed: the `os.replace` calls in `core/task_engine.py` and `core/prime/registry.py`.
+
 ## 21 Dec 2026 · Voice enrolment for the command bar; Hey Jarvis wake word installed and fixed
 
 - The JARVIS Ultimate upgrade directive was carried out earlier the same day by another tool. Reports 01–14 are in

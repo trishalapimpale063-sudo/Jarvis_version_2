@@ -86,7 +86,14 @@ def atomic(path, data):
             f.write(data)
             f.flush()
             os.fsync(f.fileno())
-        os.replace(stage, path)
+        for attempt in range(5):
+            try:
+                os.replace(stage, path)
+                break
+            except PermissionError:  # antivirus or the indexer holding the file for a moment
+                if attempt == 4:
+                    raise
+                time.sleep(0.05 * (attempt + 1))
     finally:
         if stage:
             stage.unlink(missing_ok=True)
